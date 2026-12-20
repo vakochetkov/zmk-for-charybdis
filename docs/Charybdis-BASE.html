@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Charybdis MK2 · BASE workshop</title>
+<style>
+:root{--paper:#f5f5f1;--panel:#fff;--ink:#182c32;--dim:#53686b;--line:#d7dfda;--tint:#daf2e9;--teal:#006d5d;--key:#fcfcfa;--hot:#a64a20;--warm:#ffead9;--hi:#ffd07e;--gray:#e9eeeb;--keybase:#cbd6d2;--rad:15px;--shadow:0 2px 4px #223c3610;--ball:#c14439;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--paper:#121c21;--panel:#19272d;--ink:#edfaf7;--dim:#aec3c7;--line:#395056;--tint:#17473f;--teal:#72dfcb;--key:#25383f;--hot:#ffbf8c;--warm:#533727;--hi:#ebaf60;--gray:#27383e;--keybase:#415259;--ball:#a63e38;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1250px;padding:22px clamp(10px,3vw,36px) 42px;margin:auto}button,select,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:9px 12px;max-width:100%}button,select,summary{cursor:pointer}button:hover,summary:hover{color:var(--teal);border-color:var(--teal)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}button:disabled{opacity:.48;cursor:default}button{font-weight:550;font-size:14px}input,textarea,select{width:100%;min-width:0}textarea{resize:vertical}label{display:block;font-size:13px;font-weight:600;color:var(--dim)}label input,label select,label textarea{display:block;margin-top:5px;color:var(--ink);font-size:15px;font-weight:400}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-1.1px}h2{font-size:20px;letter-spacing:-.5px}h3{font-size:16px}a{color:var(--teal)}small,.sub{font-size:13px;color:var(--dim)}.eyebrow{color:var(--teal);font-size:11px;letter-spacing:1.6px;font-weight:750;text-transform:uppercase;margin-bottom:6px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.apart{justify-content:space-between}.jumbo{margin-bottom:22px;gap:15px}.primary,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--panel)}.pane{padding:clamp(13px,2vw,24px);background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--shadow);min-width:0}.stack{display:grid;gap:14px}.thin{gap:8px}.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:16px;align-items:start}.bar{border-bottom:1px solid var(--line);padding-bottom:14px}.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,5vw,72px);padding:4px 0 7px}.half{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,.65vw,9px);align-content:start;position:relative}
+.cap{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;min-width:0;height:clamp(52px,5.8vw,74px);padding:2px;border:1px solid var(--line);background:var(--key);box-shadow:0 3px var(--keybase);font-weight:650;font-size:clamp(13px,1.55vw,19px);line-height:1.15;overflow-wrap:anywhere}.cap .long{font-size:clamp(11px,1.15vw,15px)}.cap .hold{color:var(--teal);font-size:clamp(10px,1.02vw,13px);font-weight:600}.cap.change{background:var(--tint)}.cap.change:before{content:"";position:absolute;top:5px;right:5px;border-radius:50%;width:5px;height:5px;background:var(--teal)}.cap.sel{outline:2px solid var(--teal);outline-offset:1px}.cap.test{background:var(--hi);color:#242821}.cap.test .hold{color:#43301d}.cap.miss{background:transparent;border-style:dashed;box-shadow:none;color:var(--dim)}.cap.flag:after{content:"?";color:var(--hot);position:absolute;font:700 11px monospace;left:4px;top:4px}.ball{align-self:center;justify-self:center;grid-area:5/3/7/5;width:74%;max-width:120px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 30%,#f38d78,var(--ball) 38%,#711f22 84%);border:6px solid var(--gray);box-shadow:0 0 0 1px var(--line),inset -6px -9px 14px #22010c44}.tag{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.4px;text-transform:uppercase;color:var(--dim)}.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.ref{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;padding:10px;overflow-wrap:anywhere}.ref span{font-size:12px;color:var(--dim);font-weight:500}.ref strong{font-size:16px;line-height:1.3}.ref.match{background:var(--tint);border-color:var(--teal)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.soft{padding:12px 14px;border-radius:10px;background:var(--gray);font-size:14px}.warn{background:var(--warm);color:var(--hot)}.ok{color:var(--teal)}.hint{font-size:14px;color:var(--dim)}.dot{display:inline-block;background:var(--teal);width:7px;height:7px;margin-right:4px;border-radius:50%}.bullet{display:inline-block;background:var(--hi);width:10px;height:10px;margin-right:4px;border-radius:3px}.mono{font-family:ui-monospace,monospace;font-size:13px}#view{max-width:230px;width:auto}.row select{font-size:14px}.mini{padding:7px 10px;font-size:13px}.step{font-size:16px;min-width:37px}.lined{border-top:1px solid var(--line);padding-top:14px}details summary{font-weight:650}details[open] summary{margin-bottom:12px}#flash{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;border-radius:12px;padding:10px 16px;background:var(--ink);color:var(--panel);z-index:5;box-shadow:var(--shadow)}[hidden]{display:none!important}dialog{margin:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;max-width:min(94vw,660px);width:100%;padding:22px}dialog::backdrop{background:#0b171e77}#returnText{height:37vh}#variants button{font-size:13px}.switch{display:flex;align-items:center;gap:7px}input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--teal)}.endnote{padding:0 2px}.changedText{color:var(--teal)}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}td,th{padding:7px 3px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{color:var(--dim)}.flat{border:0;background:none;color:var(--teal);text-align:left;padding:0}.name{font-variant-numeric:tabular-nums;word-break:break-word}.pin{padding:6px 10px;background:var(--tint);border-radius:8px;color:var(--teal);font-weight:600}
+@media(max-width:910px){.grid{grid-template-columns:1fr}.cap{height:53px}.board{gap:26px}.bar{gap:12px}}
+@media(max-width:700px){.board{grid-template-columns:1fr;gap:14px}.right{border-top:1px solid var(--line);padding-top:12px}.cap{height:47px}.ref{padding:7px}.ref strong{font-size:14px}main{padding-top:14px}.jumbo{margin-bottom:14px}.two{gap:6px}.cap .long{font-size:11px}.pane{padding:12px}.cap .hold{font-size:10px}.refs{gap:4px}td,th{font-size:11px}select,input,textarea,label input,label select,label textarea{font-size:16px}#view{width:100%;max-width:none}.tag{font-size:11px}.row{gap:6px}.board .cap{border-radius:6px}}
+</style>
+<main>
+<header class="row apart jumbo"><div><div class="eyebrow">Charybdis MK2 &nbsp; / &nbsp; 56 keys</div><h1>BASE workshop</h1></div><div class="row"><button id="undo">Undo</button><button id="redo">Redo</button><button id="openImport">Import</button><button id="share" class="primary">Return layout ↗</button></div></header>
+<div class="stack">
+<section class="pane stack">
+<div class="row apart bar"><div class="row"><select id="view" aria-label="Layout shown"><option value="edit">My working layout</option><option value="v1">Draft v1</option><option value="bkb">BastardKB original</option><option value="ergo">Ergonaut One</option></select><span id="count" class="sub"></span></div><div class="row"><button id="swap" class="mini" aria-pressed="false">Swap with…</button><button class="mini" id="goEdit">Edit selected key ↓</button></div></div>
+<div id="board" class="board" aria-label="Editable keyboard"></div>
+<div class="row apart sub"><div class="row"><span><i class="dot"></i><span id="legend">Edited from v1</span></span><span> · Lower label = hold</span><span> · ? = discuss</span><span id="chordLegend" hidden><i class="bullet"></i>Chord</span></div><span id="status" aria-live="polite"></span></div>
+</section>
+<div class="grid">
+<section class="pane stack" id="inspector">
+<div class="row apart"><div><div class="eyebrow" id="position"></div><h2 id="keyTitle" class="name"></h2></div><div class="row"><button class="step" id="prev" aria-label="Previous position">←</button><button class="step" id="next" aria-label="Next position">→</button></div></div>
+<div class="stack thin"><div class="row apart"><h3>Use a reference binding</h3><span class="sub">Tap / hold</span></div><div class="refs" id="refs"></div><div id="refHint" class="sub"></div></div>
+<form id="binding" class="stack thin">
+<div class="two"><label>Tap or dedicated key<input id="tap" list="taps" maxlength="45" autocomplete="off" spellcheck="false" placeholder="e.g. [ or Cmd"></label><label>Hold action<input id="hold" list="holds" maxlength="45" autocomplete="off" spellcheck="false" placeholder="None"></label></div>
+<datalist id="taps"></datalist><datalist id="holds"></datalist>
+<div id="palette" class="row"></div>
+<div class="row apart"><span class="sub" id="editHelp">Type any binding. Empty hold keeps a single action.</span><button class="primary" type="submit">Apply key</button></div>
+</form>
+<div class="lined stack thin"><label class="switch"><input type="checkbox" id="flag">Discuss this position</label><label>Key note<input id="keynote" maxlength="280" placeholder="Reach, awkward shortcuts, alternatives…"></label></div>
+<p class="soft" id="advice"></p>
+</section>
+<div class="stack">
+<section class="pane stack thin">
+<div><div class="eyebrow">Compare by feel</div><h2>Bracket experiments</h2></div>
+<div id="variants" class="row"></div>
+<p id="reason" class="hint"></p>
+<div id="patch" class="mono"></div>
+<div class="row"><button id="applyVariant">Apply these positions</button><span class="sub">Undo restores your edits.</span></div>
+</section>
+<section class="pane stack thin">
+<div class="row apart"><h2>Chord reach</h2><button id="clearChord" class="mini">Clear</button></div>
+<div class="row" id="samples"></div>
+<form id="chordForm" class="row"><input id="chord" aria-label="Custom chord" style="flex:1;min-width:132px" placeholder="Cmd + Shift + P" maxlength="75"><button type="submit">Check</button></form>
+<div id="route" class="hint" role="status">Choose a shortcut to highlight one possible fingering on your layout.</div>
+<small>Assumes touch typing, one finger per key and one key per thumb. Tap-hold timing and hand size can change the result.</small>
+</section></div></div>
+<section class="pane stack">
+<div class="row apart"><h2>Review &amp; handoff</h2><span id="auto" class="sub"></span></div>
+<div id="warnings" class="soft"></div>
+<details id="diff"><summary id="diffTitle">Compare all positions</summary><label class="switch"><input type="checkbox" id="different" checked>Only differences or notes</label><table><thead><tr><th>Position</th><th>BastardKB</th><th>Ergonaut</th><th>v1</th><th>Mine</th></tr></thead><tbody id="list"></tbody></table></details>
+<label>Notes for our next discussion<textarea id="notes" rows="2" maxlength="3000" placeholder="Try a few real shortcuts. What feels easier, and what still feels awkward?"></textarea></label>
+<div class="row"><button class="primary" id="download">Save JSON</button><button id="share2">Copy for chat</button><button id="reset">Restore draft v1</button></div>
+</section>
+<footer class="endnote sub">BASE only · Your edits stay in this browser when storage is available. Save JSON for a portable copy. No firmware is generated or changed.<br>References · <a href="https://github.com/Bastardkb/qmk_userspace/blob/main/keyboards/bastardkb/charybdis/4x6/keymaps/vendor/keymap.c" target="_blank" rel="noopener">BastardKB 4×6 QMK</a> · <a href="https://github.com/ergonautkb/one-zmk-config/blob/master/config/ergonaut_one.keymap" target="_blank" rel="noopener">Ergonaut One ZMK</a> · Working baseline is BastardKB Adapted v1.0. Charybdis thumb positions follow the Vzhao-L logical order. Ergonaut thumbs align by order within each hand, with its third right key shown at lower Delete.</footer>
+</div>
+</main>
+<dialog id="modal"><div class="stack"><div class="row apart"><h2 id="modalTitle"></h2><button id="close">Close</button></div><div id="exportBox" class="stack"><p class="hint">Attach the JSON to our chat, or paste this summary. It lists every change relative to v1, including notes and open questions.</p><textarea id="returnText" class="mono" readonly aria-label="Summary for chat"></textarea><div class="row"><button id="copy" class="primary">Copy summary</button><button id="download2">Save JSON</button></div></div><div id="importBox" hidden><div class="stack"><label>Open an exported JSON file<input id="file" type="file" accept=".json,application/json"></label><label>Or paste the full JSON<textarea id="json" rows="8" maxlength="160000"></textarea></label><button id="load" class="primary">Load layout</button></div></div><p id="message" class="sub" role="status"></p></div></dialog>
+<div id="flash" hidden role="status"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const el=(tag,text='',cl='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cl;return n};
+const btn=(text,fn,cl='')=>{let b=el('button',text,cl);b.type='button';b.onclick=fn;return b};
+const kv=(tap,hold='')=>({tap,hold});
+const v1=[
+'Grave','1','2','3','4','5','6','7','8','9','0','-',
+'LGUI','Q','W','E','R','T','Y','U','I','O','P','Backslash',
+'LCtrl','A','S','D','F','G','H','J','K','L',';','Quote',
+'LAlt','Z|PTR','X','C','V','B','N','M',',','.','/','RAlt',
+'Tab|NAV','Space','Enter|NUM','Esc','Bksp','LShift','LCtrl','Del|NAV'
+].map(s=>kv(...s.split('|')));
+const bkb=Object.assign([...v1],{0:kv('Esc'),12:kv('Tab'),24:kv('LShift'),36:kv('LCtrl'),47:kv('LAlt'),48:kv('LGUI'),50:kv('','Lower'),51:kv('','Raise'),52:kv('Enter'),53:kv('LAlt'),54:kv('Bksp'),55:kv('Del')});
+const ergo=Object.assign([...v1],{12:kv(']','LGUI'),23:kv('['),24:kv('Grave','LCtrl'),35:kv('Quote','RCtrl'),36:kv('-','LAlt'),37:kv('Z'),47:kv('Backslash','RAlt'),48:kv('Tab','E-NUM'),49:kv('Space','LShift'),50:kv('Enter','SYM'),51:kv('Esc','SYM'),52:kv('Bksp','RShift'),53:null,54:null,55:kv('Del','E-NUM')});
+ergo.fill(null,0,12);
+const refs={bkb,ergo,v1},refNames={bkb:'BastardKB',ergo:'Ergonaut',v1:'Draft v1'};
+const aliases={cmd:'LGUI',gui:'LGUI',command:'LGUI',lcmd:'LGUI',rcmd:'RGUI',opt:'LAlt',option:'LAlt',alt:'LAlt',ropt:'RAlt',ctrl:'LCtrl',control:'LCtrl',shift:'LShift',escape:'Esc',backspace:'Bksp',delete:'Del',return:'Enter','\\':'Backslash',"'":'Quote',minus:'-',tilde:'~',spacebar:'Space'};
+aliases[String.fromCharCode(96)]='Grave';
+const basic=['Esc','Tab','Space','Enter','Bksp','Del','LGUI','RGUI','LCtrl','RCtrl','LAlt','RAlt','LShift','RShift','[',']','Backslash','Quote','Grave','-','=',';',',','.','/','Caps','Home','End','PgUp','PgDn','Left','Up','Down','Right','Insert','None',...'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',...Array.from({length:12},(_,i)=>'F'+(i+1))];
+const holds=['NAV','NUM','PTR','SYM','E-NUM','Raise','Lower','LGUI','RGUI','LCtrl','RCtrl','LAlt','RAlt','LShift','RShift'];
+function norm(t){let s=t.trim(),l=s.toLowerCase();return Object.hasOwn(aliases,l)?aliases[l]:[...basic,...holds].find(x=>x.toLowerCase()===l)||s}
+const show=x=>({__proto__:null,Grave:String.fromCharCode(96),Quote:"'",Backslash:'\\',LGUI:'Cmd',RGUI:'RCmd',LAlt:'Opt',RAlt:'ROpt',LCtrl:'Ctrl',LShift:'Shift'}[x]||x);
+const same=(a,b)=>!!a&&!!b&&a.tap===b.tap&&a.hold===b.hold;
+const fmt=k=>!k?'No key':(k.tap?show(k.tap):'—')+(k.hold?' / '+show(k.hold):'');
+const tag=i=>i<48?['Number','Q row','A row','Z row'][Math.floor(i/12)]+' · '+(i%12<6?'L':'R')+(i%6+1):['L1 · outer','L2 · middle','L3 · inner','R1 · inner','R2 · ball side','L4 · lower','L5 · lower inner','R3 · lower'][i-48];
+const place=i=>'#'+i+' '+tag(i);
+const schema='charybdis-base-review/1',storageKey='mk2-base-review-2026-12-v1';
+const fresh=()=>({schema,baseline:'BastardKB Adapted v1.0',layer:'BASE',keys:v1.map((k,i)=>({i,...k,discuss:false,note:''})),notes:''});
+function validate(s){
+ if(!s||s.schema!==schema||s.layer!=='BASE'||!Array.isArray(s.keys)||s.keys.length!==56||typeof s.notes!=='string'||s.notes.length>3000)throw Error('Expected an exported BASE review with 56 keys.');
+ const out=fresh();out.notes=s.notes;
+ s.keys.forEach((k,i)=>{if(!k||k.i!==i||typeof k.tap!=='string'||typeof k.hold!=='string'||k.tap.length>45||k.hold.length>45||(!k.tap&&!k.hold)||typeof k.note!=='string'||k.note.length>280||typeof k.discuss!=='boolean')throw Error('Invalid binding at position '+i);out.keys[i]={i,tap:k.tap,hold:k.hold,discuss:k.discuss,note:k.note}});return out
+}
+let state=fresh(),pos=12,view='edit',swapping=false,variant=0,historyBack=[],future=[],dirty=false,activeChord='',route=[],timer;
+try{const raw=localStorage.getItem(storageKey);if(raw)state=validate(JSON.parse(raw))}catch{}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));$('auto').textContent='Saved locally · export for a backup'}catch{$('auto').textContent='Session only · save JSON before closing'}}
+function toast(t){$('flash').textContent=t;$('flash').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('flash').hidden=true,2700)}
+function remember(){historyBack.push(JSON.stringify(state));if(historyBack.length>150)historyBack.shift();future=[]}
+function edit(fn){remember();fn();dirty=false;swapping=false;view='edit';save();render()}
+function historyMove(back){let from=back?historyBack:future,to=back?future:historyBack;if(!from.length||!discard())return;to.push(JSON.stringify(state));state=JSON.parse(from.pop());dirty=false;swapping=false;view='edit';save();render()}
+function discard(){return !dirty||confirm('Discard the unapplied tap and hold fields?')}
+const variants=[
+ ['Split + right Cmd',{12:kv(']','LGUI'),23:kv('['),36:kv('Backslash','LAlt'),47:kv('RGUI')},'Try this first. Keep the Ergonaut bracket order and use right Command with left Ctrl, Option or thumb Shift. Backslash shares left Option. This gives up right Option and adds two timed keys.'],
+ ['Ergonaut edges',{12:kv(']','LGUI'),23:kv('['),24:kv('Grave','LCtrl'),35:kv('Quote','RCtrl'),36:kv('-','LAlt'),47:kv('Backslash','RAlt')},'Same outer columns as Ergonaut. The thumb keys stay yours. Both Ctrl and Alt are available on both sides, but five edge keys depend on tap versus hold.'],
+ ['Adjacent pair',{12:kv('LGUI'),23:kv('['),35:kv(']'),36:kv('Backslash','LAlt'),47:kv('Quote','RAlt')},'Two plain brackets stacked beside P and semicolon. This keeps Command dedicated. Typing [] uses the same pinky twice, and quote moves to the bottom right.'],
+ ['Split + right Shift',{12:kv(']','LGUI'),23:kv('['),35:kv('Quote','RGUI'),36:kv('Backslash','LAlt'),47:kv('RShift')},'Try Shift + Space and Shift + Enter with the right pinky. Right Command now shares the quote key, so Cmd + ] still has a route. The costs are another timed key and losing right Option.'],
+ ['Draft edges',{12:v1[12],23:v1[23],24:v1[24],35:v1[35],36:v1[36],47:v1[47]},'Restore the six outer keys from v1. All six are immediate. Brackets stay on the keypad layer unless assigned elsewhere.']
+];
+const edges=[12,23,24,35,36,47];
+function patch(){return Object.fromEntries(edges.map(i=>[i,variants[variant][1][i]||v1[i]]))}
+function experiments(){
+ $('variants').replaceChildren(...variants.map(([name],j)=>{const n=btn(name,()=>{variant=j;experiments()});n.setAttribute('aria-pressed',j===variant);return n}));
+ $('reason').textContent=variants[variant][2];
+ const d=Object.entries(patch()).filter(([i,k])=>!same(state.keys[i],k));
+ $('patch').textContent=d.map(([i,k])=>'#'+i+' '+fmt(state.keys[i])+' → '+fmt(k)).join('   ·   ')||'Already applied';
+ $('applyVariant').disabled=!d.length;$('applyVariant').textContent='Apply '+d.length+' change'+(d.length===1?'':'s');
+}
+function selectKey(i){
+ if(!discard())return;
+ if(swapping&&i!==pos){const src=pos;edit(()=>{const a=state.keys[src],b=state.keys[i];[a.tap,b.tap]=[b.tap,a.tap];[a.hold,b.hold]=[b.hold,a.hold]});toast('Bindings swapped. Notes stay with their positions.');return}
+ dirty=false;swapping=false;pos=i;render();
+}
+function draw(){
+ const shown=view==='edit'?state.keys:refs[view],panels=[];
+ for(let side=0;side<2;side++){
+ const half=el('div','',side?'half right':'half');panels.push(half);
+ for(let i=0;i<56;i++){
+ const c=i<48?i%12:[3,4,5,6,7,4,5,6][i-48];
+ if((c>=6)!==!!side)continue;
+ const k=shown[i],b=btn('',()=>{selectKey(i);$('key'+pos)?.focus({preventScroll:true})},'cap');b.id='key'+i;b.style.gridColumn=c%6+1;b.style.gridRow=i<48?Math.floor(i/12)+1:i<53?5:6;
+ b.title=place(i)+' · '+fmt(k);b.setAttribute('aria-label',b.title);b.setAttribute('aria-current',pos===i?'true':'false');
+ b.classList.toggle('sel',i===pos);b.classList.toggle('miss',!k);b.classList.toggle('flag',state.keys[i].discuss);
+ b.classList.toggle('change',!!k&&!same(view==='edit'?v1[i]:state.keys[i],k));b.classList.toggle('test',view==='edit'&&route.includes(i));
+ const top=k?(show(k.tap)||'Hold'):'·',cut=t=>t.length>7?t.slice(0,6)+'…':t;
+ b.append(el('span',cut(top),top.length>3?'long':''));
+ if(k&&k.hold)b.append(el('span',cut(show(k.hold)),'hold'));
+ half.append(b)
+ }
+ if(side){let ball=el('div','','ball');ball.setAttribute('aria-label','Trackball');half.append(ball)}
+ }
+ $('board').replaceChildren(...panels);$('view').value=view;
+ $('count').textContent=view==='edit'?state.keys.filter((k,i)=>!same(k,v1[i])).length+' edits · '+state.keys.filter(k=>k.discuss).length+' to discuss':shown.filter((k,i)=>k&&!same(k,state.keys[i])).length+' differences · '+shown.filter(Boolean).length+' keys';
+ $('legend').textContent=view==='edit'?'Edited from v1':'Differs from mine';
+ $('status').textContent=swapping?'Choose another key to swap with #'+pos:view==='edit'?'Editing #'+pos+' · '+fmt(state.keys[pos]):'Reference view · edits apply to your layout';
+ $('swap').setAttribute('aria-pressed',swapping);$('swap').textContent=swapping?'Cancel swap':'Swap with…';
+ $('chordLegend').hidden=!(route.length&&view==='edit');
+}
+function guidance(i){
+ if([12,23].includes(i))return 'Ergonaut opens [ with the right pinky and closes ] with the left. A held left bracket-position key also serves as Command. Try Cmd + ] before deciding where the second Command should go.';
+ if([53,54,24,36,47].includes(i))return 'The extra two left thumbs share one finger. Keep a second Ctrl or Shift reachable elsewhere. A right Command can free the left hand for Ctrl, Option and letters.';
+ if(i===51)return 'Direct Esc keeps Esc followed by a quick letter independent of hold timing. The original Raise key is a dedicated layer hold. Ergonaut taps Esc and holds SYM.';
+ if([48,49,50,52,55].includes(i))return 'Keep frequent tap actions under familiar thumbs. Try Shift + Space and Shift + Enter. A thumb cannot reliably hold one switch and tap its neighbor at the same time.';
+ if(i===37)return 'Original Charybdis uses Z to hold Pointer. Plain Z is easier to repeat, but then Pointer needs another entry key.';
+ if(i<12)return 'The original Charybdis has a number row, with Esc and minus at the ends. Ergonaut has no physical key here. Keeping those digits direct preserves ordinary number shortcuts.';
+ return 'Compare the three source bindings above. Swap moves two bindings together. Apply key changes only this position. Notes and question marks stay with the physical position.'
+}
+function inspector(){
+ const k=state.keys[pos];$('position').textContent=place(pos);$('keyTitle').textContent=fmt(k);
+ $('refs').replaceChildren(...Object.entries(refs).map(([name,keys])=>{
+ const r=keys[pos];const b=btn('',()=>{if(discard())edit(()=>Object.assign(k,r))},'ref'+(same(k,r)?' match':''));b.disabled=!r;b.append(el('span',refNames[name]),el('strong',fmt(r)));return b}));
+ $('refHint').textContent='GUI = Cmd · Alt = Option · Lower = keypad · Raise = navigation · E-NUM = Ergonaut keypad + arrows';
+ $('tap').value=k.tap;$('hold').value=k.hold;$('keynote').value=k.note;$('flag').checked=k.discuss;$('advice').textContent=guidance(pos);$('notes').value=state.notes;
+ $('editHelp').textContent='Type any binding. Empty hold keeps a single action.';
+}
+function warnings(){
+ const taps=state.keys.map(k=>k.tap),all=state.keys.flatMap(k=>[k.tap,k.hold]),issues=[];
+ const missing=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789','Space','Tab','Enter','Bksp','Esc','Del','Grave','-','Backslash','Quote',',','.','/',';'].filter(t=>!taps.includes(t));
+ if(missing.length)issues.push('Missing BASE taps: '+missing.map(show).join(', '));
+ const mods=['Shift','Ctrl','Alt','GUI'].filter(m=>!all.includes('L'+m)&&!all.includes('R'+m));if(mods.length)issues.push('Missing modifiers: '+mods.join(', '));
+ const brackets=['[',']'].filter(k=>!taps.includes(k));if(brackets.length)issues.push('Off BASE: '+brackets.join(' ')+' (v1 has both on NUM)');
+ if(!taps.includes('LCtrl')&&!taps.includes('RCtrl'))issues.push('No dedicated Ctrl');
+ if(!taps.includes('LShift')&&!taps.includes('RShift'))issues.push('No dedicated Shift');
+ const conflicts=['Shift + Space','Shift + Enter','Cmd + [','Cmd + ]'].filter(t=>solve(t,state.keys).fail);
+ if(conflicts.length)issues.push('Same-finger chords: '+conflicts.join(', '));
+ if(!all.includes('PTR'))issues.push('Pointer needs an entry key');
+ if(!all.includes('NAV')&&!all.includes('Raise'))issues.push('NAV needs an entry key');
+ if(!all.includes('NUM')&&!all.includes('Lower'))issues.push('NUM needs an entry key');
+ if(['E-NUM','SYM','Raise','Lower'].some(m=>all.includes(m)))issues.push('Reference layer names need mapping');
+ if(all.some(t=>t&&!basic.includes(t)&&!holds.includes(t)))issues.push('Custom labels need firmware mapping');
+ if(!taps.includes('Esc'))issues.push('No Esc tap');else if(![51,52,55].some(i=>taps[i]==='Esc'&&!state.keys[i].hold))issues.push('No dedicated right-thumb Esc');
+ return issues
+}
+function review(){
+ const items=warnings();$('warnings').className='soft '+(items.length?'warn':'ok');$('warnings').textContent=items.join(' · ')||'Core taps, modifiers, bracket pair and layer entries are present. Reach still needs a hands-on check.';
+ const rows=[];state.keys.forEach((k,i)=>{
+ if($('different').checked&&[bkb[i],ergo[i],v1[i]].every(t=>!t||same(k,t))&&!k.note&&!k.discuss)return;
+ const tr=el('tr'),td=el('td');td.append(btn('#'+i+(k.discuss?' ?':''),()=>{selectKey(i);$('inspector').scrollIntoView({block:'start'})},'flat'));tr.append(td);
+ for(const v of [bkb[i],ergo[i],v1[i],k])tr.append(el('td',fmt(v),v===k&&!same(v,v1[i])?'changedText':''));rows.push(tr)
+ });$('list').replaceChildren(...rows);$('diffTitle').textContent='Three-way comparison · '+rows.length+' positions shown';
+}
+function finger(i){
+ if(i>=48)return [48,49,50,53,54].includes(i)?'L thumb':'R thumb';
+ return ['L pinky','L pinky','L ring','L middle','L index','L index','R index','R index','R middle','R ring','R pinky','R pinky'][i%12]
+}
+function candidates(tok,layout){
+ const aliases={cmd:'GUI',command:'GUI',gui:'GUI',opt:'Alt',option:'Alt',alt:'Alt',ctrl:'Ctrl',control:'Ctrl',shift:'Shift'};
+ const l=tok.toLowerCase(),mod=Object.hasOwn(aliases,l)?aliases[l]:null;
+ let vals=mod?['L'+mod,'R'+mod]:[norm(tok)];
+ return layout.flatMap((k,i)=>{if(!k)return [];const hold=vals.includes(k.hold);return vals.includes(k.tap)||hold?[{i,role:hold?'hold':(k.hold?'tap':'direct'),finger:finger(i)}]:[]})
+}
+function solve(chord,layout){
+ const tokens=chord.split('+').map(x=>x.trim()).filter(Boolean);
+ if(!tokens.length||tokens.length>6)return {route:[],message:'Enter one to six key names separated by +.'};
+ const opts=tokens.map(t=>candidates(t,layout));
+ const absent=tokens.filter((_,i)=>!opts[i].length);
+ if(absent.length)return {route:[],message:'No matching BASE key for '+absent.join(', ')+'.'};
+ let best=null,score=Infinity;
+ function search(j,path,used,fingers,cost){
+ if(cost>=score)return;
+ if(j===tokens.length){best=path;score=cost;return}
+ for(const c of opts[j]){
+ if(used.has(c.i)||fingers.has(c.finger))continue;
+ search(j+1,[...path,c],new Set([...used,c.i]),new Set([...fingers,c.finger]),cost+(c.role==='direct'?0:3)+(c.i<12?1:0))
+ }
+ }
+ search(0,[],new Set(),new Set(),0);
+ if(best)return {route:best.map(c=>c.i),message:best.map((c,j)=>tokens[j]+' · '+c.finger+' #'+c.i+(c.role==='direct'?'':' ('+c.role+')')).join('  /  ')};
+ const overlap=[...new Set(opts.flat().map(c=>c.finger))].filter(f=>opts.filter(lst=>lst.some(c=>c.finger===f)).length>1);
+ return {route:[...new Set(opts.flat().map(c=>c.i))],message:'Finger conflict under standard fingering: '+overlap.join(', ')+'. Try moving or duplicating one modifier.',fail:true}
+}
+function updateChord(){
+ const answer=activeChord?solve(activeChord,state.keys):{route:[],message:'Choose a shortcut to highlight one possible fingering on your layout.'};
+ route=answer.route;$('route').textContent=answer.message;$('route').className=answer.fail?'soft warn':'hint';
+ for(const b of $('samples').children)b.setAttribute('aria-pressed',b.textContent===activeChord)
+}
+function testChord(t){activeChord=t.trim();$('chord').value=activeChord;view='edit';updateChord();draw()}
+function render(){
+ $('undo').disabled=!historyBack.length;$('redo').disabled=!future.length;
+ updateChord();draw();inspector();experiments();review()
+}
+function summary(){
+ const out=['Charybdis MK2 · BASE only · relative to BastardKB Adapted v1.0','Position IDs are zero-based. Binding order is tap / hold. Cmd means LGUI, Opt means LAlt.'];
+ const edits=state.keys.filter((k,i)=>!same(k,v1[i]));
+ out.push(edits.length?edits.length+' changed bindings':'Keep v1 bindings');
+ edits.forEach(k=>out.push(place(k.i)+'   '+fmt(v1[k.i])+' → '+fmt(k)));
+ const comments=state.keys.filter(k=>k.note||k.discuss);
+ if(comments.length)out.push('Position notes');
+ for(const k of comments)out.push(place(k.i)+'  '+fmt(k)+(k.discuss?'  [discuss]':'')+(k.note?'  '+k.note:''));
+ if(state.notes)out.push('Discussion: '+state.notes);
+ if(warnings().length)out.push('Check: '+warnings().join(' · '));
+ return out.join(String.fromCharCode(10))
+}
+function okToSend(){if(dirty){toast('Apply your pending key edit before exporting.');$('tap').focus();return false}return true}
+function openModal(importing=false){
+ if(!okToSend())return;
+ $('exportBox').hidden=importing;$('importBox').hidden=!importing;
+ $('modalTitle').textContent=importing?'Resume a BASE review':'Return your layout';
+ $('message').textContent='';$('returnText').value=summary();$('json').value='';$('file').value='';$('modal').showModal()
+}
+function download(){
+ if(!okToSend())return;
+ const data=JSON.stringify(state,null,2),url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+ const link=document.createElement('a');link.href=url;link.download='Charybdis-BASE-review.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+$('close').onclick=()=>$('modal').close();
+$('share').onclick=$('share2').onclick=()=>openModal();
+$('download').onclick=$('download2').onclick=download;
+$('openImport').onclick=()=>openModal(true);
+$('file').onchange=async()=>{try{const f=$('file').files[0];if(!f)return;if(f.size>160000)throw Error('Choose a BASE review under 160 KB.');$('json').value=await f.text();$('message').textContent='Ready to load. Undo can restore the current layout.'}catch(e){$('message').textContent=e.message}};
+$('load').onclick=()=>{try{const next=validate(JSON.parse($('json').value));edit(()=>{state=next});$('modal').close();toast('Loaded all 56 bindings and review notes.')}catch(e){$('message').textContent='Could not load. '+e.message}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('returnText').value);$('message').textContent='Copied. Paste the summary into chat.'}catch{$('returnText').focus();$('returnText').select();$('message').textContent='Selected. Press Cmd+C or Ctrl+C to copy.'}};
+$('reset').onclick=()=>{if(confirm('Restore draft v1 and clear notes? This can be undone.'))edit(()=>{state=fresh()})};
+$('swap').onclick=()=>{if(!discard())return;dirty=false;swapping=!swapping;view='edit';render()};
+$('prev').onclick=()=>selectKey((pos+55)%56);$('next').onclick=()=>selectKey((pos+1)%56);
+$('goEdit').onclick=()=>{$('inspector').scrollIntoView({block:'start'});$('tap').focus({preventScroll:true});$('tap').select()};
+$('undo').onclick=()=>historyMove(true);$('redo').onclick=()=>historyMove(false);
+$('view').onchange=()=>{view=$('view').value;swapping=false;draw()};
+$('different').onchange=review;
+$('binding').onsubmit=e=>{e.preventDefault();const tap=norm($('tap').value),hold=norm($('hold').value);if(!tap&&!hold){$('editHelp').textContent='Enter at least one action. Use None to disable a key.';return}edit(()=>Object.assign(state.keys[pos],{tap,hold}));toast('Applied to #'+pos+' · '+fmt(state.keys[pos]))};
+$('tap').oninput=$('hold').oninput=()=>{dirty=true;$('editHelp').textContent='Pending edit · Apply key to save.'};
+$('flag').onchange=()=>{remember();state.keys[pos].discuss=$('flag').checked;save();review();draw();$('undo').disabled=false;$('redo').disabled=true};
+for(const id of ['keynote','notes']){
+ const input=$(id);
+ input.onfocus=()=>{input.dataset.group='start'};
+ input.oninput=()=>{if(input.dataset.group!=='active'){remember();input.dataset.group='active'}if(id==='notes')state.notes=input.value;else state.keys[pos].note=input.value;save();review();$('undo').disabled=false;$('redo').disabled=true}
+}
+$('applyVariant').onclick=()=>{if(!discard())return;edit(()=>{for(const [i,v] of Object.entries(patch()))Object.assign(state.keys[i],v)});toast('Updated the six edge positions. Thumb bindings preserved.')};
+$('chordForm').onsubmit=e=>{e.preventDefault();testChord($('chord').value)};
+$('clearChord').onclick=()=>testChord('');
+for(const t of ['Cmd + [','Cmd + ]','Cmd + Shift + P','Ctrl + Opt + Cmd + K','Ctrl + Shift + C','Shift + Space','Shift + Enter'])$('samples').append(btn(t,()=>testChord(t),'mini'));
+for(const [id,opts] of [['taps',basic],['holds',holds]])for(const x of opts)$(id).append(new Option(x,x));
+for(const t of ['[',']','Backslash','Grave','Cmd','RCmd','Ctrl','Shift','Esc','Space'])$('palette').append(btn(show(t),()=>{$('tap').value=norm(t);$('tap').oninput()},'mini'));
+render();save();
+</script>
+</html>
