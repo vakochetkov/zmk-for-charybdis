@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Charybdis MK2 · Примерка базового слоя</title>
+<style>
+:root{--paper:#f8f8f4;--ink:#192e32;--sub:#516465;--line:#d9e0dc;--teal:#00665e;--pale:#e0f1eb;--tap:#ffb762;--brown:#642d0c;--red:#a33f34}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.42 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(960px,94%);margin:0 auto;padding:0 0 30px}
+button,textarea{color:inherit;font:inherit}button{cursor:pointer;background:transparent;border:0;padding:0;font-weight:570;transition:background-color .12s}button:focus-visible,textarea:focus-visible{outline:3px solid #407cba;outline-offset:3px}
+[hidden]{display:none!important}
+header,.row,.brand,.legend,.grades,.switches,.steps,.rating,.actions{display:flex;align-items:center}
+header,.row{justify-content:space-between;gap:10px}
+header{padding:20px 0 17px}
+.brand{gap:10px;letter-spacing:-.035em;font-size:18px;font-weight:720}
+.brand small{font-size:11px;color:var(--teal);letter-spacing:.1em;line-height:1;border-left:1px solid #bdc8c3;padding-left:10px}
+.link{color:var(--teal);font-size:14px;padding:7px 0}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
+.switches{border-bottom:1px solid var(--line);justify-content:space-between;gap:8px}
+.switches button{flex:1;display:flex;align-items:center;gap:10px;padding:11px 4px 13px;border-bottom:3px solid transparent;margin-bottom:-1px;font-size:15px;color:var(--sub);white-space:nowrap}
+.switches button[aria-pressed=true]{color:var(--teal);border-bottom-color:var(--teal)}
+.num{display:grid;place-items:center;border-radius:50%;width:25px;height:25px;background:#e7ebe8;font-size:13px;font-variant-numeric:tabular-nums}
+[aria-pressed=true] .num{background:var(--teal);color:white}
+.switches button:hover,.steps button:hover,.rating button:hover,.choose:hover{background:#e8eeea}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.038em;font-weight:680}
+.intro{padding:21px 0 16px;min-height:126px}
+.intro p,#summaryIntro{max-width:850px;color:var(--sub);margin-top:7px;font-size:16px}
+.stage{background:white;border:1px solid var(--line);border-radius:19px;box-shadow:0 3px 7px #21362e05;overflow:hidden}
+.steps{justify-content:center;gap:6px;margin:16px auto 0;flex-wrap:wrap}
+.steps button{display:flex;align-items:center;gap:7px;color:var(--sub);font-size:14px;border:1px solid var(--line);border-radius:32px;padding:7px 15px}
+.steps button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.steps button span{font-size:12px;opacity:.9}
+#guide{text-align:center;max-width:830px;margin:12px auto 0;min-height:48px;padding:0 12px;font-size:16px;line-height:1.43;text-wrap:balance}
+#guide b{font-weight:680;color:var(--teal)}
+#guide strong{color:#923720}
+#board{--gap:clamp(4px,.55vw,7px);display:grid;grid-template-columns:1fr 1fr;gap:7%;width:min(91%,822px);margin:13px auto 0;user-select:none}
+.half{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap);position:relative;align-content:start}
+.key{display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.08;gap:3px;border-radius:9px;border:1px solid #dae0dc;border-bottom:3px solid #d6dcd9;background:#f6f7f5;font-size:clamp(13px,1.76vw,18px);font-weight:550;aspect-ratio:1.22;min-width:0;color:#465858}
+.key small{font-size:clamp(10px,1.24vw,12px);font-weight:550;color:#526766}
+.key .word{font-size:clamp(11px,1.35vw,14px);letter-spacing:-.025em}
+.key.edge{background:#edf4f1;border-color:#ccdbd5;color:#1d4543}
+.key.thumb{margin-top:2px}
+.key.hold{background:var(--teal);border-color:#004b43;color:white}
+.key.hold small,.key.hit small{color:inherit}
+.key.hold small.hot{font-size:clamp(12px,1.5vw,16px);font-weight:750}
+.key.hold .dim,.key.hit .dim{font-size:11px;opacity:.8}
+.key.hit{background:var(--tap);border-color:#db8b35;color:#432207;font-weight:740}
+.key.block{background:#fbe4df;color:#932e26;border:2px dashed var(--red)}
+.key.block small{color:inherit}
+.ball{grid-area:5/3/7/5;justify-self:center;align-self:center;background:radial-gradient(circle at 34% 26%,#fbb9aa 0,#df6151 19%,#bc382f 51%,#802d28 85%);width:55%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 5px #e8eeeb,0 0 0 6px #d6e0db}
+.legend{justify-content:center;gap:22px;color:var(--sub);font-size:13px;margin:15px 6px 16px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:3px;background:var(--teal)}
+.legend .tap{background:var(--tap)}.legend .block{border:1.6px dashed var(--red);background:#fbe4df}
+.grades{justify-content:space-between;padding:14px 20px;gap:10px;border-top:1px solid #e1e6e2;background:#fafbf9}
+.grades h2{font-size:16px;font-weight:630}
+.rating{gap:7px}
+.rating button,.action{background:white;border:1px solid #cdd7d2;padding:9px 15px;font-size:15px;border-radius:10px}
+.rating button[aria-pressed=true],.action.primary{background:var(--teal);border-color:var(--teal);color:white}
+.action:hover{background:#eff5f1}.primary:hover{background:#035149}
+.foot{margin:9px 2px 0;gap:18px}
+.foot p{color:var(--sub);font-size:13px}
+.foot button{white-space:nowrap}
+#summary{border-top:1px solid var(--line);padding-top:25px}
+table{border-collapse:collapse;width:100%;text-align:center;margin:20px 0 8px;font-size:15px}
+th{font-weight:570;color:var(--sub);font-size:14px}
+td,th{padding:13px 8px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child{padding-right:4px;text-align:right}
+tr.chosen{background:var(--pale)}
+.choose{border:1px solid #cdd7d2;border-radius:9px;padding:6px 12px;font-size:14px;background:white}
+.chosen .choose{border-color:var(--teal);color:var(--teal)}
+.good{color:var(--teal)}.bad{color:var(--red)}.meh{color:#865714}
+#summary label{display:block;margin:22px 0 7px;font-weight:600}
+textarea{display:block;width:100%;resize:vertical;background:white;border:1px solid #c7d3cd;border-radius:12px;padding:12px}
+.actions{gap:10px;margin-top:15px;flex-wrap:wrap}
+#message,#saveInfo,#mini{font-size:13px;color:var(--sub);margin-top:10px}
+#fallback{margin-top:10px}
+@media(max-width:795px){
+.switches button{font-size:14px;gap:6px}
+.grades{flex-direction:column;gap:9px;padding:12px}
+#board{width:95%;gap:4%}.key{border-radius:6px;aspect-ratio:1.06}
+.intro{min-height:0}
+}
+@media(max-width:650px){
+header{padding:11px 0}.brand{font-size:15px;gap:6px}.brand small{font-size:10px;padding-left:6px}
+.switches{gap:3px}.switches button{padding:6px 1px 9px;font-size:12px;flex-direction:column;gap:4px}.num{width:21px;height:21px;font-size:12px}
+.intro{padding:14px 0}.intro p,#summaryIntro{font-size:14px}
+.steps{gap:4px;margin-top:12px}.steps button{font-size:12px;padding:7px 8px;gap:4px}.steps button span{display:none}
+#guide{font-size:14px;min-height:59px;margin-top:10px}
+#board{grid-template-columns:1fr;width:min(94%,340px);gap:10px;margin-top:6px}
+.half{gap:3px}.key{aspect-ratio:1.45;border-bottom-width:2px;font-size:15px;gap:1px}.key .word{font-size:12px}.key small{font-size:10px}.key.hold small.hot{font-size:12px}
+.key.thumb{margin-top:0}.ball{width:45%}
+.legend{font-size:12px;margin:11px 2px;gap:14px}
+.rating{gap:4px;flex-wrap:wrap;justify-content:center}.rating button,.action{font-size:14px;padding:9px}
+.foot{align-items:start;gap:6px}.foot button{padding-top:0;font-size:13px}.foot p{font-size:12px}
+table,tbody,td,tr{display:block}thead{display:none}tr{display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid var(--line);padding:8px}
+td{padding:3px 0;border:0}td:last-child{grid-row:1;grid-column:2}td[data-chord]{grid-column:1/-1;display:flex;justify-content:space-between;font-size:14px}
+td[data-chord]::before{content:attr(data-chord);color:var(--sub)}
+}
+@media(min-width:651px) and (max-height:850px){
+header{padding:8px 0}.switches button{padding-top:6px;padding-bottom:9px}
+.intro{padding:13px 0;min-height:105px}.intro p{font-size:15px;margin-top:5px}
+h1{font-size:26px}.steps{margin-top:11px}
+#guide{margin-top:9px;min-height:43px;font-size:15px}
+#board{max-width:min(800px,100vh);margin-top:8px;--gap:5px}
+.legend{margin:11px 0}.grades{padding:10px 18px}.foot{margin-top:5px}
+}
+@media(max-width:380px){.switches button{font-size:11px}.key .word{font-size:10px}.steps button{font-size:11px;padding:6px}.key{aspect-ratio:1.25}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true" fill="#00665e"><g transform="rotate(-12 8 10)"><rect width="14" height="15" x="1" y="2" rx="3"/><rect x="9" y="18" width="6" height="4" rx="1"/></g><g transform="rotate(12 26 10)"><rect width="14" height="15" x="19" y="2" rx="3"/><circle cx="23" cy="19.8" r="2.9" fill="#c94d3a"/></g></svg>Charybdis MK2 <small>BASE</small></div>
+<button class="link" id="toggle">Итоги →</button>
+</header>
+<section id="trial">
+<nav class="switches" id="variants" aria-label="Варианты раскладки"></nav>
+<div class="intro"><h1 id="title"></h1><p id="why"></p></div>
+<div class="stage">
+<nav class="steps" id="chords" aria-label="Сочетания для проверки"></nav>
+<p aria-live="polite" id="guide"></p>
+<div id="board" role="img"></div>
+<div class="legend" id="legend"><span><i></i>Удерживать</span><span><i class="tap"></i>Нажать</span></div>
+<div class="grades">
+<h2 id="question">Как лежат пальцы?</h2>
+<div class="rating" id="rate"></div>
+</div>
+</div>
+<div class="row foot"><p>Просто коснитесь клавиш на своей клавиатуре без нажатия. Нижняя подпись означает удержание.</p><button class="link" id="next">Пропустить →</button></div>
+</section>
+<section id="summary" hidden>
+<h1>Что оставить на базовом слое?</h1>
+<p id="summaryIntro">Выберите вариант для следующей правки. Нажмите на его название, чтобы повторить пробу.</p>
+<table><thead><tr><th>Вариант</th><th>Ctrl + ⌥ + ⌘ + K</th><th>⌘ + ]</th><th>Shift + пробел</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<p id="mini"></p>
+<label for="notes">Что хочется изменить?</label>
+<textarea id="notes" rows="2" maxlength="1100" placeholder="Например, хочу скобки из № 4, а правый Shift из № 3."></textarea>
+<div class="actions"><button class="action primary" id="copy">Скопировать для чата</button><button class="action" id="download">Скачать JSON</button></div>
+<p id="message" role="status"></p><textarea id="fallback" aria-label="Результат для копирования" rows="7" readonly hidden></textarea>
+<p id="saveInfo"></p>
+</section>
+<noscript>Откройте файл в браузере с включённым JavaScript.</noscript>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const el=(tag,cls='',txt='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e};
+const kv=(tap,hold='')=>({tap,hold});
+const v1=[
+'Grave','1','2','3','4','5','6','7','8','9','0','-',
+'LGUI','Q','W','E','R','T','Y','U','I','O','P','Backslash',
+'LCtrl','A','S','D','F','G','H','J','K','L',';','Quote',
+'LAlt','Z|PTR','X','C','V','B','N','M',',','.','/','RAlt',
+'Tab|NAV','Space','Enter|NUM','Esc','Bksp','LShift','LCtrl','Del|NAV'
+].map(s=>kv(...s.split('|')));
+const data=[
+{
+name:'Ergonaut',title:'Привычные края Ergonaut',
+why:'Закрывающая скобка слева от Q, открывающая справа от P. Для пары скобок руки чередуются. Ctrl и Option есть на обеих руках, но для Cmd придётся удерживать ].',
+patch:{12:kv(']','LGUI'),23:kv('['),24:kv('Grave','LCtrl'),35:kv('Quote','RCtrl'),36:kv('-','LAlt'),47:kv('Backslash','RAlt')},
+tasks:[
+[[54,47,12],32,'Слева положите большой палец на <b>Ctrl</b>, мизинец на <b>Cmd</b>. Справа коснитесь <b>Option</b> мизинцем и K средним пальцем. Оцените нагрузку на оба мизинца.'],
+[[],12,'Коснитесь [ и ] по очереди. <strong>Для Cmd + ] не хватает второй клавиши Cmd.</strong> Оба действия назначены на одну кнопку слева от Q.',true],
+]
+},
+{
+name:'Правый Cmd',title:'Отдельный Cmd под правым мизинцем',
+why:'Скобки остаются по краям. Справа от / теперь Cmd, чтобы левая рука могла держать Ctrl и Option. Правого Option здесь нет, а левый делит клавишу с обратной косой чертой.',
+patch:{12:kv(']','LGUI'),23:kv('['),36:kv('Backslash','LAlt'),47:kv('RGUI')},
+tasks:[
+[[54,36,47],32,'Слева положите большой палец на <b>Ctrl</b>, мизинец на <b>Option</b>. Справа поставьте мизинец на <b>Cmd</b>, средний палец на K. Проверьте, не тянет ли правую кисть вниз.'],
+[[47],12,'Сначала коснитесь [ справа и ] слева. Затем оставьте правый мизинец на <b>Cmd</b> рядом с / и коснитесь ] левым мизинцем.']
+]
+},
+{
+name:'Правый Shift',title:'Правый Shift освобождает левый большой палец',
+why:'Shift справа от / удобно сочетать с пробелом и Enter слева. Для Cmd справа нужно удерживать апостроф. Скобки остаются на разных половинах, Option есть только слева.',
+patch:{12:kv(']','LGUI'),23:kv('['),35:kv('Quote','RGUI'),36:kv('Backslash','LAlt'),47:kv('RShift')},
+tasks:[
+[[54,36,35],32,'Слева большой палец на <b>Ctrl</b>, мизинец на <b>Option</b>. Справа мизинец на <b>Cmd</b> рядом с точкой с запятой, средний палец на K. Все правые пальцы в одном ряду.'],
+[[35],12,'Сначала коснитесь [ справа и ] слева. Теперь удерживайте <b>Cmd</b> на апострофе правым мизинцем и коснитесь ] левым. Оцените досягаемость. Задержку проверим в прошивке.'],
+[[47],49,'Правый мизинец на <b>Shift</b>, левый большой палец на пробел. Попробуйте тем же движением дотянуться до Enter, оставив правую кисть на месте.']
+]
+},
+{
+name:'Скобки рядом',title:'Обе скобки под правым мизинцем',
+why:'Клавиша [ стоит справа от P, а ] прямо под ней. Обе срабатывают сразу. Слева от Q освобождается место под отдельный Cmd. Апостроф переезжает вниз на правый Option.',
+patch:{12:kv('LGUI'),23:kv('['),35:kv(']'),36:kv('Backslash','LAlt'),47:kv('Quote','RAlt')},
+tasks:[
+[[54,47,12],32,'Левый большой палец на <b>Ctrl</b>, мизинец на отдельный <b>Cmd</b>. Справа удерживайте <b>Option</b> на апострофе мизинцем и коснитесь K средним пальцем.'],
+[[12],35,'Коснитесь [ и ] сверху вниз одним мизинцем. Теперь положите левый мизинец на <b>Cmd</b> и коснитесь ] правым. Сравните с движением двух рук в варианте 2.']
+]
+}
+];
+const commonShift=[[53],49,'Положите левый большой палец на <b>Shift</b> и попробуйте коснуться пробела. Обе клавиши под одним пальцем. Если кисти неудобно, сравните с № 3.'];
+const chords=['Ctrl + ⌥ + ⌘ + K','⌘ + ]','Shift + пробел'];
+const full=['Ctrl + Option + Cmd + K','Cmd + ]','Shift + пробел'];
+const edges=[12,23,24,35,36,47];
+const labels={LGUI:'Cmd',RGUI:'Cmd',LShift:'Shift',RShift:'Shift',LCtrl:'Ctrl',RCtrl:'Ctrl',LAlt:'Opt',RAlt:'Opt',Backslash:String.fromCharCode(92),Quote:"'",Grave:String.fromCharCode(96),Space:'Пробел',Bksp:'Bksp'};
+const label=k=>labels[k]||k;
+const layout=v=>Object.assign([...v1],data[v].patch);
+const task=(v,t)=>data[v].tasks[t]||commonShift;
+const options=['Удобно','Тянусь','Неудобно'];
+const conflict=['Мешает','Не использую'];
+const answers=(v,t)=>task(v,t)[3]?conflict:options;
+const storage='charybdis-ru-base-trials-1';
+const valid=(x,n)=>Number.isInteger(x)&&x>=0&&x<n;
+const fresh=()=>({v:0,t:0,ratings:data.map(()=>[null,null,null]),favorite:null,notes:'',summary:false});
+let s=fresh(),local=true;
+try{
+ const a=JSON.parse(localStorage.getItem(storage));
+ if(a&&valid(a.v,4)&&valid(a.t,3)&&(a.favorite===null||valid(a.favorite,4))&&typeof a.notes==='string'&&a.notes.length<=1100&&typeof a.summary==='boolean'&&Array.isArray(a.ratings)&&a.ratings.length===4&&a.ratings.every((r,v)=>Array.isArray(r)&&r.length===3&&r.every((x,t)=>x===null||answers(v,t).includes(x))))s=a;
+}catch{}
+function persist(){
+ try{localStorage.setItem(storage,JSON.stringify(s));local=true}catch{local=false}
+ $('saveInfo').textContent=local?'Ответы сохраняются в этом браузере. Чтобы продолжить в чате, вставьте туда скопированный текст или прикрепите JSON.':'В этом браузере автосохранение недоступно. Скопируйте результат или скачайте JSON до закрытия страницы.';
+}
+function button(text,fn,cls='',active){
+ const e=el('button',cls,text);e.onclick=fn;
+ if(active!==undefined)e.setAttribute('aria-pressed',String(active));return e;
+}
+function openTrial(v,t){
+ const moved=s.summary||v!==s.v;
+ s.v=v;s.t=t;s.summary=false;draw();
+ if(typeof window!=='undefined'&&window.scrollY>100){
+  if(moved)window.scrollTo(0,0);else $('chords').scrollIntoView({block:'start'});
+ }
+}
+function advance(){
+ if(s.t<2)openTrial(s.v,s.t+1);
+ else if(s.v<3)openTrial(s.v+1,0);
+ else{s.summary=true;draw();if(typeof window!=='undefined')window.scrollTo(0,0)}
+}
+function board(){
+ const keys=layout(s.v),[held,tap,guide,block]=task(s.v,s.t);
+ $('guide').innerHTML=guide;
+ const root=$('board');root.replaceChildren();
+ root.setAttribute('aria-label',block?'Клавиша ] совмещена с единственным Cmd':full[s.t]+'. '+$('guide').textContent);
+ const slots={48:[5,4],49:[5,5],50:[5,6],51:[5,1],52:[5,2],53:[6,5],54:[6,6],55:[6,1]};
+ for(let h=0;h<2;h++){
+  const side=el('div','half');
+  keys.forEach((k,i)=>{
+   if((i<48?Number(i%12>=6):Number([51,52,55].includes(i)))!==h)return;
+   const hold=held.includes(i),hit=i===tap;
+   const key=el('div','key'+(edges.includes(i)?' edge':'')+(i>=48?' thumb':'')+(hold?' hold':hit?(block?' block':' hit'):''));
+   const [row,col]=slots[i]||[Math.floor(i/12)+1,i%6+1];
+   key.style.gridRow=String(row);key.style.gridColumn=String(col);key.dataset.index=i;
+   const text=label(k.tap),sub=label(k.hold);
+   key.append(el('span',hold&&sub?'dim':text.length>1?'word':'',text));
+   if(sub)key.append(el('small',hold?'hot':hit&&!block?'dim':'',sub));
+   key.title=text+(sub?' · удержание — '+sub:'');
+   side.append(key)
+  });
+  if(h)side.append(el('div','ball'));root.append(side)
+ }
+ $('legend').innerHTML=block?'<span><i class="block"></i>Два действия на одной клавише</span>':'<span><i></i>Удерживать</span><span><i class="tap"></i>Нажать</span>';
+}
+function drawTrial(){
+ const current=data[s.v];
+ $('title').textContent=current.title;$('why').textContent=current.why;
+ $('variants').replaceChildren(...data.map((d,v)=>{
+  const b=button('',()=>openTrial(v,s.t),'',s.v===v);
+  b.append(el('span','num',String(v+1)),el('span','',d.name+(s.ratings[v].every(Boolean)?' ✓':'')));
+  b.setAttribute('aria-label','Вариант '+(v+1)+'. '+d.name);return b
+ }));
+ $('chords').replaceChildren(...chords.map((ch,t)=>{
+  const b=button('',()=>openTrial(s.v,t),'',t===s.t);
+  b.append(el('span','',s.ratings[s.v][t]?'✓':String(t+1)),el('b','',ch));
+  b.setAttribute('aria-label',full[t]);return b
+ }));
+ board();
+ const block=task(s.v,s.t)[3];
+ $('question').textContent=block?'Это сочетание вам нужно?':'Как лежат пальцы?';
+ $('rate').replaceChildren(...answers(s.v,s.t).map(x=>button(x,()=>{s.ratings[s.v][s.t]=x;advance()},'',s.ratings[s.v][s.t]===x)));
+ $('next').textContent=s.t===2&&s.v===3?'К итогам →':s.ratings[s.v][s.t]?'Дальше →':'Пропустить →';
+}
+function variantName(v){return (v+1)+'. '+data[v].name}
+function report(){
+ const lines=['Charybdis MK2 · BASE',s.favorite===null?'Пока без выбора':'Мой выбор — '+variantName(s.favorite)];
+ s.ratings.forEach((row,v)=>{
+  if(row.some(Boolean)||s.favorite===v)lines.push(variantName(v)+' — '+row.map((ans,t)=>full[t]+' '+(ans||'без оценки')).join(' / '));
+ });
+ if(s.notes.trim())lines.push('Пожелания — '+s.notes.trim());
+ return lines.join('\n');
+}
+function review(){
+ if(s.favorite===null)return null;
+ return {schema:'charybdis-base-review/1',baseline:'BastardKB Adapted v1.0',layer:'BASE',
+ keys:layout(s.favorite).map((k,i)=>({i,...k,discuss:false,note:''})),notes:report()};
+}
+function clearMessage(){$('message').textContent='';$('fallback').hidden=true}
+function drawSummary(){
+ $('rows').replaceChildren(...data.map((d,v)=>{
+  const chosen=s.favorite===v,tr=el('tr',chosen?'chosen':''),name=el('td');
+  name.append(button(variantName(v),()=>openTrial(v,0),'link'));tr.append(name);
+  s.ratings[v].forEach((a,t)=>{
+   const td=el('td',a==='Удобно'?'good':a==='Тянусь'?'meh':a==='Неудобно'||a==='Мешает'?'bad':'',a||'—');
+   td.dataset.chord=chords[t];tr.append(td)
+  });
+  const act=el('td');const b=button(chosen?'✓ Выбран':'Выбрать',()=>{s.favorite=chosen?null:v;draw()},'choose',chosen);
+  b.setAttribute('aria-label',(chosen?'Снять выбор варианта ':'Выбрать вариант ')+(v+1));act.append(b);tr.append(act);return tr
+ }));
+ $('mini').textContent=s.favorite===null?'Прочерк означает, что пробы пока не было. Можно отправить оценки и без окончательного выбора.':data[s.favorite].why;
+ $('notes').value=s.notes;
+ $('download').hidden=s.favorite===null;
+}
+function draw(){
+ $('trial').hidden=s.summary;$('summary').hidden=!s.summary;
+ $('toggle').textContent=s.summary?'← К пробам':'Итоги →';
+ clearMessage();if(s.summary)drawSummary();else drawTrial();persist();
+}
+$('toggle').onclick=()=>{s.summary=!s.summary;draw()};
+$('notes').oninput=()=>{s.notes=$('notes').value;clearMessage();persist()};
+$('copy').onclick=async()=>{
+ const text=report();clearMessage();
+ try{await navigator.clipboard.writeText(text);$('message').textContent='Скопировано. Вставьте результат в чат.'}
+ catch{$('message').textContent='Скопируйте выделенный текст через Ctrl + C или ⌘ + C.';$('fallback').value=text;$('fallback').hidden=false;$('fallback').focus();$('fallback').select()}
+};
+$('download').onclick=()=>{
+ const r=review();if(!r)return;
+ const blob=new Blob([JSON.stringify(r,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='Charybdis-BASE-v'+(s.favorite+1)+'.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+ $('message').textContent='JSON содержит все 56 клавиш выбранного варианта и ваши оценки. Его можно прислать в чат или открыть в полном редакторе.'
+};
+$('next').onclick=advance;
+draw();
+</script>
+</body>
+</html>

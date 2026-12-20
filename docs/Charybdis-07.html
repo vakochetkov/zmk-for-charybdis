@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Charybdis MK2 · 07</title>
+<style>
+:root{--paper:#f8f8f4;--ink:#192e32;--sub:#516465;--line:#d9e0dc;--teal:#00665e;--pale:#e0f1eb;--tap:#ffb762;--brown:#642d0c;--red:#a33f34}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.42 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(960px,94%);margin:0 auto;padding:0 0 30px}
+button,textarea{color:inherit;font:inherit}button{cursor:pointer;background:transparent;border:0;padding:0;font-weight:570;transition:background-color .12s}button:focus-visible,textarea:focus-visible{outline:3px solid #407cba;outline-offset:3px}
+[hidden]{display:none!important}
+header,.row,.brand,.legend,.grades,.switches,.steps,.rating,.actions{display:flex;align-items:center}
+header,.row{justify-content:space-between;gap:10px}
+header{padding:20px 0 17px}
+.brand{gap:10px;letter-spacing:-.035em;font-size:18px;font-weight:720}
+.brand small{font-size:11px;color:var(--teal);letter-spacing:.1em;line-height:1;border-left:1px solid #bdc8c3;padding-left:10px}
+.link{color:var(--teal);font-size:14px;padding:7px 0}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.038em;font-weight:680}
+.intro{padding:21px 0 16px;min-height:126px}
+.intro p,#summaryIntro{max-width:850px;color:var(--sub);margin-top:7px;font-size:16px}
+.stage{background:white;border:1px solid var(--line);border-radius:19px;box-shadow:0 3px 7px #21362e05;overflow:hidden}
+#guide{text-align:center;max-width:830px;margin:12px auto 0;min-height:48px;padding:0 12px;font-size:16px;line-height:1.43;text-wrap:balance}
+#guide b{font-weight:680;color:var(--teal)}
+#guide strong{color:#923720}
+#board{--gap:clamp(4px,.55vw,7px);display:grid;grid-template-columns:1fr 1fr;gap:7%;width:min(91%,822px);margin:13px auto 0;user-select:none}
+.half{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap);position:relative;align-content:start}
+.key{display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.08;gap:3px;border-radius:9px;border:1px solid #dae0dc;border-bottom:3px solid #d6dcd9;background:#f6f7f5;font-size:clamp(13px,1.76vw,18px);font-weight:550;aspect-ratio:1.22;min-width:0;color:#465858}
+.key small{font-size:clamp(10px,1.24vw,12px);font-weight:550;color:#526766}
+.key .word{font-size:clamp(11px,1.35vw,14px);letter-spacing:-.025em}
+.key.edge{background:#edf4f1;border-color:#ccdbd5;color:#1d4543}
+.key.thumb{margin-top:2px}
+.key.hold{background:var(--teal);border-color:#004b43;color:white}
+.key.hold small,.key.hit small{color:inherit}
+.key.hold small.hot{font-size:clamp(12px,1.5vw,16px);font-weight:750}
+.key.hold .dim,.key.hit .dim{font-size:11px;opacity:.8}
+.key.hit{background:var(--tap);border-color:#db8b35;color:#432207;font-weight:740}
+.key.block{background:#fbe4df;color:#932e26;border:2px dashed var(--red)}
+.key.block small{color:inherit}
+.ball{grid-area:5/3/7/5;justify-self:center;align-self:center;background:radial-gradient(circle at 34% 26%,#fbb9aa 0,#df6151 19%,#bc382f 51%,#802d28 85%);width:55%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 5px #e8eeeb,0 0 0 6px #d6e0db}
+.legend{justify-content:center;gap:22px;color:var(--sub);font-size:13px;margin:15px 6px 16px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:3px;background:var(--teal)}
+.legend .tap{background:var(--tap)}.legend .block{border:1.6px dashed var(--red);background:#fbe4df}
+header{padding:15px 0}
+.routes,.tabs,.controls,.toolbar,.actions,.decision{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.routes{border-bottom:1px solid var(--line);gap:16px}
+.routes button{display:flex;align-items:center;gap:12px;padding:9px 0 13px;flex:1;border-bottom:3px solid transparent;margin-bottom:-1px;text-align:left}
+.routes button[aria-pressed=true]{border-color:var(--teal)}
+.routes b{font-size:16px;background:#e6ebe7;color:#415d5b;border-radius:9px;padding:6px 11px}
+.routes [aria-pressed=true] b{background:var(--teal);color:white}
+.routes small{color:var(--sub);font-size:14px;font-weight:500}
+.intro{min-height:0;padding:17px 0 14px}.intro p{font-size:15px;margin-top:6px;max-width:none}
+.toolbar{padding:13px 18px;background:#f9faf8;justify-content:space-between;border-bottom:1px solid #e4eae6}
+.tabs button,.controls button,.pill,.decision button,.actions button{border:1px solid #d5dfd9;padding:7px 13px;font-size:14px;border-radius:9px;background:white}
+.controls button{font-size:13px;border-color:transparent;background:transparent;color:var(--sub);padding:7px 9px}
+button:hover:not(.key){color:var(--teal);background:#eaf2ef}
+.tabs [aria-pressed=true],.decision [aria-pressed=true],.actions .primary,.tabs [aria-pressed=true]:hover{background:var(--teal);color:white;border-color:var(--teal)}
+.controls [aria-pressed=true]{background:var(--pale);color:var(--teal)}
+#guide{min-height:45px;margin-top:14px;font-size:15px}
+#board{margin-top:10px;margin-bottom:12px}
+.key{padding:0;width:100%;max-width:100%;font-family:inherit;position:relative}
+.key:hover{outline:2px solid var(--teal);outline-offset:1px}
+.key.void{opacity:0;pointer-events:none}
+.key .tiny{font-size:clamp(10px,1.25vw,13px);letter-spacing:-.03em}
+.key.diff{border-color:#d79f56;background:#fff4df;color:var(--brown)}
+.key.linked{background:#e5f3ef;border-color:#a6cfc2;color:var(--teal)}
+.key.chosen{outline:2px solid #255868;outline-offset:2px}
+.key.faint{opacity:.58}
+.legend{margin:12px auto 15px;font-size:13px;flex-wrap:wrap;gap:6px 20px}
+.legend .gold{background:#fff4df;border:1px solid #d79f56}
+.legend .mint{background:#d5ede5;border:1px solid #95bfb7}
+#readout{background:#f5f8f6;text-align:center;padding:12px 10px;color:#374d4c;font-size:14px;border-top:1px solid #e8ece9}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px;flex-wrap:wrap}
+details{font-size:14px;margin-top:15px;color:var(--sub);border-top:1px solid var(--line);padding:11px 0}
+summary{cursor:pointer;font-weight:600;color:var(--teal)}details p{margin:9px 0}a{color:var(--teal)}
+.notes{margin-top:10px}label{font-weight:600;font-size:14px}
+textarea{padding:12px;display:block;border:1px solid #c8d3ce;border-radius:12px;width:100%;resize:vertical;background:white;margin-top:6px}
+#summary h1{margin:14px 0}h2{font-size:19px;letter-spacing:-.02em}
+.review{margin:15px 0;display:grid;gap:11px}
+.review article{background:white;border-radius:15px;border:1px solid var(--line);padding:14px 18px}
+.review p{font-size:15px;margin-top:5px;color:var(--sub);white-space:pre-wrap;overflow-wrap:anywhere}
+.review strong{color:var(--teal)}
+#status,#local{font-size:13px;color:var(--sub);margin-top:8px}
+@media(max-height:830px) and (min-width:760px){
+header{padding:7px 0}.intro{padding:11px 0}.intro h1{font-size:25px}
+.toolbar{padding:9px 14px}.routes button{padding:7px 0 10px}
+#board{max-width:min(810px,97vh);--gap:4px}#guide{margin-top:10px}
+.legend{margin:9px auto}#readout{padding:9px}.bottom{margin-top:10px}
+}
+@media(max-width:890px){
+#board{width:96%;gap:4%}.key{border-radius:6px;aspect-ratio:1.05}.key .word{font-size:11px}
+.routes small{font-size:13px}.toolbar{justify-content:center;padding:10px}.controls button{font-size:13px}
+}
+@media(max-width:725px){
+header{padding:8px 0}.brand{font-size:16px}
+.routes{gap:6px}.routes button{flex-direction:column;gap:5px;padding:6px 0 8px;text-align:center}.routes b{font-size:14px;padding:5px 11px}.routes small{font-size:11px}
+.intro{padding:12px 0}.intro h1{font-size:21px}.intro p,#guide{font-size:14px}
+.tabs,.controls,.decision{gap:4px;justify-content:center}.tabs button,.controls button,.decision button{font-size:12px;padding:7px 8px}
+#board{grid-template-columns:1fr;width:min(94%,365px);gap:9px;margin-top:8px}
+.half{gap:3px}.key{aspect-ratio:1.4;border-bottom-width:2px;font-size:15px;gap:1px}.key .word{font-size:12px}.key small{font-size:10px}.key.hold small.hot{font-size:12px}
+.key.thumb{margin-top:0}.ball{width:45%}.legend{font-size:12px;margin:9px 5px}
+.bottom{justify-content:center;gap:7px}.toolbar{padding:8px 4px}.key .tiny{font-size:11px}
+}
+@media(max-width:380px){.key .tiny,.key .word{font-size:10px}.key{aspect-ratio:1.25}.tabs button,.controls button,.decision button{font-size:11px;padding:7px 6px}}
+ .routes button{gap:7px;white-space:nowrap}.routes b{font-size:14px}.routes small{font-size:12px}
+#guide{min-height:48px}.key.empty{background:#fbfcfa;border-color:#edf0ed;color:#8a9997;font-weight:400;font-size:12px;border-bottom-width:1px}
+.key.same{color:#687872;background:#f6f8f7}.key .tiny{font-size:clamp(10px,1.2vw,13px)}
+.key .os{font-size:11px}.key.mark{background:#e0efe9;color:#095d57;border-color:#aed6c9}
+.ball.active{box-shadow:0 0 0 4px white,0 0 0 7px var(--teal)}
+#readout{min-height:46px}#readout b{color:var(--teal)}.routes button{justify-content:center}
+.routes [aria-pressed=true] b{background:var(--teal)}
+@media(max-width:850px){.routes{gap:4px}.routes button{flex-direction:column;gap:5px}.routes small{font-size:11px}.routes b{padding:6px 8px;font-size:13px}}
+@media(max-width:440px){.routes small{font-size:10px}.routes b{padding:5px 7px;font-size:12px}.key .tiny{font-size:10px}}
+#comparisons{background:white;border:1px solid var(--line);border-radius:15px;padding:6px 18px;margin-bottom:12px}
+.pair{display:grid;grid-template-columns:155px 1fr 1fr;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid #e9efeb}
+.pair:last-child{border:none}.pair strong{font-size:15px}.mini{display:flex;gap:5px;align-items:center}.mini.left{justify-content:end}
+.cap{border-radius:6px;background:#eef1ef;padding:5px 6px;min-width:48px;display:grid;place-items:center;font-size:13px;font-weight:600;line-height:1.3;min-height:36px}.cap small{color:var(--teal);font-size:11px}
+.cap.active{background:var(--teal);color:white}.cap.bottom{background:#ffead2}.pair p{grid-column:2/4;font-size:13px;line-height:1.4;color:var(--sub);margin-top:-9px}
+#compareTip{padding:8px 0;color:var(--sub);font-size:13px}
+.key.danger{color:#923925;border-color:#dda390;background:#fff2ed}
+@media(max-width:810px){.pair{grid-template-columns:1fr 1fr;gap:9px}.pair strong,.pair p{grid-column:1/3}.pair p{margin:0}.cap{min-width:0;font-size:12px}.mini{flex-wrap:wrap}.cap small{font-size:10px}}
+@media(max-width:550px){.mini{gap:3px}.cap{padding:3px 4px;font-size:11px}.cap.bottom{min-height:25px}#comparisons{padding:5px 10px}}
+.key .tiny{font-size:clamp(10px,1.15vw,12px)}
+.key.same{color:#516865}.key.diff{color:#744305}
+#guide{font-size:15px}.legend{margin-top:9px}
+#compareTip{margin-top:6px}#hint{font-size:13px;color:var(--sub)}
+@media(max-width:500px){.key .word{font-size:11px}.tabs button,.controls button{padding:6px 7px}}
+#legend{flex-wrap:wrap;gap:6px 16px}
+.key.hardware,.legend i.hardware{background:#dff0ed;color:#075c58;border-color:#bddbd4}
+.key.input,.legend i.input{background:#efebfa;color:#52399a;border-color:#d9cff2}
+.key.host,.legend i.host{background:#e4edf7;color:#285682;border-color:#c4d7e8}
+.key.shield,.legend i.shield{background:#ffebcd;color:#7c4709;border-color:#e2c696}
+.legend i.danger{background:#cc4e36}
+.key.chosen{outline:2px solid #0d7770;outline-offset:1px}
+.key small{font-size:clamp(9px,1.14vw,12px)}
+@media(max-width:890px){.toolbar{flex-wrap:wrap}.tabs,.controls{flex-wrap:wrap}.key small{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">Charybdis MK2 <small>07</small></div><button id="results" class="link">Итоги →</button></header>
+<section id="editor">
+<nav id="layers" class="routes" aria-label="Рабочие слои"></nav>
+<div class="intro"><h1 id="heading"></h1><p id="intro"></p></div>
+<div class="stage" id="stage">
+<div class="toolbar"><div class="tabs" id="source" role="group" aria-label="Вид раскладки"></div><div class="controls" id="examples" role="group" aria-label="Примеры"></div></div>
+<p id="guide" aria-live="polite"></p>
+<div id="board" role="group" aria-label="Раскладка"></div>
+<div id="legend" class="legend"></div>
+<div id="readout" aria-live="polite"></div>
+</div>
+<div class="bottom" id="below"><div id="decision" class="decision"></div><button id="next" class="link">К навигации →</button></div>
+<details id="detail"><summary id="explain"></summary><div id="more"></div></details>
+<div class="notes"><label for="notes" id="noteLabel">Замечания</label><textarea id="notes" rows="2" maxlength="390"></textarea></div>
+</section>
+<section id="summary" hidden>
+<h1>Решения по слоям</h1>
+<p>Каждый слой можно согласовать отдельно. Скопируйте итоги в чат или верните JSON с раскладкой и замечаниями.</p>
+<div class="review" id="review"></div>
+<div class="actions"><button id="copy" class="primary">Скопировать для чата</button><button id="download">Скачать JSON</button></div>
+<p id="status" role="status"></p><textarea id="fallback" aria-label="Текст для чата" readonly rows="8" hidden></textarea><p id="local"></p>
+<details><summary>Что именно сохранено</summary><p>Это проект для обсуждения. JSON содержит позиции и выбранные варианты. Основная схема повторяет черновик прошивки. Замечания записываются отдельно и не меняют исходник. Выбор в примерке не управляет клавиатурой и не очищает пары Bluetooth.</p></details>
+</section>
+<noscript>Откройте файл в браузере с включённым JavaScript.</noscript>
+</main>
+<script>
+'use strict';
+const kv=(tap,hold='')=>({tap,hold});
+const v1=[
+'Grave','1','2','3','4','5','6','7','8','9','0','-',
+'LGUI','Q','W','E','R','T','Y','U','I','O','P','Backslash',
+'LCtrl','A','S','D','F','G','H','J','K','L',';','Quote',
+'LAlt','Z|PTR','X','C','V','B','N','M',',','.','/','RAlt',
+'Tab|NAV','Space','Enter|NUM','Esc','Bksp','LShift','LCtrl','Del|NAV'
+].map(s=>kv(...s.split('|')));
+const bkb=Object.assign([...v1],{0:kv('Esc'),12:kv('Tab'),24:kv('LShift'),36:kv('LCtrl'),47:kv('LAlt'),48:kv('LGUI'),50:kv('','Lower'),51:kv('','Raise'),52:kv('Enter'),53:kv('LAlt'),54:kv('Bksp'),55:kv('Del')});
+const ergo=Object.assign([...v1],{12:kv(']','LGUI'),23:kv('['),24:kv('Grave','LCtrl'),35:kv('Quote','RCtrl'),36:kv('-','LAlt'),37:kv('Z'),47:kv('Backslash','RAlt'),48:kv('Tab','E-NUM'),49:kv('Space','LShift'),50:kv('Enter','SYM'),51:kv('Esc','SYM'),52:kv('Bksp','RShift'),53:null,54:null,55:kv('Del','E-NUM')});
+ergo.fill(null,0,12);
+const $=id=>document.getElementById(id);
+const el=(tag,cls='',text='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e};
+const btn=(title,fn,active,cls='')=>{const b=el('button',cls,title);b.onclick=fn;if(active!==undefined)b.setAttribute('aria-pressed',String(active));return b};
+const labels={MB4:'Назад',MB5:'Вперёд',Grave:String.fromCharCode(96),Quote:"'",Backslash:String.fromCharCode(92),LGUI:'Cmd',RGUI:'Cmd',LAlt:'Opt',RAlt:'Opt',LShift:'Shift',RShift:'Shift',RCtrl:'Ctrl',LCtrl:'Ctrl',Space:'Пробел','E-NUM':'NUM',LCLK:'ЛКМ',RCLK:'ПКМ',MCLK:'СКМ',SCROLL:'Скролл',SNIPE:'Точно',C_PREV:'Пред.',C_NEXT:'След.',C_PP:'▶ / Ⅱ',C_MUTE:'Mute',C_VOL_UP:'Звук+',C_VOL_DN:'Звук−',C_BRI_UP:'Ярк+',C_BRI_DN:'Ярк−',KP_ENTER:'Ввод',KP_DOT:'Разд.',KP_PLUS:'+',KP_MINUS:'−',KP_MULTIPLY:'×',KP_DIVIDE:'÷',LANG1:'Kana',LANG2:'Eisu',LANG5:'半/全',INT2:'かな',LANG3:'カタ',LANG4:'ひら','Ctrl⇧J':'ひら','Ctrl⇧K':'カタ','Ctrl⇧;':'半カナ','Ctrl⇧L':'全Ａ'};
+const label=k=>labels[k]||(k.startsWith('KP_N')?k.slice(4):/^KP[0-9]$/.test(k)?k.slice(2):k);
+const human=k=>k==null?'нет клавиши':!k.tap&&!k.hold?'свободно':[label(k.tap),label(k.hold)].filter(Boolean).join(' / ');
+const empty=()=>Array.from({length:56},()=>kv(''));
+function put(a,i,values){values.forEach((v,n)=>a[i+n]=typeof v==='string'?kv(v):v);return a}
+function copy(a,b,ids){for(const i of ids)a[i]=b[i];return a}
+function originalNav(){
+ const a=empty();put(a,0,['F12','F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11']);
+ put(a,12,['C_NEXT']);put(a,23,['C_VOL_UP','C_PP','←','↑','↓','→']);
+ put(a,31,['RShift','RCtrl','RAlt','RGUI','C_MUTE','C_PREV','Home','PgUp','PgDn','End']);
+ put(a,47,['C_VOL_DN']);return copy(a,bkb,[48,49,51,53,54]);
+}
+function originalNum(){
+ const a=empty();put(a,0,symbols);put(a,12,['RGB+']);put(a,18,['[','KP_N7','KP_N8','KP_N9',']']);
+ put(a,24,['RGB','LGUI','LAlt','LCtrl','LShift']);put(a,30,['KP_PLUS','KP_N4','KP_N5','KP_N6','KP_MINUS','KP=','RGB−']);
+ put(a,42,['KP_MULTIPLY','KP_N1','KP_N2','KP_N3','KP_DIVIDE','KP_DOT']);
+ copy(a,bkb,[50,52]);a[55]=kv('KP_N0');return a;
+}
+function originalPtr(){
+ const a=empty();put(a,13,['Zoom','Звук','Вклад.','DPI','DPI↓']);put(a,25,['LGUI','LAlt','LCtrl','LShift','Ист.']);put(a,31,['RShift','RCtrl','RAlt','RGUI']);
+ put(a,38,['SCROLL','SNIPE','Курсор','Свет']);copy(a,bkb,[37,46]);put(a,48,['RCLK','LCLK','MCLK']);put(a,54,['RCLK']);return a;
+}
+const os=['macOS','Windows','Linux'];
+const targets=['Windows','Linux','macOS','Не задана','Не задана'];
+const layouts={"BASE": ["Grave", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "]", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "[", "Shift", "A", "S", "D", "F", "G", "H", "J", "K", "L", ";", "Quote|RCtrl", "=|Ctrl", "Z|PTR", "X", "C", "V", "B", "N", "M", ",", ".", "/", "Backslash|RAlt", "Cmd", "Space", "Enter|NUM", "Esc|NAV", "Bksp", "Opt", "Tab|Ctrl", "Del"], "DH": ["Grave", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "]", "Q", "W", "F", "P", "B", "J", "L", "U", "Y", ";", "[", "Shift", "A", "R", "S", "T", "G", "M", "N", "E", "I", "O", "Quote|RCtrl", "=|Ctrl", "Z|PTR", "X", "C", "D", "V", "K", "H", ",", ".", "/", "Backslash|RAlt", "Cmd", "Space", "Enter|NUM", "Esc|NAV", "Bksp", "Opt", "Tab|Ctrl", "Del"], "NAV": ["F12", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "Next", "CmdLeft", "OptLeft", "OptRight", "CmdRight", "DocUp", "ADJlock", "", "", "", "", "VolUp", "Play", "Left", "Up", "Down", "Right", "DocDown", "", "RShift", "RCtrl", "RAlt", "RCmd", "Mute", "Prev", "Home", "PgUp", "PgDn", "End", "", "", "", "", "", "", "VolDn", "Cmd", "Space", "ADJhold", "NAV", "Bksp", "Opt", "Tab|Ctrl", ""], "PCNAV": ["F12", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "Next", "Home", "CtrlLeft", "CtrlRight", "End", "CtrlHome", "ADJlock", "", "", "", "", "VolUp", "Play", "Left", "Up", "Down", "Right", "CtrlEnd", "", "RShift", "RCtrl", "RAlt", "RCmd", "Mute", "Prev", "Home", "PgUp", "PgDn", "End", "", "", "", "", "", "", "VolDn", "Cmd", "Space", "ADJhold", "NAV", "Bksp", "Opt", "Tab|Ctrl", ""], "NUM": ["~", "!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "_", "", "", "", "", "", "ADJlock", "[", "KP7", "KP8", "KP9", "]", "", "Caps", "Cmd", "Opt", "Ctrl", "Shift", "NumLock", "KP+", "KP4", "KP5", "KP6", "KP-", "KP=", "", "", "", "", "", "", "KP*", "KP1", "KP2", "KP3", "KP/", "KP.", "", "", "NUM", "ADJhold", "Enter", "", "", "KP0"], "PTR": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "MB4", "MB5", "", "", "", "", "", "", "", "", "", "Cmd", "Opt", "Ctrl", "Shift", "", "", "RShift", "RCtrl", "RAlt", "RCmd", "", "", "Z|PTR", "Scroll", "Precision", "", "", "", "", "", "", "", "", "RMB", "LMB", "MMB", "", "", "", "RMB", ""], "ADJ": ["", "BT1", "BT2", "BT3", "BT4", "BT5", "BT5", "BT4", "BT3", "BT2", "BT1", "", "Studio", "Kana", "Hira", "Kata", "Width", "Exit", "Exit", "Width", "Kata", "Hira", "Kana", "Studio", "Lang", "BPrev", "BNext", "USB", "BLE", "DH", "DH", "BLE", "USB", "BNext", "BPrev", "Lang", "", "Bri-", "Bri+", "Eisu", "Mode", "Guard", "Guard", "Mode", "Eisu", "Bri+", "Bri-", "", "", "", "", "", "", "", "", ""], "GUARD": ["Clear", "", "", "", "", "", "", "", "", "", "", "Clear", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "Reset", "", "", "", "", "", "", "", "", "", "", "Reset", "", "", "", "", "", "", "", ""]};
+const codes={"": "&none", "NumLock": "&kp KP_NUMLOCK", "Clear": "&bt BT_CLR", "F4": "&kp F4", "USB": "&out OUT_USB", "ADJhold": "&mo L_ADJ", "N": "&kp N", "Space": "&kp SPACE", "KP2": "&kp KP_N2", "Q": "&kp Q", "Del": "&kp DEL", "Bri+": "&kp C_BRI_UP", "CtrlRight": "&kp LC(RIGHT)", "8": "&kp N8", ".": "&kp DOT", "KP-": "&kp KP_MINUS", "Kana": "&kp INT2", "X": "&kp X", "BT1": "&host6_1", "Guard": "&safety7 L_GUARD 0", "CtrlLeft": "&kp LC(LEFT)", "Next": "&kp C_NEXT", "MB4": "&mkp MB4", "F10": "&kp F10", "KP5": "&kp KP_N5", "O": "&kp O", "3": "&kp N3", "G": "&kp G", "9": "&kp N9", "L": "&kp L", "A": "&kp A", "~": "&kp TILDE", "Quote|RCtrl": "&mt RCTRL SQT", "CtrlEnd": "&kp LC(END)", "F3": "&kp F3", "BT2": "&host6_2", "BLE": "&out OUT_BLE", "2": "&kp N2", "Enter": "&kp RET", "T": "&kp T", "[": "&kp LBKT", "Shift": "&kp LSHFT", "D": "&kp D", "OptLeft": "&kp LA(LEFT)", "6": "&kp N6", "%": "&kp PRCNT", "U": "&kp U", "Ctrl": "&kp LCTRL", "Enter|NUM": "&lt L_NUM RET", "Opt": "&kp LALT", "/": "&kp FSLH", "F5": "&kp F5", "RCtrl": "&kp RCTRL", "E": "&kp E", ";": "&kp SEMI", "@": "&kp AT", "Hira": "&kp LANG4", "KP6": "&kp KP_N6", "BT5": "&host6_5", "S": "&kp S", "#": "&kp HASH", "0": "&kp N0", ")": "&kp RPAR", "_": "&kp UNDER", "KP8": "&kp KP_N8", "K": "&kp K", "Z|PTR": "&ball_lt L_PTR Z", "DH": "&tog L_DH", "&": "&kp AMPS", "KP0": "&kp KP_N0", "1": "&kp N1", "=|Ctrl": "&mt LCTRL EQUAL", "P": "&kp P", "RAlt": "&kp RALT", "VolUp": "&kp C_VOL_UP", "Studio": "UNLOCK_6", "Right": "&kp RIGHT", "NUM": "&mo L_NUM", "*": "&kp STAR", "Esc|NAV": "&lt L_NAV ESC", "Home": "&kp HOME", "H": "&kp H", "KP=": "&kp KP_EQUAL", "KP7": "&kp KP_N7", "Play": "&kp C_PP", "VolDn": "&kp C_VOL_DN", "OptRight": "&kp LA(RIGHT)", "$": "&kp DLLR", "F2": "&kp F2", "F8": "&kp F8", "Caps": "&kp CAPS", "Cmd": "&kp LGUI", "7": "&kp N7", "End": "&kp END", "C": "&kp C", "NAV": "&mo L_NAV", "LMB": "&mkp LCLK", "-": "&kp MINUS", "!": "&kp EXCL", "J": "&kp J", "ADJlock": "&tog L_ADJ", "Lang": "LANG_6", "B": "&kp B", "KP1": "&kp KP_N1", "CmdLeft": "&kp LG(LEFT)", "DocDown": "&kp LG(DOWN)", "Down": "&kp DOWN", "F6": "&kp F6", "V": "&kp V", "M": "&kp M", "KP3": "&kp KP_N3", "MMB": "&mkp MCLK", "Reset": "&sys_reset", "KP.": "&kp KP_DOT", "PgDn": "&kp PG_DN", "W": "&kp W", "RCmd": "&kp RGUI", "]": "&kp RBKT", "Backslash|RAlt": "&mt RALT BSLH", "Width": "&kp LANG5", "F11": "&kp F11", "Left": "&kp LEFT", "KP*": "&kp KP_MULTIPLY", "Mode": "&tog L_PC", "4": "&kp N4", "(": "&kp LPAR", "Scroll": "&mo L_SCROLL", "Prev": "&kp C_PREV", "Bri-": "&kp C_BRI_DN", "KP/": "&kp KP_DIVIDE", "CmdRight": "&kp LG(RIGHT)", "Up": "&kp UP", "5": "&kp N5", "F7": "&kp F7", "Bksp": "&kp BSPC", "CtrlHome": "&kp LC(HOME)", "F12": "&kp F12", "R": "&kp R", "Grave": "&kp GRAVE", "DocUp": "&kp LG(UP)", "Y": "&kp Y", "KP+": "&kp KP_PLUS", ",": "&kp COMMA", "Tab|Ctrl": "&mt LCTRL TAB", "BNext": "&bt BT_NXT", "KP9": "&kp KP_N9", "BPrev": "&bt BT_PRV", "RMB": "&mkp RCLK", "F": "&kp F", "BT3": "&host6_3", "^": "&kp CARET", "Precision": "&mo L_SNIPE", "Mute": "&kp C_MUTE", "Kata": "&kp LANG3", "Exit": "&off6 L_ADJ", "KP4": "&kp KP_N4", "BT4": "&host6_4", "I": "&kp I", "RShift": "&kp RSHFT", "PgUp": "&kp PG_UP", "F9": "&kp F9", "F1": "&kp F1", "MB5": "&mkp MB5", "Eisu": "&kp LANG2"};
+const symbols=layouts.NUM.slice(0,12);
+const names=['BASE','NAV','NUM','PTR','ADJ'],routes=['Печать','Esc','Enter','Z','Настройки'];
+const storeKey='charybdis-07';
+let layer=0,ref=0,example=0,sel=-1,result=false,sys=0,dh=false;
+let st={votes:Array(5).fill(null),notes:Array(5).fill('')};
+try{const x=JSON.parse(localStorage.getItem(storeKey));if(Array.isArray(x.votes)&&x.votes.length===5&&x.votes.every(v=>[null,0,1].includes(v))&&Array.isArray(x.notes)&&x.notes.length===5&&x.notes.every(t=>typeof t==='string'&&t.length<=390))st={votes:x.votes,notes:x.notes}}catch{}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(st));$('local').textContent='Выбор сохранён в браузере. Для обсуждения скопируйте текст или прикрепите JSON.'}catch{$('local').textContent='Сохранение в браузере недоступно. Скопируйте итог перед закрытием.'}}
+Object.assign(labels,{Left:'←',Right:'→',Up:'↑',Down:'↓',VolUp:'Звук+',VolDn:'Звук−',Play:'▶ / Ⅱ',Next:'След.',Prev:'Пред.',CmdLeft:'⌘←',CmdRight:'⌘→',OptLeft:'⌥←',OptRight:'⌥→',CtrlLeft:'⌃←',CtrlRight:'⌃→',DocUp:'⌘↑',DocDown:'⌘↓',CtrlHome:'⌃Home',CtrlEnd:'⌃End',ADJlock:'ADJ ⇅',ADJhold:'ADJ',RMB:'ПКМ',LMB:'ЛКМ',MMB:'СКМ',Scroll:'Скролл',Precision:'Точно',BPrev:'BT−',BNext:'BT+',BT1:'1 Win',BT2:'2 Lin',BT3:'3 Mac',BT4:'4 —',BT5:'5 —','Bri-':'Ярк−','Bri+':'Ярк+',Guard:'Защ.',Exit:'Выход',Width:'半 / 全',Hira:'Hira',Kata:'Kata',Lang:'LANG',Mode:'Mac/PC',Studio:'Studio',Clear:'Очист.',NumLock:'NumLk',DH:'Q / DH','KP.':'Разд.','KP*':'×','KP/':'÷','KP+':'+','KP-':'−','KP=':'='});
+const read=k=>k==='NAV'||k==='NUM'?kv('',k):kv(...k.split('|'));
+const base=()=>layouts[dh?'DH':'BASE'].map(read);
+const mapping=()=>layouts[!layer?(dh?'DH':'BASE'):layer===1&&sys?'PCNAV':names[layer]];
+Object.assign(labels,{RCmd:'Cmd',Guard:'Защ.',Exit:'Выход',Clear:'Clear',ADJlock:'ADJ ⇅',ADJhold:'ADJ ↓'});
+const safety=()=>layer===4&&example===4;
+function actions(){
+ const a=layouts[!layer?(dh?'DH':'BASE'):layer===1&&sys?'PCNAV':safety()?'GUARD':names[layer]].slice();
+ if(layer===4){
+  if(!example){a[50]='Enter|NUM';a[51]='Esc|NAV'}
+  if(example===1){a[50]='Enter|NUM';a[17]='T|ADJ'}
+  if(example===2){a[51]='Esc|NAV';a[18]='Y|ADJ'}
+  if(safety())a[41]=a[42]='Guard';
+ }
+ return a;
+}
+const current=()=>actions().map(read);
+const map=()=>ref===2?ergo:ref?[bkb,originalNav(),originalNum(),originalPtr()][layer]:current();
+const intros=[
+'Сверху на клавише — короткое нажатие, снизу — удержание. Нажмите на клавишу для пояснения.',
+'Держите Esc правым большим пальцем. Левая рука ведёт курсор, правая добавляет модификаторы.',
+'Держите Enter слева. Справа — нампад Lower. Все примеры названы по позициям QWERTY.',
+'Шар двигает курсор и на BASE. Удержание Z включает клики, прокрутку и точное наведение.',
+'Настройки зеркальны. Выберите «Защита», чтобы отдельно увидеть служебные действия.'
+];
+const ex=[
+ [['Обзор',[],[],'Cmd, пробел, Enter/NUM сверху слева. Ниже Option и Tab/Ctrl. Справа Esc/NAV, Backspace и ниже Delete.'],
+ ['[ ]',[],[23,12],'Как в Ergonaut. Открываем справа от P, закрываем слева от Q. Скобки срабатывают сразу.'],
+ ['{ }',[24],[23,12],'В US удерживайте Shift и нажимайте [ или ]. Для } обе клавиши на одном краю. Попробуйте Shift мизинцем, ] безымянным.'],
+ ['( )',[24],[9,10],'С Shift используйте 9 и 0. Второй вариант — удерживать Enter для NUM и нажимать те же цифры.'],
+ ['⌃⌥⌘K',[36,47,48],[32],'Для QWERTY держите = как Ctrl, левым большим пальцем Cmd, правым мизинцем обратный слеш как Alt. Правый средний нажимает K.']],
+ [['Обзор',[51],[],'A S D F дают ← ↑ ↓ →. Справа J K L и точка с запятой дают Shift, Ctrl, Alt и Cmd. Верхний ряд — F12, F1–F10, F11.'],
+ ['Строка',[51],[13,16],''],['Документ',[51],[17,29],''],
+ ['Слово',[51,31],[15],'NAV + J + E выделяет слово вправо. Для выделения по букве замените E на F.'],
+ ['Экран',[51],[37,38,39,40],'Z X C V всегда отправляют Home, Page Up, Page Down, End. В редакторе и в терминале результат может отличаться.'],
+ ['Медиа',[51],[23,35,47],'Справа от [ вниз — громче, без звука, тише. Слева от ] вниз — следующий трек, пауза, предыдущий.']],
+ [['Обзор',[50],[],'Справа сохранены KP0 на Delete и отдельный Enter на месте Backspace. На BASE обычное равенство слева от Z.'],
+ ['507',[50],[32,55,19],'Удерживайте Enter. Нажмите K, Delete, U, затем при необходимости Backspace для подтверждения.'],
+ ['Lock',[50],[24,29],'Caps Lock на месте Shift, Num Lock на G. Это предложенные места из 06. У Ergonaut они на краях ряда Q–P.'],
+ ['Скобки',[50],[18,22],'На Lower остаются оригинальные [ и ] на Y/P. Отдельных фигурных на этом слое больше нет.']],
+ [['Обзор',[37],[],'Сначала пауза около 100 мс. Держите Z 200 мс. На Cmd, пробеле и Enter расположены правая, левая и средняя кнопки мыши.'],
+ ['История',[37],[14,15],'W и E дают кнопки мыши 4 и 5. Переходы зависят от приложения.'],
+ ['Захват',[37,49],[],'Зажмите Z, затем пробел. Катите шар. Отпустите пробел и после него Z.'],
+ ['Скролл',[37,38],[],'Удерживайте Z, добавьте X и катите шар. Отпустите X, чтобы вернуться к движению курсора.'],
+ ['Точность',[37,39],[],'Удерживайте Z, затем C. Прицельтесь шаром, нажмите пробел. Отпустите C и Z.']],
+ [['Обзор',[50,51],[],'Держите Enter до включения NUM, затем зажмите Esc. Отпустите в обратном порядке. Другой путь — сначала Esc, затем Enter.'],
+ ['Слева',[50],[17],'Держите Enter, нажмите T и отпустите обе клавиши. Настройки зафиксированы. Для выхода нажмите T ещё раз.'],
+ ['Справа',[51],[18],'Держите Esc, нажмите Y и отпустите обе клавиши. Для выхода повторно нажмите Y.'],
+ ['Язык',[],[24,35],'Любой LANG меняет источник ввода. Режим Mac/PC задаёт сочетание. Японские команды требуют поддержки IME.'],
+ ['Защита',[41,42],[],'В настройках удерживайте B или N 700 мс. Только тогда нажмите верхний угол для Clear BT или нижний для Reset. Отпустите защиту перед выходом.']]
+];
+function trial(){
+ if(ref)return [[[],[51],[50],[37]][layer],[],ref===2?'Ergonaut One · MAIN. Показаны только 42 штатные клавиши. Цветом отмечены отличия от проекта.':'BastardKB · vendor 4×6. Нажмите на клавишу, чтобы сравнить с проектом.'];
+ const [,a,t,g]=ex[layer][example];
+ if(layer===0&&example===4&&dh)return [a,[42],'В Colemak-DH буква K находится на месте N. Держите Ctrl на =, Cmd под левым большим пальцем и Alt на обратном слеше.'];
+ return [a,t,g||(example===1?(sys?'Home и End':'Cmd + ← и Cmd + →'):(sys?'Ctrl + Home и Ctrl + End':'Cmd + ↑ и Cmd + ↓'))+' · '+os[sys]];
+}
+function zone(k){
+ if(['Clear','Reset','Boot'].includes(k))return 'danger';
+ if(k==='Guard')return 'shield';
+ if(['Lang','Kana','Hira','Kata','Width','Eisu'].includes(k))return 'input';
+ if(['Bri-','Bri+','Mode'].includes(k))return 'host';
+ if(/^BT[1-5]$/.test(k)||['BPrev','BNext','USB','BLE','Studio','DH'].includes(k))return 'hardware';
+ return '';
+}
+const slots={48:[5,4],49:[5,5],50:[5,6],51:[5,1],52:[5,2],53:[6,5],54:[6,6],55:[6,1]};
+const isEmpty=k=>k&&!k.tap&&!k.hold;
+function paint(){
+ const keys=map(),ours=current(),[held,tapped,msg]=trial(),b=base();
+ $('guide').textContent=msg;
+ const root=$('board');root.replaceChildren();
+ for(let side=0;side<2;side++){
+  const half=el('div','half');
+  keys.forEach((k,i)=>{
+   if((i<48?Number(i%12>=6):Number([51,52,55].includes(i)))!==side)return;
+   const [r,c]=(ref===2&&i===55?[5,3]:slots[i])||[Math.floor(i/12)+1,i%6+1];
+   const h=held.includes(i),hit=tapped.includes(i);
+   const same=layer!==0&&human(k)===human(b[i]);
+   const mark=(!layer&&[12,23,36,50,51,52,54].includes(i))||(layer===1&&[25,26,27,28,31,32,33,34].includes(i))||(layer===2&&k&&(k.tap.startsWith('KP_N')||/^KP[0-9]$/.test(k.tap)))||(layer===3&&[38,39,49,50].includes(i));
+   const key=k?btn('',()=>{sel=sel===i?-1:i;paint()},undefined,'key'):el('span','key void');
+   key.style.gridRow=String(r);key.style.gridColumn=String(c);key.dataset.index=i;
+   if(k){
+    const cls=h?'hold':hit?'hit':layer===4&&zone(k.tap)?zone(k.tap):ref&&human(k)!==human(ours[i])?'diff':isEmpty(k)?'empty':ref?'':same?'same':mark?'mark':'';
+    key.className+=' '+cls+(i>=48?' thumb':'')+(i===sel?' chosen':'');
+    const t=isEmpty(k)?'':label(k.tap)||label(k.hold),sub=k.tap&&k.hold?label(k.hold):'';
+    key.append(el('span',h&&sub?'dim':t.length>4?'tiny':t.length>1?'word':'',t));
+    if(sub)key.append(el('small',h?'hot':'',sub));
+    const pos=i<48?label(read(layouts.BASE[i]).tap):'Большой палец · '+human(b[i]);
+    key.title=pos+' → '+human(k);key.setAttribute('aria-label',key.title);
+   }
+   half.append(key)
+  });
+  if(side&&!(layer===0&&ref===2))half.append(el('div','ball'+(!ref&&layer===3&&example>1?' active':'')));
+  root.append(half)
+ }
+ const lg=$('legend');lg.replaceChildren();
+ function tag(c,t){const n=el('span');n.append(el('i',c),el('span','',t));lg.append(n)}
+ if(ref)tag('gold','Отличия от проекта');
+ else if(layer===4&&example===0){tag('hardware','Клавиатура и BT');tag('input','Ввод');tag('host','ОС');tag('shield','Защита')}
+ else{
+  if(held.length)tag('',safety()?'Удерживать одну из двух':'Удерживать');
+  if(tapped.length)tag('tap',layer===4&&example===3?'Одна из двух':tapped.length>1?'По очереди':'Нажать');
+  if(layer===3&&example>1)lg.append(el('span','','Катить шар'));
+  if(!layer&&!example)tag('mint','Изменения BASE');
+  if(safety())tag('danger','Действие сразу после нажатия');
+ }
+ const out=$('readout');
+ out.textContent=[
+ 'Colemak-DH меняет буквы и точку с запятой. Переключение на клавиатуре — ADJ + G или H.',
+ 'ADJ на Y открывает настройки с фиксацией одной рукой. Повторное Y закрывает их.',
+ 'ADJ на T открывает настройки с фиксацией одной рукой. Повторное T закрывает их.',
+ 'Второй правый клик остался на нижней левой клавише Tab/Ctrl. На PTR она заменяет прежний Backspace.',
+ 'Верхний и нижний внешние углы свободны до активации защиты. Подсветка схемы не влияет на клавиатуру.'
+ ][layer];
+ if(ref)out.textContent='Сравнение по физическим позициям. Нажмите интересующую клавишу.';
+ if(sel>=0){
+  const i=sel,k=actions()[i];
+  const help={ADJlock:'Открыть настройки до следующего T или Y',ADJhold:'Временно открыть настройки до отпускания',Exit:'Снять фиксацию настроек',DH:'Переключить QWERTY и Colemak-DH',Clear:'Стереть связь с активным хостом. Потребуется новое сопряжение',Reset:'Мягкая перезагрузка этой половины с тем же кодом',Boot:'Войти в режим прошивки этой половины',Studio:'Разрешить редактирование в ZMK Studio, если сборка его поддерживает',Guard:'Удерживать 700 мс для доступа к служебным действиям',Lang:'Сменить источник ввода в ОС',Mode:'Переключить сочетания навигации и языка, профиль Bluetooth останется тем же',BPrev:'Предыдущий профиль без смены режима команд',BNext:'Следующий профиль без смены режима команд',Width:'半角/全角 · LANG5','Bri-':'Уменьшить яркость дисплея','Bri+':'Увеличить яркость дисплея',Kana:'かな · INT2',Hira:'ひらがな · LANG4',Kata:'カタカナ · LANG3',Eisu:'英数 · LANG2','T|ADJ':'Вход слева с фиксацией','Y|ADJ':'Вход справа с фиксацией','Tab|Ctrl':'Коротко — Tab. Удержание — левый Ctrl','Esc|NAV':'Коротко — Esc. Удержание — NAV','Enter|NUM':'Коротко — Enter. Удержание — NUM','=|Ctrl':'Коротко — знак равенства. Удержание — Ctrl для сочетаний с Cmd'};
+  const txt=help[k]||(/^BT[1-5]$/.test(k)?k+' · '+targets[Number(k.slice(2))-1]:k?codes[k]:'Свободно');
+  out.textContent=ref?(ref===2?'Ergonaut':'BastardKB')+' · '+human(keys[i])+'   /   Проект · '+human(ours[i]):'Позиция '+human(read(layouts.BASE[i]))+'   →   '+txt;
+ }
+}
+const details=[
+ ['Почему остался второй левый Ctrl?',
+ 'Tab и Cmd под одним большим пальцем. Для Ctrl + Cmd удобнее оставить Ctrl ещё и на месте слева от Z. Короткое нажатие на этой позиции даёт =. Оба назначения можно оценить в примере ⌃⌥⌘K.',
+ 'Скобки расположены как у Ergonaut. Тап по ] сразу закрывает скобку. Удержания Cmd на ней нет. В US те же клавиши с Shift дают фигурные скобки.'],
+ ['Когда нужны модификаторы и Page Up / Down?',
+ 'Держите NAV и нажимайте правой рукой J для Shift, K для Ctrl, L для Option/Alt или точку с запятой для Cmd/Win. Левой выбирайте стрелку. Примеры — J + A для выделения на символ, L + F на Mac или K + F на ПК для перехода по словам. На Mac удержание J и точки с запятой вместе с F выделяет до конца строки.',
+ 'Q/R идут к границам строки, W/E перемещают по словам, T/G ведут к границам документа. Z/X/C/V всегда отправляют физические Home, Page Up, Page Down, End. В Windows и Linux Q/R намеренно повторяют Z/V. На Mac Home и End часто прокручивают документ. Page Up и Page Down в некоторых редакторах перемещают и каретку.'],
+ ['Где Lock в оригиналах и что такое RGB?',
+ 'У заводской Charybdis 4×6 vendor на Lower слева находится управление цветной подсветкой клавиатуры. Отдельных Caps Lock и Num Lock нет. В другом варианте, upstream QMK default, Caps Lock стоит справа от /. На Voyager слева от Q расположен Caps Word для одного слова.',
+ 'У Vzhao-L Caps Lock на слое 1 слева от Q. У HeeTuic — нижняя клавиша рядом с Option. У обоих отдельных Num Lock нет. На Ergonaut One оба находятся на NUM. Слева от Q — Num Lock, справа от P — Caps Lock.'],
+ ['Как открывать ссылки и перетаскивать?',
+ 'На PTR держите Z и позицию справа от L для Cmd или позицию K для Ctrl, затем нажмите пробел для левого клика. Для перетаскивания держите пробел, пока двигаете шар.',
+ 'Быстрое нажатие Z печатает букву. Если вместо PTR получается z, выдержите паузу перед удержанием. Не совмещайте X и C.'],
+ ['Зачем отдельные ADJ, выход и защита?',
+ 'ADJ означает Adjust, слой настроек. Есть временный вход двумя руками и фиксируемый одной. Для временного отпустите клавиши, для фиксируемого повторно нажмите T или Y.',
+ 'Кнопки BT1/2/3 выбирают BLE и набор команд для Windows, Linux и macOS. BT4/5 и предыдущий или следующий профиль сохраняют набор команд. Mac/PC переключает только сочетания NAV и LANG. Это полезно для USB. Яркость относится к дисплею и зависит от компьютера.',
+ 'Studio открывает доступ к настройке. Reset перезапускает половину. Bootloader подготавливает её к прошивке. Clear BT удаляет сопряжение только активного профиля.']]
+;
+function openLayer(i){layer=i;ref=example=0;sel=-1;result=false;$('detail').open=false;draw();if(typeof window!=='undefined')window.scrollTo(0,0)}
+function row(id,arr,pick,action){$(id).replaceChildren(...arr.map((name,i)=>btn(name,()=>action(i),pick===i)))}
+function draw(){
+ save();$('summary').hidden=!result;$('editor').hidden=result;$('results').textContent=result?'← К слоям':'Итоги →';
+ if(result){summary();return}
+ $('layers').replaceChildren(...names.map((n,i)=>{const b=btn('',()=>openLayer(i),i===layer);b.append(el('b','',n),el('small','',routes[i]+(st.votes[i]!==null?' ✓':'')));return b}));
+ $('heading').textContent=['Tab, Enter и Esc под большими пальцами','Курсор слева, модификаторы справа','Нампад и символы','Клики и движение шара','Настройки одной рукой'][layer];
+ $('intro').textContent=intros[layer];
+ const list=[['QWERTY','Colemak-DH','BastardKB','Ergonaut'],[...os,'BastardKB'],['Проект','BastardKB'],['Проект','BastardKB'],[]][layer];
+ row('source',list,ref?layer===0?1+ref:list.length-1:layer===0?Number(dh):layer===1?sys:0,i=>{
+ sel=-1;ref=layer===0?Math.max(0,i-1):Number(i===list.length-1);
+ if(!ref&&layer===0)dh=!!i;if(!ref&&layer===1)sys=i;draw()});
+ $('source').hidden=layer===4;
+ row('examples',ex[layer].map(x=>x[0]),example,i=>{example=i;sel=-1;draw()});$('examples').hidden=!!ref;
+ $('decision').hidden=!!ref;
+ row('decision',['Оставить','Обсудить'],st.votes[layer],i=>{st.votes[layer]=st.votes[layer]===i?null:i;draw()});
+ $('next').textContent=layer===4?'К итогам →':'Дальше · '+names[layer+1]+' →';
+ $('explain').textContent=details[layer][0];$('more').replaceChildren(...details[layer].slice(1).map(v=>el('p','',v)));
+ $('notes').value=st.notes[layer];$('noteLabel').textContent='Замечания к '+names[layer];$('notes').placeholder='Какое движение неудобно?';paint()
+}
+const choice=i=>['Оставить','Обсудить'][st.votes[i]]||'Пока без решения';
+function report(){return ['Charybdis MK2 · 07',...names.map((n,i)=>n+' — '+choice(i)+(st.notes[i].trim()?' · '+st.notes[i].trim():''))].join('\n')}
+function review(){return {schema:'charybdis-review/7',notes:report(),votes:st,positions:'Vzhao-L 56, zero-based',layers:layouts,bt:targets,layoutToggle:'ADJ G or H'}}
+function summary(){
+ $('fallback').hidden=true;$('status').textContent='';
+ $('review').replaceChildren(...names.map((n,i)=>{const box=el('article'),r=el('div','row');r.append(el('h2','',n+' · '+choice(i)),btn('Изменить',()=>openLayer(i),undefined,'link'));box.append(r);if(st.notes[i])box.append(el('p','',st.notes[i]));return box}))
+}
+function toggle(){result=!result;draw();if(typeof window!=='undefined')window.scrollTo(0,0)}
+$('results').onclick=toggle;
+$('next').onclick=()=>layer===4?toggle():openLayer(layer+1);
+$('notes').oninput=()=>{st.notes[layer]=$('notes').value;save()};
+$('copy').onclick=async()=>{
+ const t=report();
+ try{await navigator.clipboard.writeText(t);$('status').textContent='Скопировано. Вставьте в чат.'}
+ catch{$('fallback').value=t;$('fallback').hidden=false;$('fallback').focus();$('fallback').select();$('status').textContent='Скопируйте выделенный текст сочетанием ⌘ + C или Ctrl + C.'}
+};
+$('download').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(review(),null,2)],{type:'application/json'}));
+ const a=el('a');a.href=url;a.download='Charybdis-07.json';document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),3000);
+ $('status').textContent='JSON включает все пять схем. Для обсуждения раскладки в чате.'
+};
+draw();
+</script>
+</body>
+</html>
