@@ -1,0 +1,6 @@
+name: charybdis-endpoint-layer
+build:
+  cmake: .
+  kconfig: Kconfig
+  settings:
+    dts_root: .
