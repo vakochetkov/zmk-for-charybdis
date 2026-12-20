@@ -1,0 +1,20 @@
+description: |
+  Turns one layer on or off when the active output endpoint changes, and once
+  shortly after boot. Each state is 0 (layer off), 1 (layer on) or 2 (leave the
+  layer as it is).
+
+compatible: "zmk,endpoint-layer"
+
+properties:
+  layer:
+    type: int
+    required: true
+    description: Layer index to control.
+  ble-profile-states:
+    type: array
+    required: true
+    description: State per BLE profile, starting at profile 0. Missing profiles keep the layer.
+  usb-state:
+    type: int
+    default: 2
+    description: State when the output is USB.

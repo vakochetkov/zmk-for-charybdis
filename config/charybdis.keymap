@@ -1,285 +1,346 @@
+// Charybdis MK2 4x6 keymap, layout v09 (docs/Charybdis-09.html), Vzhao-L main-20250226 hardware.
+// No changes to physical matrix, pins or split roles.
+// Layer numbers 7 (SCROLL) and 8 (SNIPE) are also used by the trackball listener
+// in boards/shields/charybdis/charybdis_right.overlay: keep them in sync, and do not
+// reorder, add or remove layers in ZMK Studio.
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 25
-#include <dt-bindings/zmk/mouse.h>
-#include <input/processors.dtsi>
-#include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <behaviors.dtsi>
-#include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
-#include <dt-bindings/zmk/rgb.h>
 
+#define L_BASE     0
+#define L_DH       1
+#define L_PC       2
+#define L_NUM      3
+#define L_NAV      4
+#define L_PTR      5
+#define L_PCPTR    6
+#define L_SCROLL   7
+#define L_SNIPE    8
+#define L_PCNAV    9
+#define L_PCNUM    10
+#define L_ADJ      11
 
+// Language switch key (NUM + left Shift). Kconfig values are not visible in a keymap,
+// so this is a plain switch.
+// 0: Globe on Mac (needs CONFIG_ZMK_HID_CONSUMER_REPORT_USAGES_FULL=y in charybdis.conf),
+//    GUI+Space on PC.
+// 1: Ctrl-Option-Space on Mac, GUI+Space on PC.
+// 2: F18 on all hosts (configure them first).
+#define LANG_MODE8 0
+#if LANG_MODE8 == 2
+#define LANG_MAC8 &kp F18
+#define LANG_PC8 &kp F18
+#elif LANG_MODE8 == 1
+#define LANG_MAC8 &kp LC(LA(SPACE))
+#define LANG_PC8 &kp LG(SPACE)
+#else
+#define LANG_MAC8 &kp GLOBE
+#define LANG_PC8 &kp LG(SPACE)
+#endif
 
+// Mac/PC command mode follows the active output (module in src/endpoint_layer.c).
+// Per BLE profile 1..5 and for USB: MODE_PC turns the PC layer on, MODE_MAC turns
+// it off, MODE_KEEP leaves it as it is (ADJ B/N toggles it by hand).
+#define MODE_MAC  0
+#define MODE_PC   1
+#define MODE_KEEP 2
 
+// Hold the layer thumbs until the term expires or complete a chord.
 &lt {
-    tapping-term-ms = <200>;
     flavor = "balanced";
+    tapping-term-ms = <200>;
     quick-tap-ms = <150>;
 };
 
-
-&msc {
-    acceleration-exponent = <0>;      // 0
-    time-to-max-speed-ms = <30>;       // 300
-    delay-ms = <0>;                   // 0
-};
-
-
-
 / {
-    // 上下滚动编码器行为
-
-    scroll_vertical_encoder: scroll_vertical_encoder {
+    // No encoders are fitted. To use them, re-enable the encoder nodes in
+    // charybdis.dtsi and the side overlays, CONFIG_EC11 in the .conf files,
+    // these behaviors and the sensor-bindings lines in every layer.
+    /*
+    enc_v6: enc_v6 {
         compatible = "zmk,behavior-sensor-rotate";
         #sensor-binding-cells = <0>;
         bindings = <&msc SCRL_DOWN>, <&msc SCRL_UP>;
-
         tap-ms = <64>;
     };
-
-    // 左右滚动编码器行为
-
-    scroll_horizontal_encoder: scroll_horizontal_encoder {
+    enc_h6: enc_h6 {
         compatible = "zmk,behavior-sensor-rotate";
         #sensor-binding-cells = <0>;
         bindings = <&msc SCRL_LEFT>, <&msc SCRL_RIGHT>;
-
         tap-ms = <64>;
+    };
+    */
+
+    endpoint_layer {
+        compatible = "zmk,endpoint-layer";
+        layer = <L_PC>;
+        //                     BT1      BT2      BT3       BT4        BT5
+        ble-profile-states = <MODE_PC MODE_PC MODE_MAC MODE_KEEP MODE_KEEP>;
+        usb-state = <MODE_KEEP>;
     };
 
     behaviors {
+        edge8: edge_hold_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&kp>, <&kp>;
+            flavor = "balanced";
+            tapping-term-ms = <185>;
+            quick-tap-ms = <0>;
+        };
+        bracket8: bracket_hold_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&kp>, <&kp>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <180>;
+            quick-tap-ms = <0>;
+        };
+        forget8: forget_hold_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&clear_profile8>, <&none>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <1200>;
+            quick-tap-ms = <0>;
+        };
+        boot8: boot_hold_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&bootloader>, <&none>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <1200>;
+            quick-tap-ms = <0>;
+        };
+        reset8: reset_hold_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&sys_reset>, <&none>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <1200>;
+            quick-tap-ms = <0>;
+        };
+        ball_lt: ball_hold_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&mo>, <&kp>;
+            tapping-term-ms = <200>;
+            flavor = "tap-preferred";
+            quick-tap-ms = <0>;
+        };
+        off6: switch_off_only {
+            compatible = "zmk,behavior-toggle-layer";
+            #binding-cells = <1>;
+            toggle-mode = "off";
+        };
     };
-
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+        // Keep both pointer layers below SCROLL and SNIPE for the PMW3610 driver.
+        pc_pointer {
+            if-layers = <L_PC L_PTR>;
+            then-layer = <L_PCPTR>;
+        };
+        pc_navigation {
+            if-layers = <L_PC L_NAV>;
+            then-layer = <L_PCNAV>;
+        };
+        pc_language {
+            if-layers = <L_PC L_NUM>;
+            then-layer = <L_PCNUM>;
+        };
+    };
     macros {
-        To1_macro: To1_macro {
+        clear_profile8: clear_profile8 {
             compatible = "zmk,behavior-macro";
-            label = "To1_macro";
             #binding-cells = <0>;
-            bindings = <&rgb_ug RGB_EFF &rgb_ug RGB_COLOR_HSB(128,100,50) &to 1>;
+            bindings = <&macro_tap &bt BT_CLR>;
         };
-
-        To1_macro_A: To1_macro_A {
+        // BLE output plus profile select. The Mac/PC mode follows via endpoint_layer.
+        host6_1: host6_1 {
             compatible = "zmk,behavior-macro";
-            label = "To1_macro_A";
             #binding-cells = <0>;
-            bindings = <&rgb_ug RGB_COLOR_HSB(128,100,50) &to 1>;
+            wait-ms = <15>;
+            tap-ms = <15>;
+            bindings = <&macro_tap &out OUT_BLE &bt BT_SEL 0>;
         };
-
-        To0_macro: To0_macro {
+        host6_2: host6_2 {
             compatible = "zmk,behavior-macro";
-            label = "To0_macro";
             #binding-cells = <0>;
-            bindings = <&rgb_ug RGB_EFR &to 0>;
+            wait-ms = <15>;
+            tap-ms = <15>;
+            bindings = <&macro_tap &out OUT_BLE &bt BT_SEL 1>;
         };
-
-        To2_macro_A: To2_macro_A {
+        host6_3: host6_3 {
             compatible = "zmk,behavior-macro";
-            label = "To2_macro_A";
             #binding-cells = <0>;
-            bindings = <&rgb_ug RGB_COLOR_HSB(250,100,50) &to 2>;
+            wait-ms = <15>;
+            tap-ms = <15>;
+            bindings = <&macro_tap &out OUT_BLE &bt BT_SEL 2>;
         };
-
-        To2_macro: To2_macro {
+        host6_4: host6_4 {
             compatible = "zmk,behavior-macro";
-            label = "To2_macro";
             #binding-cells = <0>;
-            bindings = <&rgb_ug RGB_EFF &rgb_ug RGB_COLOR_HSB(250,100,50) &to 2>;
+            wait-ms = <15>;
+            tap-ms = <15>;
+            bindings = <&macro_tap &out OUT_BLE &bt BT_SEL 3>;
+        };
+        host6_5: host6_5 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <15>;
+            tap-ms = <15>;
+            bindings = <&macro_tap &out OUT_BLE &bt BT_SEL 4>;
         };
     };
-
     keymap {
         compatible = "zmk,keymap";
-
-        layer_0 {
+        base_layer {
+            display-name = "BASE";
             bindings = <
-&kp ESC         &kp N1  &kp N2  &kp N3        &kp N4     &kp N5      &kp N6     &kp N7     &kp N8     &kp N9            &kp N0    &kp BACKSPACE
-&kp TAB         &kp Q   &kp W   &kp E         &kp R      &kp T       &kp Y      &kp U      &kp I      &kp O             &kp P     &kp BSLH
-&kp LEFT_SHIFT  &kp A   &kp S   &kp D         &kp F      &kp G       &kp H      &kp J      &kp K      &kp L             &kp SEMI  &kp SQT
-&kp LCTRL       &kp Z   &kp X   &kp C         &kp V      &kp B       &kp N      &kp M      &kp COMMA  &kp LEFT_BRACKET  &kp FSLH  &kp MINUS
-                                &kp LEFT_ALT  &kp SPACE  &to 1       &kp LWIN   &kp SPACE
-                                              &mkp MB1   &mkp MB2    &kp ENTER
+                &kp GRAVE  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0  &kp MINUS
+                &bracket8 LALT RBKT  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &bracket8 RALT LBKT
+                &kp LSHFT  &kp A  &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K  &kp L  &kp SEMI  &edge8 RSHFT SQT
+                &edge8 LCTRL EQUAL  &ball_lt L_PTR Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &edge8 RCTRL BSLH
+                &kp LGUI  &kp SPACE  &lt L_NUM RET  &lt L_NAV ESC  &kp BSPC
+                &kp LALT  &mt LCTRL TAB  &kp DEL
             >;
-
-            sensor-bindings = <&scroll_vertical_encoder &scroll_vertical_encoder>;
-                //&inc_dec_kp A B>;
-                //<&scroll_vertical_encoder>,
-                // 编码器1：上下滚动,,
-               //<&scroll_horizontal_encoder>;
-
-            // 编码器2：左右滚动
+            // sensor-bindings = <&enc_v6 &enc_h6>;
         };
-
-        layer_1 {
+        dh_layer {
+            display-name = "DH";
             bindings = <
-&kp F1          &kp F2           &kp F3           &kp F4           &kp F5           &kp F6        &kp F7     &kp F8    &kp F9      &kp F10            &kp F11  &kp F12
-&kp CAPS        &none            &none            &none            &none            &none         &none      &none     &kp UP      &none              &none    &none
-&kp LEFT_SHIFT  &none            &none            &none            &bt BT_NXT       &bt BT_CLR    &none      &kp LEFT  &kp DOWN    &kp RIGHT          &none    &none
-&kp LCTRL       &rgb_ug RGB_BRD  &rgb_ug RGB_BRI  &rgb_ug RGB_EFF  &rgb_ug RGB_TOG  &none         &none      &none     &kp PERIOD  &kp RIGHT_BRACKET  &none    &kp EQUAL
-                                                  &kp LEFT_ALT     &kp SPACE        &to 0         &none      &none
-                                                                   &mkp MB1         &mkp MB2      &kp ENTER
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &kp F  &kp P  &kp B  &kp J  &kp L  &kp U  &kp Y  &kp SEMI  &trans
+                &trans  &trans  &kp R  &kp S  &kp T  &trans  &kp M  &kp N  &kp E  &kp I  &kp O  &trans
+                &trans  &trans  &trans  &trans  &kp D  &kp V  &kp K  &kp H  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans
             >;
-sensor-bindings = <&scroll_vertical_encoder>,
-                 //<&inc_dec_kp A B>;
-                //<&scroll_vertical_encoder>,
-                // 编码器1：上下滚动,,
-               <&scroll_horizontal_encoder>;
+            // sensor-bindings = <&enc_v6 &enc_h6>;
         };
-
-        layer_2 {
+        pc_layer {
+            display-name = "PC";
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &none     &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &none     &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-                        &trans  &trans  &trans    &trans  &trans
-                                &trans  &trans    &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans
             >;
-sensor-bindings = <&scroll_vertical_encoder>,
-                 //<&inc_dec_kp A B>;
-                //<&scroll_vertical_encoder>,
-                // 编码器1：上下滚动,,
-               <&scroll_horizontal_encoder>;
+            // sensor-bindings = <&enc_v6 &enc_h6>;
         };
-
-        layer_3 {
+        num_layer {
+            display-name = "NUM";
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-                        &trans  &trans  &trans    &trans  &trans
-                                &trans  &trans    &trans
+                &kp TILDE  &kp EXCL  &kp AT  &kp HASH  &kp DLLR  &kp PRCNT  &kp CARET  &kp AMPS  &kp STAR  &kp LPAR  &kp RPAR  &kp UNDER
+                &kp KP_NUMLOCK  &none  &none  &none  &none  &tog L_ADJ  &kp LBKT  &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp RBKT  &none
+                LANG_MAC8  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &none  &kp KP_PLUS  &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_MINUS  &kp KP_EQUAL
+                &kp CAPS  &kp LANG2  &kp INT2  &kp LANG4  &kp LANG3  &kp LANG5  &kp KP_MULTIPLY  &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_DIVIDE  &kp KP_DOT
+                &none  &none  &mo L_NUM  &mo L_ADJ  &kp RET
+                &none  &none  &kp KP_N0
             >;
+            // sensor-bindings = <&enc_v6 &enc_h6>;
         };
-
-        layer_4 {
+        nav_layer {
+            display-name = "NAV";
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-                        &trans  &trans  &trans    &trans  &trans
-                                &trans  &trans    &trans
+                &kp F12  &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &kp F11
+                &kp C_NEXT  &kp LG(LEFT)  &kp LA(LEFT)  &kp LA(RIGHT)  &kp LG(RIGHT)  &kp LG(UP)  &tog L_ADJ  &none  &none  &none  &kp C_BRI_UP  &kp C_VOL_UP
+                &kp C_PP  &kp LEFT  &kp UP  &kp DOWN  &kp RIGHT  &kp LG(DOWN)  &none  &kp RSHFT  &kp RCTRL  &kp RALT  &kp RGUI  &kp C_MUTE
+                &kp C_PREV  &kp HOME  &kp PG_UP  &kp PG_DN  &kp END  &none  &none  &none  &none  &none  &kp C_BRI_DN  &kp C_VOL_DN
+                &kp LGUI  &kp SPACE  &mo L_ADJ  &mo L_NAV  &kp BSPC
+                &kp LALT  &mt LCTRL TAB  &none
             >;
+            // sensor-bindings = <&enc_v6 &enc_h6>;
         };
-
-        layer_5 {
+        ptr_layer {
+            display-name = "PTR";
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-                        &trans  &trans  &trans    &trans  &trans
-                                &trans  &trans    &trans
+                &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+                &none  &none  &mkp MB4  &mkp MB5  &none  &none  &none  &none  &none  &none  &none  &none
+                &none  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &none  &none  &kp RSHFT  &kp RCTRL  &kp RALT  &kp RGUI  &none
+                &none  &ball_lt L_PTR Z  &mo L_SCROLL  &mo L_SNIPE  &kp LG(Z)  &kp LG(LS(Z))  &none  &none  &none  &none  &none  &none
+                &mkp RCLK  &mkp LCLK  &mkp MCLK  &none  &none
+                &none  &mkp RCLK  &none
             >;
+            // sensor-bindings = <&enc_v6 &enc_h6>;
         };
-
-        layer_6 {
+        pcptr_layer {
+            display-name = "PCPTR";
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-                        &trans  &trans  &trans    &trans  &trans
-                                &trans  &trans    &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &kp LC(Z)  &kp LC(Y)  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans
             >;
+            // sensor-bindings = <&enc_v6 &enc_h6>;
         };
-
-        layer_7 {
+        scroll_layer {
+            display-name = "SCROLL";
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-                        &trans  &trans  &trans    &trans  &trans
-                                &trans  &trans    &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans
             >;
+            // sensor-bindings = <&enc_v6 &enc_h6>;
         };
-
-        layer_8 {
+        snipe_layer {
+            display-name = "SNIPE";
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-                        &trans  &trans  &trans    &trans  &trans
-                                &trans  &trans    &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans
             >;
+            // sensor-bindings = <&enc_v6 &enc_h6>;
         };
-
-        layer_9 {
+        pcnav_layer {
+            display-name = "PCNAV";
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-                        &trans  &trans  &trans    &trans  &trans
-                                &trans  &trans    &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &kp HOME  &kp LC(LEFT)  &kp LC(RIGHT)  &kp END  &kp LC(HOME)  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &kp LC(END)  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans
             >;
+            // sensor-bindings = <&enc_v6 &enc_h6>;
         };
-
-        layer_10 {
+        pcnum_layer {
+            display-name = "PCNUM";
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
-                        &trans  &trans  &trans    &trans  &trans
-                                &trans  &trans    &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                LANG_PC8  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans
             >;
+            // sensor-bindings = <&enc_v6 &enc_h6>;
         };
-
-        /* layer_2 {
+        adj_layer {
+            display-name = "ADJ";
             bindings = <
-&none  &none   &none    &none   &none         &none         &kp N1         &none         &none     &none  &none   &to 0
-&none  &none   &none    &none   &none         &none         &none         &none          &rgb_ug RGB_BRD &rgb_ug RGB_BRI  &rgb_ug RGB_EFF   &rgb_ug RGB_TOG
-&none  &none   &none    &none   &none         &none         &none         &mkp LCLK     &mkp RCLK  &none  &none   &none
-&none  &none   &none    &none   &bt BT_NXT  &bt BT_CLR    &none         &none         &none     &none  &none   &none
-                                   &none         &none         &none         &none         &none
-                                                 &none         &none         &none
+                &forget8 0 0  &host6_1  &host6_2  &host6_3  &host6_4  &host6_5  &host6_5  &host6_4  &host6_3  &host6_2  &host6_1  &forget8 0 0
+                &studio_unlock  &none  &none  &none  &none  &off6 L_ADJ  &off6 L_ADJ  &none  &none  &none  &none  &studio_unlock
+                &boot8 0 0  &bt BT_PRV  &bt BT_NXT  &out OUT_USB  &out OUT_BLE  &tog L_DH  &tog L_DH  &out OUT_BLE  &out OUT_USB  &bt BT_NXT  &bt BT_PRV  &boot8 0 0
+                &reset8 0 0  &none  &none  &none  &none  &tog L_PC  &tog L_PC  &none  &none  &none  &none  &reset8 0 0
+                &none  &none  &none  &none  &none
+                &none  &none  &none
             >;
-       
-            
+            // sensor-bindings = <&enc_v6 &enc_h6>;
         };
-
-       Mouse {
-            bindings = <
-&none        &none         &none         &none         &none      &none         &none       &none      &none         &none         &none         &none
-&none        &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 3  &none      &bt BT_CLR    &bt BT_CLR  &none      &bt BT_SEL 2  &bt BT_SEL 1  &bt BT_SEL 0  &none
-&none        &trans        &trans        &mkp MCLK     &trans     &none         &none       &trans     &mkp MCLK     &trans        &trans        &none
-&bootloader  &trans        &mkp RCLK     &mo 4         &mkp LCLK  &mo 5         &mo 5       &mkp LCLK  &mo 4         &mkp RCLK     &trans        &bootloader
-                                         &mo 5         &mkp LCLK  &mkp RCLK     &mkp RCLK   &mkp LCLK
-                                                       &none      &trans        &trans
-            >;
-
-            
-        };
-
-        layer_4 {
-            bindings = <
-&trans  &trans  &trans     &trans     &trans     &trans       &trans     &trans     &trans     &trans     &trans  &trans
-&trans  &trans  &trans     &trans     &trans     &trans       &trans     &trans     &trans     &trans     &trans  &trans
-&trans  &trans  &trans     &mkp MCLK  &trans     &trans       &trans     &trans     &mkp MCLK  &trans     &trans  &trans
-&trans  &trans  &mkp RCLK  &trans     &mkp LCLK  &trans       &trans     &mkp LCLK  &trans     &mkp RCLK  &trans  &trans
-                           &trans     &mkp LCLK  &mkp RCLK    &mkp RCLK  &mkp LCLK
-                                      &trans     &trans       &trans
-            >;
-                
-                
-               
-        };
-
-        layer_5 {
-            bindings = <
-&trans  &trans  &trans     &trans     &trans     &trans       &trans     &trans     &trans     &trans     &trans  &trans
-&trans  &trans  &trans     &trans     &trans     &trans       &trans     &trans     &trans     &trans     &trans  &trans
-&trans  &trans  &trans     &mkp MCLK  &trans     &trans       &trans     &trans     &mkp MCLK  &trans     &trans  &trans
-&trans  &trans  &mkp RCLK  &trans     &mkp LCLK  &trans       &trans     &mkp LCLK  &trans     &mkp RCLK  &trans  &trans
-                           &trans     &mkp LCLK  &mkp RCLK    &mkp RCLK  &mkp LCLK
-                                      &trans     &trans       &trans
-            >;
-                
-                
-        };*/
     };
 };
