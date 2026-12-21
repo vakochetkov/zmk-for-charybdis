@@ -11,6 +11,14 @@ Layers: BASE 0, DH 1, PC 2, NUM 3, NAV 4, PTR 5, PCPTR 6, SCROLL 7, SNIPE 8, PCN
 SCROLL and SNIPE numbers are also used by the trackball listener in `charybdis_right.overlay`.
 Do not reorder, add or remove layers in ZMK Studio.
 
+The left Space thumb is Space on a tap and Shift while held, as on Ergonaut One (`space8` in the keymap).
+
+Printable colour chart: [`keymap-drawer/charybdis.png`](keymap-drawer/charybdis.png) (also `.svg`).
+It is drawn from the keymap with [keymap-drawer](https://github.com/caksoylar/keymap-drawer):
+after changing the keymap, run `keymap-drawer/draw.sh` (needs `pip install keymap-drawer resvg-py`).
+
+ZMK Studio for beginners: [`docs/ZMK-Studio-Guide.md`](docs/ZMK-Studio-Guide.md).
+
 ## Firmware parts
 
 - ZMK `v0.3.0`, pinned by commit in `config/west.yml` and `.github/workflows/build.yml`.

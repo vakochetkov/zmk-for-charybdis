@@ -1,0 +1,187 @@
+# keymap-drawer config for config/charybdis.keymap (https://github.com/caksoylar/keymap-drawer).
+# Regenerate the printable layout with keymap-drawer/draw.sh.
+# Keys are coloured by "type"; the colours are in draw_config.svg_extra_style.
+# On OS-dependent keys the big label is the action, the small top label is the Mac
+# shortcut and the small bottom label is the PC shortcut (PC = BT1, BT2).
+parse_config:
+  preprocess: true
+  trans_legend: {t: '', type: trans}
+  sticky_label: sticky
+  toggle_label: lock
+  raw_binding_map:
+    '&none': ''
+    # --- thumbs and hold-taps
+    '&space8 LSHFT SPACE': {t: Space, h: ⇧ Shift, type: mod}
+    '&lt 3 RET': {t: Enter, h: NUM, type: layer}
+    '&lt 4 ESC': {t: Esc, h: NAV, type: layer}
+    '&mt LCTRL TAB': {t: Tab, h: Ctrl, type: mod}
+    '&kp LGUI': {t: "Cmd\nWin", type: mod}
+    '&kp LALT': {t: "Opt\nAlt", type: mod}
+    '&kp LSHFT': {t: ⇧ Shift, type: mod}
+    '&kp LCTRL': {t: Ctrl, type: mod}
+    '&kp RSHFT': {t: ⇧ Shift, type: mod}
+    '&kp RCTRL': {t: Ctrl, type: mod}
+    '&kp RALT': {t: "Opt\nAlt", type: mod}
+    '&kp RGUI': {t: "Cmd\nWin", type: mod}
+    '&kp BSPC': {t: ⌫ Bksp, type: edit}
+    '&kp DEL': {t: Del ⌦, type: edit}
+    '&kp RET': {t: Enter, type: edit}
+    '&kp SPACE': {t: Space, type: edit}
+    '&bracket8 LALT RBKT': {t: ']', h: Opt/Alt, type: sym}
+    '&bracket8 RALT LBKT': {t: '[', h: Opt/Alt, type: sym}
+    '&edge8 RSHFT SQT': {t: "'", h: ⇧ Shift, type: sym}
+    '&edge8 LCTRL EQUAL': {t: '=', h: Ctrl, type: sym}
+    '&edge8 RCTRL BSLH': {t: \, h: Ctrl, type: sym}
+    '&ball_lt 5 Z': {t: Z, h: PTR, type: layer}
+    '&mo 3': {t: NUM, type: layer}
+    '&mo 4': {t: NAV, type: layer}
+    '&mo 7': {t: Scroll, s: hold + ball, type: mouse}
+    '&mo 8': {t: Precise, s: hold + ball, type: mouse}
+    '&mo 11': {t: ADJ, type: layer}
+    '&tog 11': {t: ADJ, h: lock, type: layer}
+    '&off6 11': {t: ADJ, h: exit, type: layer}
+    '&tog 1': {t: DH, h: on/off, type: layer}
+    '&tog 2': {t: Mac/PC, h: switch, type: layer}
+    # --- symbols and numbers
+    '&kp GRAVE': {t: '`', type: sym}
+    '&kp MINUS': {t: '-', type: sym}
+    '&kp SEMI': {t: ;, type: sym}
+    '&kp COMMA': {t: ',', type: sym}
+    '&kp DOT': {t: ., type: sym}
+    '&kp FSLH': {t: /, type: sym}
+    '&kp LBKT': {t: '[', type: sym}
+    '&kp RBKT': {t: ']', type: sym}
+    '&kp TILDE': {t: '~', type: sym}
+    '&kp EXCL': {t: '!', type: sym}
+    '&kp AT': {t: '@', type: sym}
+    '&kp HASH': {t: '#', type: sym}
+    '&kp DLLR': {t: $, type: sym}
+    '&kp PRCNT': {t: '%', type: sym}
+    '&kp CARET': {t: ^, type: sym}
+    '&kp AMPS': {t: '&', type: sym}
+    '&kp STAR': {t: '*', type: sym}
+    '&kp LPAR': {t: (, type: sym}
+    '&kp RPAR': {t: ), type: sym}
+    '&kp UNDER': {t: _, type: sym}
+    '&kp N1': {t: '1', type: num}
+    '&kp N2': {t: '2', type: num}
+    '&kp N3': {t: '3', type: num}
+    '&kp N4': {t: '4', type: num}
+    '&kp N5': {t: '5', type: num}
+    '&kp N6': {t: '6', type: num}
+    '&kp N7': {t: '7', type: num}
+    '&kp N8': {t: '8', type: num}
+    '&kp N9': {t: '9', type: num}
+    '&kp N0': {t: '0', type: num}
+    '&kp KP_N0': {t: '0', type: num}
+    '&kp KP_N1': {t: '1', type: num}
+    '&kp KP_N2': {t: '2', type: num}
+    '&kp KP_N3': {t: '3', type: num}
+    '&kp KP_N4': {t: '4', type: num}
+    '&kp KP_N5': {t: '5', type: num}
+    '&kp KP_N6': {t: '6', type: num}
+    '&kp KP_N7': {t: '7', type: num}
+    '&kp KP_N8': {t: '8', type: num}
+    '&kp KP_N9': {t: '9', type: num}
+    '&kp KP_PLUS': {t: +, type: num}
+    '&kp KP_MINUS': {t: '-', type: num}
+    '&kp KP_MULTIPLY': {t: '*', type: num}
+    '&kp KP_DIVIDE': {t: /, type: num}
+    '&kp KP_EQUAL': {t: '=', type: num}
+    '&kp KP_DOT': {t: ., type: num}
+    '&kp KP_NUMLOCK': {t: Num Lock, type: num}
+    '&kp CAPS': {t: Caps Lock, type: edit}
+    # --- language and Japanese input keys
+    '&kp GLOBE': {t: Lang, s: Globe, h: Win+Space, type: lang}
+    '&kp LC(LA(SPACE))': {t: Lang, s: ⌃⌥Space, h: Win+Space, type: lang}
+    '&kp F18': {t: Lang, s: F18, h: F18, type: lang}
+    '&kp LANG2': {t: Eisu, type: lang}
+    '&kp INT2': {t: Kana, type: lang}
+    '&kp LANG4': {t: Hira, type: lang}
+    '&kp LANG3': {t: Kata, type: lang}
+    '&kp LANG5': {t: Zen, type: lang}
+    # --- navigation (Mac top / PC bottom where they differ)
+    '&kp LEFT': {t: ←, type: nav}
+    '&kp RIGHT': {t: →, type: nav}
+    '&kp UP': {t: ↑, type: nav}
+    '&kp DOWN': {t: ↓, type: nav}
+    '&kp HOME': {t: Home, type: nav}
+    '&kp END': {t: End, type: nav}
+    '&kp PG_UP': {t: PgUp, type: nav}
+    '&kp PG_DN': {t: PgDn, type: nav}
+    '&kp LG(LEFT)': {t: Line start, s: ⌘←, h: Home, type: nav}
+    '&kp LG(RIGHT)': {t: Line end, s: ⌘→, h: End, type: nav}
+    '&kp LA(LEFT)': {t: Word ←, s: ⌥←, h: Ctrl←, type: nav}
+    '&kp LA(RIGHT)': {t: Word →, s: ⌥→, h: Ctrl→, type: nav}
+    '&kp LG(UP)': {t: Doc top, s: ⌘↑, h: Ctrl+Home, type: nav}
+    '&kp LG(DOWN)': {t: Doc end, s: ⌘↓, h: Ctrl+End, type: nav}
+    # --- function and media
+    '&kp F1': {t: F1, type: fn}
+    '&kp F2': {t: F2, type: fn}
+    '&kp F3': {t: F3, type: fn}
+    '&kp F4': {t: F4, type: fn}
+    '&kp F5': {t: F5, type: fn}
+    '&kp F6': {t: F6, type: fn}
+    '&kp F7': {t: F7, type: fn}
+    '&kp F8': {t: F8, type: fn}
+    '&kp F9': {t: F9, type: fn}
+    '&kp F10': {t: F10, type: fn}
+    '&kp F11': {t: F11, type: fn}
+    '&kp F12': {t: F12, type: fn}
+    '&kp C_NEXT': {t: Next, type: media}
+    '&kp C_PREV': {t: Prev, type: media}
+    '&kp C_PP': {t: Play, type: media}
+    '&kp C_VOL_UP': {t: Vol +, type: media}
+    '&kp C_VOL_DN': {t: Vol −, type: media}
+    '&kp C_MUTE': {t: Mute, type: media}
+    '&kp C_BRI_UP': {t: Bright +, type: media}
+    '&kp C_BRI_DN': {t: Bright −, type: media}
+    # --- mouse
+    '&mkp LCLK': {t: Left click, type: mouse}
+    '&mkp RCLK': {t: Right click, type: mouse}
+    '&mkp MCLK': {t: Middle click, type: mouse}
+    '&mkp MB4': {t: Back, s: MB4, type: mouse}
+    '&mkp MB5': {t: Forward, s: MB5, type: mouse}
+    '&kp LG(Z)': {t: Undo, s: ⌘Z, h: Ctrl+Z, type: edit}
+    '&kp LG(LS(Z))': {t: Redo, s: ⌘⇧Z, h: Ctrl+Y, type: edit}
+    # --- system (ADJ)
+    '&host6_1': {t: BT 1, h: PC, type: sys}
+    '&host6_2': {t: BT 2, h: PC, type: sys}
+    '&host6_3': {t: BT 3, h: Mac, type: sys}
+    '&host6_4': {t: BT 4, type: sys}
+    '&host6_5': {t: BT 5, type: sys}
+    '&bt BT_PRV': {t: BT prev, type: sys}
+    '&bt BT_NXT': {t: BT next, type: sys}
+    '&out OUT_USB': {t: USB, s: output, type: sys}
+    '&out OUT_BLE': {t: Bluetooth, s: output, type: sys}
+    '&forget8 0 0': {t: Forget BT, s: hold 1.2 s, type: danger}
+    '&boot8 0 0': {t: Boot, s: hold 1.2 s, type: danger}
+    '&reset8 0 0': {t: Restart, s: hold 1.2 s, type: danger}
+    '&studio_unlock': {t: Studio, h: unlock, type: sys}
+
+draw_config:
+  key_w: 74
+  key_h: 58
+  n_columns: 2
+  append_colon_to_layer_header: false
+  footer_text: >-
+    Charybdis 4x6 · layout v09 · hold Enter + Esc for ADJ ·
+    big label = tap / action · small top = Mac · small bottom = hold or PC
+  svg_extra_style: |
+    svg.keymap { font-family: "DejaVu Sans", "Helvetica Neue", Arial, sans-serif; }
+    rect.key { fill: #ffffff; stroke: #9aa3ad; }
+    rect.key.trans { fill: #f7f7f7; stroke: #dddddd; }
+    rect.key.mod    { fill: #dbeafe; }
+    rect.key.layer  { fill: #ede9fe; }
+    rect.key.held   { fill: #c4b5fd; stroke: #6d28d9; stroke-width: 2; }
+    rect.key.sym    { fill: #ffedd5; }
+    rect.key.num    { fill: #fef9c3; }
+    rect.key.nav    { fill: #dcfce7; }
+    rect.key.edit   { fill: #e2e8f0; }
+    rect.key.fn     { fill: #f1f5f9; }
+    rect.key.media  { fill: #fce7f3; }
+    rect.key.mouse  { fill: #ccfbf1; }
+    rect.key.lang   { fill: #e0f2fe; }
+    rect.key.sys    { fill: #fee2e2; }
+    rect.key.danger { fill: #fca5a5; stroke: #b91c1c; stroke-width: 2; }
+    text.hold, text.shifted { fill: #4b5563; }

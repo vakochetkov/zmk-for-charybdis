@@ -1,0 +1,710 @@
+layout: {zmk_keyboard: charybdis}
+layers:
+  BASE:
+  - {t: '`', type: sym}
+  - {t: '1', type: num}
+  - {t: '2', type: num}
+  - {t: '3', type: num}
+  - {t: '4', type: num}
+  - {t: '5', type: num}
+  - {t: '6', type: num}
+  - {t: '7', type: num}
+  - {t: '8', type: num}
+  - {t: '9', type: num}
+  - {t: '0', type: num}
+  - {t: '-', type: sym}
+  - {t: ']', h: Opt/Alt, type: sym}
+  - Q
+  - W
+  - E
+  - R
+  - T
+  - Y
+  - U
+  - I
+  - O
+  - P
+  - {t: '[', h: Opt/Alt, type: sym}
+  - {t: ⇧ Shift, type: mod}
+  - A
+  - S
+  - D
+  - F
+  - G
+  - H
+  - J
+  - K
+  - L
+  - {t: ;, type: sym}
+  - {t: '''', h: ⇧ Shift, type: sym}
+  - {t: '=', h: Ctrl, type: sym}
+  - {t: Z, h: PTR, type: layer}
+  - X
+  - C
+  - V
+  - B
+  - N
+  - M
+  - {t: ',', type: sym}
+  - {t: ., type: sym}
+  - {t: /, type: sym}
+  - {t: \, h: Ctrl, type: sym}
+  - {t: 'Cmd
+
+      Win', type: mod}
+  - {t: Space, h: ⇧ Shift, type: mod}
+  - {t: Enter, h: NUM, type: layer}
+  - {t: Esc, h: NAV, type: layer}
+  - {t: ⌫ Bksp, type: edit}
+  - {t: 'Opt
+
+      Alt', type: mod}
+  - {t: Tab, h: Ctrl, type: mod}
+  - {t: Del ⌦, type: edit}
+  DH:
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - F
+  - P
+  - B
+  - J
+  - L
+  - U
+  - Y
+  - {t: ;, type: sym}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - R
+  - S
+  - T
+  - {type: trans}
+  - M
+  - N
+  - E
+  - I
+  - O
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - D
+  - V
+  - K
+  - H
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  PC:
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  NUM:
+  - {t: '~', type: sym}
+  - {t: '!', type: sym}
+  - {t: '@', type: sym}
+  - {t: '#', type: sym}
+  - {t: $, type: sym}
+  - {t: '%', type: sym}
+  - {t: ^, type: sym}
+  - {t: '&', type: sym}
+  - {t: '*', type: sym}
+  - {t: (, type: sym}
+  - {t: ), type: sym}
+  - {t: _, type: sym}
+  - {t: Num Lock, type: num}
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: ADJ, h: lock, type: layer}
+  - {t: '[', type: sym}
+  - {t: '7', type: num}
+  - {t: '8', type: num}
+  - {t: '9', type: num}
+  - {t: ']', type: sym}
+  - ''
+  - {t: Lang, h: Win+Space, s: Globe, type: lang}
+  - {t: 'Cmd
+
+      Win', type: mod}
+  - {t: 'Opt
+
+      Alt', type: mod}
+  - {t: Ctrl, type: mod}
+  - {t: ⇧ Shift, type: mod}
+  - ''
+  - {t: +, type: num}
+  - {t: '4', type: num}
+  - {t: '5', type: num}
+  - {t: '6', type: num}
+  - {t: '-', type: num}
+  - {t: '=', type: num}
+  - {t: Caps Lock, type: edit}
+  - {t: Eisu, type: lang}
+  - {t: Kana, type: lang}
+  - {t: Hira, type: lang}
+  - {t: Kata, type: lang}
+  - {t: Zen, type: lang}
+  - {t: '*', type: num}
+  - {t: '1', type: num}
+  - {t: '2', type: num}
+  - {t: '3', type: num}
+  - {t: /, type: num}
+  - {t: ., type: num}
+  - ''
+  - ''
+  - {t: NUM, type: layer}
+  - {t: ADJ, type: layer}
+  - {t: Enter, type: edit}
+  - ''
+  - ''
+  - {t: '0', type: num}
+  NAV:
+  - {t: F12, type: fn}
+  - {t: F1, type: fn}
+  - {t: F2, type: fn}
+  - {t: F3, type: fn}
+  - {t: F4, type: fn}
+  - {t: F5, type: fn}
+  - {t: F6, type: fn}
+  - {t: F7, type: fn}
+  - {t: F8, type: fn}
+  - {t: F9, type: fn}
+  - {t: F10, type: fn}
+  - {t: F11, type: fn}
+  - {t: Next, type: media}
+  - {t: Line start, h: Home, s: ⌘←, type: nav}
+  - {t: Word ←, h: Ctrl←, s: ⌥←, type: nav}
+  - {t: Word →, h: Ctrl→, s: ⌥→, type: nav}
+  - {t: Line end, h: End, s: ⌘→, type: nav}
+  - {t: Doc top, h: Ctrl+Home, s: ⌘↑, type: nav}
+  - {t: ADJ, h: lock, type: layer}
+  - ''
+  - ''
+  - ''
+  - {t: Bright +, type: media}
+  - {t: Vol +, type: media}
+  - {t: Play, type: media}
+  - {t: ←, type: nav}
+  - {t: ↑, type: nav}
+  - {t: ↓, type: nav}
+  - {t: →, type: nav}
+  - {t: Doc end, h: Ctrl+End, s: ⌘↓, type: nav}
+  - ''
+  - {t: ⇧ Shift, type: mod}
+  - {t: Ctrl, type: mod}
+  - {t: 'Opt
+
+      Alt', type: mod}
+  - {t: 'Cmd
+
+      Win', type: mod}
+  - {t: Mute, type: media}
+  - {t: Prev, type: media}
+  - {t: Home, type: nav}
+  - {t: PgUp, type: nav}
+  - {t: PgDn, type: nav}
+  - {t: End, type: nav}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: Bright −, type: media}
+  - {t: Vol −, type: media}
+  - {t: 'Cmd
+
+      Win', type: mod}
+  - {t: Space, type: edit}
+  - {t: ADJ, type: layer}
+  - {t: NAV, type: layer}
+  - {t: ⌫ Bksp, type: edit}
+  - {t: 'Opt
+
+      Alt', type: mod}
+  - {t: Tab, h: Ctrl, type: mod}
+  - ''
+  PTR:
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: Back, s: MB4, type: mouse}
+  - {t: Forward, s: MB5, type: mouse}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: 'Cmd
+
+      Win', type: mod}
+  - {t: 'Opt
+
+      Alt', type: mod}
+  - {t: Ctrl, type: mod}
+  - {t: ⇧ Shift, type: mod}
+  - ''
+  - ''
+  - {t: ⇧ Shift, type: mod}
+  - {t: Ctrl, type: mod}
+  - {t: 'Opt
+
+      Alt', type: mod}
+  - {t: 'Cmd
+
+      Win', type: mod}
+  - ''
+  - ''
+  - {t: Z, h: PTR, type: layer}
+  - {t: Scroll, s: hold + ball, type: mouse}
+  - {t: Precise, s: hold + ball, type: mouse}
+  - {t: Undo, h: Ctrl+Z, s: ⌘Z, type: edit}
+  - {t: Redo, h: Ctrl+Y, s: ⌘⇧Z, type: edit}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: Right click, type: mouse}
+  - {t: Left click, type: mouse}
+  - {t: Middle click, type: mouse}
+  - ''
+  - ''
+  - ''
+  - {t: Right click, type: mouse}
+  - ''
+  PCPTR:
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - Ctl+Z
+  - Ctl+Y
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  SCROLL:
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  SNIPE:
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  PCNAV:
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {t: Home, type: nav}
+  - Ctl+LEFT
+  - Ctl+RIGHT
+  - {t: End, type: nav}
+  - Ctl+HOME
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - Ctl+END
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  PCNUM:
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - Gui+SPACE
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  ADJ:
+  - {t: Forget BT, s: hold 1.2 s, type: danger}
+  - {t: BT 1, h: PC, type: sys}
+  - {t: BT 2, h: PC, type: sys}
+  - {t: BT 3, h: Mac, type: sys}
+  - {t: BT 4, type: sys}
+  - {t: BT 5, type: sys}
+  - {t: BT 5, type: sys}
+  - {t: BT 4, type: sys}
+  - {t: BT 3, h: Mac, type: sys}
+  - {t: BT 2, h: PC, type: sys}
+  - {t: BT 1, h: PC, type: sys}
+  - {t: Forget BT, s: hold 1.2 s, type: danger}
+  - {t: Studio, h: unlock, type: sys}
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: ADJ, h: exit, type: layer}
+  - {t: ADJ, h: exit, type: layer}
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: Studio, h: unlock, type: sys}
+  - {t: Boot, s: hold 1.2 s, type: danger}
+  - {t: BT prev, type: sys}
+  - {t: BT next, type: sys}
+  - {t: USB, s: output, type: sys}
+  - {t: Bluetooth, s: output, type: sys}
+  - {t: DH, h: on/off, type: layer}
+  - {t: DH, h: on/off, type: layer}
+  - {t: Bluetooth, s: output, type: sys}
+  - {t: USB, s: output, type: sys}
+  - {t: BT next, type: sys}
+  - {t: BT prev, type: sys}
+  - {t: Boot, s: hold 1.2 s, type: danger}
+  - {t: Restart, s: hold 1.2 s, type: danger}
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: Mac/PC, h: switch, type: layer}
+  - {t: Mac/PC, h: switch, type: layer}
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: Restart, s: hold 1.2 s, type: danger}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
