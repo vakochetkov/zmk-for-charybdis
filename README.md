@@ -13,7 +13,10 @@ Do not reorder, add or remove layers in ZMK Studio.
 
 The left Space thumb is Space on a tap and Shift while held, as on Ergonaut One (`space8` in the keymap).
 
-Printable colour chart: [`keymap-drawer/charybdis.png`](keymap-drawer/charybdis.png) (also `.svg`).
+Printable colour charts (also as `.svg`):
+- [`keymap-drawer/stacked.png`](keymap-drawer/stacked.png): all layers on one keyboard, other layers in coloured corners.
+- [`keymap-drawer/charybdis.png`](keymap-drawer/charybdis.png): one diagram per layer.
+
 It is drawn from the keymap with [keymap-drawer](https://github.com/caksoylar/keymap-drawer):
 GitHub Actions (`.github/workflows/draw.yml`) redraws it after every push that changes the keymap
 and commits it to the same branch, so pull before your next push. To draw locally, run `keymap-drawer/draw.sh`
