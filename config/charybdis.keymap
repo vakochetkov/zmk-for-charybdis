@@ -91,6 +91,19 @@
             tapping-term-ms = <185>;
             quick-tap-ms = <0>;
         };
+        // Space on tap, left Shift on hold (as on Ergonaut One).
+        // balanced: Shift only when another key is pressed AND released while
+        // Space is still down, so fast "space-letter" rolls stay a space.
+        // quick-tap 0: a fast tap-then-hold gives Shift (for ". The"), so
+        // holding Space does not auto-repeat spaces.
+        space8: space_shift_hold_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&kp>, <&kp>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <0>;
+        };
         bracket8: bracket_hold_tap {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -205,7 +218,7 @@
                 &bracket8 LALT RBKT  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &bracket8 RALT LBKT
                 &kp LSHFT  &kp A  &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K  &kp L  &kp SEMI  &edge8 RSHFT SQT
                 &edge8 LCTRL EQUAL  &ball_lt L_PTR Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &edge8 RCTRL BSLH
-                &kp LGUI  &kp SPACE  &lt L_NUM RET  &lt L_NAV ESC  &kp BSPC
+                &kp LGUI  &space8 LSHFT SPACE  &lt L_NUM RET  &lt L_NAV ESC  &kp BSPC
                 &kp LALT  &mt LCTRL TAB  &kp DEL
             >;
             // sensor-bindings = <&enc_v6 &enc_h6>;
