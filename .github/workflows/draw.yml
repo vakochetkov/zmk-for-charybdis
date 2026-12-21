@@ -1,0 +1,49 @@
+# Redraws the printable keymap chart (keymap-drawer/charybdis.svg, .png, .yaml)
+# whenever the keymap or the drawing config changes, and commits the result to
+# the same branch as github-actions[bot]. Pull before your next push.
+# Commits made with GITHUB_TOKEN do not start other workflows, so this does not loop
+# and does not trigger a second firmware build.
+name: Draw keymap
+
+on:
+  push:
+    paths:
+      - config/charybdis.keymap
+      - config/boards/shields/charybdis/charybdis.dtsi
+      - keymap-drawer/config.yaml
+      - keymap-drawer/draw.sh
+      - .github/workflows/draw.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: draw-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install keymap-drawer, resvg and fonts
+        run: |
+          sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+          pip install keymap-drawer==0.23.0 resvg-py==0.5.0
+
+      - name: Draw
+        run: keymap-drawer/draw.sh
+
+      - name: Commit if changed
+        run: |
+          git add keymap-drawer/charybdis.svg keymap-drawer/charybdis.png keymap-drawer/charybdis.yaml
+          if git diff --cached --quiet; then
+            echo "Chart already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898583+github-actions[bot]@users.noreply.github.com"
+          git commit -m "keymap-drawer: redraw chart"
+          git push

@@ -15,7 +15,9 @@ The left Space thumb is Space on a tap and Shift while held, as on Ergonaut One 
 
 Printable colour chart: [`keymap-drawer/charybdis.png`](keymap-drawer/charybdis.png) (also `.svg`).
 It is drawn from the keymap with [keymap-drawer](https://github.com/caksoylar/keymap-drawer):
-after changing the keymap, run `keymap-drawer/draw.sh` (needs `pip install keymap-drawer resvg-py`).
+GitHub Actions (`.github/workflows/draw.yml`) redraws it after every push that changes the keymap
+and commits it to the same branch, so pull before your next push. To draw locally, run `keymap-drawer/draw.sh`
+(needs `pip install keymap-drawer resvg-py`).
 
 ZMK Studio for beginners: [`docs/ZMK-Studio-Guide.md`](docs/ZMK-Studio-Guide.md).
 
