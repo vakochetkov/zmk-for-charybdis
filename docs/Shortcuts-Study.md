@@ -1,7 +1,8 @@
 # Shortcuts and thumb cluster study (towards v10)
 
 Draft for discussion, based on the first day with the v9 firmware.
-Nothing here is in the firmware yet.
+Nothing here is in the firmware yet. The interactive version, with live comparison against BastardKB,
+Ergonaut One and your own thumb variant, is `Shortcuts-Study.html`.
 
 Feedback this study answers:
 
