@@ -1,4 +1,4 @@
-<svg width="1590" height="753" viewBox="0 0 1590 753" class="keymap" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="1590" height="770" viewBox="0 0 1590 770" class="keymap" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <style>/* inherit to force styles through use tags */
 svg path {
     fill: inherit;
@@ -464,20 +464,20 @@ text.br { fill: #b91c1c; }
 <text x="40" y="-40" class="key base tr">Vol−</text>
 <text x="40" y="40" class="key base br">Reset</text>
 </g>
-<g transform="translate(436, 450)" class="key base keypos-48">
+<g transform="translate(436, 450) rotate(12.0)" class="key base keypos-48">
 <rect rx="6" ry="6" x="-42" y="-42" width="84" height="84" class="key base"/>
 <text x="0" y="0" class="key base tap">
 <tspan x="0" dy="-0.6em">Cmd</tspan><tspan x="0" dy="1.2em">Win</tspan>
 </text>
 <text x="-40" y="40" class="key base bl">RClick</text>
 </g>
-<g transform="translate(536, 479)" class="key base keypos-49">
+<g transform="translate(536, 479) rotate(22.0)" class="key base keypos-49">
 <rect rx="6" ry="6" x="-42" y="-42" width="84" height="84" class="key base"/>
 <text x="0" y="-7" class="key base tap">Space</text>
 <text x="0" y="17" class="key base hold">⇧ Shift</text>
 <text x="-40" y="40" class="key base bl">LClick</text>
 </g>
-<g transform="translate(628, 527)" class="key base keypos-50">
+<g transform="translate(628, 527) rotate(32.0)" class="key base keypos-50">
 <rect rx="6" ry="6" x="-42" y="-42" width="84" height="84" class="key base"/>
 <text x="0" y="-7" class="key base tap">Tab</text>
 <text x="0" y="17" class="key base hold">NUM</text>
@@ -485,40 +485,40 @@ text.br { fill: #b91c1c; }
 <text x="40" y="-40" class="key base tr">ADJ</text>
 <text x="-40" y="40" class="key base bl">MClick</text>
 </g>
-<g transform="translate(902, 527)" class="key base keypos-51">
+<g transform="translate(902, 527) rotate(-32.0)" class="key base keypos-51">
 <rect rx="6" ry="6" x="-42" y="-42" width="84" height="84" class="key base"/>
 <text x="0" y="-7" class="key base tap">Esc</text>
 <text x="0" y="17" class="key base hold">NAV</text>
 <text x="-40" y="-40" class="key base tl">ADJ</text>
 <text x="40" y="-40" class="key base tr">●</text>
 </g>
-<g transform="translate(995, 479)" class="key base keypos-52">
+<g transform="translate(995, 479) rotate(-22.0)" class="key base keypos-52">
 <rect rx="6" ry="6" x="-42" y="-42" width="84" height="84" class="key base"/>
 <text x="0" y="0" class="key base tap">
 <tspan x="0" dy="-0.6em">⌫</tspan><tspan x="0" dy="1.2em">Bksp</tspan>
 </text>
 <text x="-40" y="-40" class="key base tl">Enter</text>
 </g>
-<g transform="translate(502, 578)" class="key base keypos-53">
+<g transform="translate(502, 578) rotate(22.0)" class="key base keypos-53">
 <rect rx="6" ry="6" x="-42" y="-42" width="84" height="84" class="key base"/>
 <text x="0" y="0" class="key base tap">
 <tspan x="0" dy="-0.6em">Opt</tspan><tspan x="0" dy="1.2em">Alt</tspan>
 </text>
 </g>
-<g transform="translate(592, 628)" class="key base keypos-54">
+<g transform="translate(592, 628) rotate(32.0)" class="key base keypos-54">
 <rect rx="6" ry="6" x="-42" y="-42" width="84" height="84" class="key base"/>
 <text x="0" y="-7" class="key base tap">Enter</text>
 <text x="0" y="17" class="key base hold">Ctrl</text>
 <text x="-40" y="40" class="key base bl">RClick</text>
 </g>
-<g transform="translate(938, 628)" class="key base keypos-55">
+<g transform="translate(938, 628) rotate(-32.0)" class="key base keypos-55">
 <rect rx="6" ry="6" x="-42" y="-42" width="84" height="84" class="key base"/>
 <text x="0" y="0" class="key base tap">
 <tspan x="0" dy="-0.6em">Del</tspan><tspan x="0" dy="1.2em">⌦</tspan>
 </text>
 <text x="-40" y="-40" class="key base tl">0</text>
 </g>
-<g transform="translate(585, 495)" class="key legend keypos-56">
+<g transform="translate(765, 180)" class="key legend keypos-56">
 <rect rx="6" ry="6" x="-42" y="-42" width="84" height="84" class="key legend"/>
 <text x="0" y="-7" class="key legend tap">BASE</text>
 <text x="0" y="17" class="key legend hold">hold</text>
@@ -529,4 +529,4 @@ text.br { fill: #b91c1c; }
 </g>
 </g>
 </g>
-<text x="1560.0" y="733.0" class="footer">NUM green ↖ · NAV blue ↗ · PTR purple ↙ · ADJ red ↘ · ● = key you hold · grey = BASE hold</text></svg>
+<text x="1560.0" y="750.0" class="footer">NUM green ↖ · NAV blue ↗ · PTR purple ↙ · ADJ red ↘ · ● = key you hold · grey = BASE hold</text></svg>

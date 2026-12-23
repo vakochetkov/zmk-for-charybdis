@@ -63,9 +63,17 @@ def text(key, layer=""):
 
 
 def physical_keys():
-    """(x, y) of every key, in key units, from the ZMK physical layout."""
-    attrs = re.findall(r"&key_physical_attrs\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)", DTSI.read_text())
-    return [(int(x) / 100, int(y) / 100) for _w, _h, x, y in attrs]
+    """Position and rotation of every key, in key units, from the ZMK physical layout."""
+    attrs = re.findall(
+        r"&key_physical_attrs\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+\(?(-?\d+)\)?\s+(\d+)\s+(\d+)",
+        DTSI.read_text())
+    keys = []
+    for _w, _h, x, y, r, rx, ry in attrs:
+        k = {"x": int(x) / 100, "y": int(y) / 100}
+        if int(r):
+            k.update(r=int(r) / 100, rx=int(rx) / 100, ry=int(ry) / 100)
+        keys.append(k)
+    return keys
 
 
 def main():
@@ -85,16 +93,16 @@ def main():
                 out[corner] = c
         keys.append(out)
 
-    # Legend key in the gap between the halves.
+    # Legend key in the empty gap between the halves, above the thumbs.
     keys.append({"t": "BASE", "h": "hold", "tl": "NUM", "tr": "NAV",
                  "bl": "PTR", "br": "ADJ", "type": "legend"})
     layout = physical_keys()
-    layout.append((6, 5))
+    layout.append({"x": 8, "y": 1.5})
 
     (HERE / "stacked.yaml").write_text(yaml.safe_dump(
         {"layers": {"Charybdis 4x6 · all layers": keys}}, allow_unicode=True, sort_keys=False))
     (HERE / "stacked-layout.json").write_text(json.dumps(
-        {"layouts": {"LAYOUT": {"layout": [{"x": x, "y": y} for x, y in layout]}}}, indent=1))
+        {"layouts": {"LAYOUT": {"layout": layout}}}, indent=1))
 
 
 def fix_svg(path):
