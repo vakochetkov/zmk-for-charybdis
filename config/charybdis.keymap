@@ -1,4 +1,5 @@
 // Charybdis MK2 4x6 keymap, layout v09 (docs/Charybdis-09.html), Vzhao-L main-20250226 hardware.
+// v09 change: Tab and Enter swapped on the thumbs (NUM/Tab, Ctrl/Enter).
 // No changes to physical matrix, pins or split roles.
 // Layer numbers 7 (SCROLL) and 8 (SNIPE) are also used by the trackball listener
 // in boards/shields/charybdis/charybdis_right.overlay: keep them in sync, and do not
@@ -103,6 +104,19 @@
             flavor = "balanced";
             tapping-term-ms = <200>;
             quick-tap-ms = <0>;
+        };
+        // Enter on tap, left Ctrl on hold (lower inner left thumb).
+        // balanced: Ctrl only when another key is pressed AND released while this one
+        // is still down, so rolling from Enter into the next word stays an Enter
+        // (the default mod-tap would turn that roll into Ctrl + letter).
+        // quick-tap 150: tap then hold repeats Enter.
+        ent8: enter_ctrl_hold_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&kp>, <&kp>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <150>;
         };
         bracket8: bracket_hold_tap {
             compatible = "zmk,behavior-hold-tap";
@@ -228,8 +242,8 @@
                 &bracket8 LALT RBKT  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &bracket8 RALT LBKT
                 &kp LSHFT  &kp A  &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K  &kp L  &kp SEMI  &edge8 RSHFT SQT
                 &edge8 LCTRL EQUAL  &ball_lt L_PTR Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &edge8 RCTRL BSLH
-                &kp LGUI  &space8 LSHFT SPACE  &lt L_NUM RET  &lt L_NAV ESC  &kp BSPC
-                &kp LALT  &mt LCTRL TAB  &kp DEL
+                &kp LGUI  &space8 LSHFT SPACE  &lt L_NUM TAB  &lt L_NAV ESC  &kp BSPC
+                &kp LALT  &ent8 LCTRL RET  &kp DEL
             >;
             // sensor-bindings = <&enc_v6 &enc_h6>;
         };
@@ -277,7 +291,7 @@
                 &kp C_PP  &kp LEFT  &kp UP  &kp DOWN  &kp RIGHT  &kp LG(DOWN)  &none  &kp RSHFT  &kp RCTRL  &kp RALT  &kp RGUI  &kp C_MUTE
                 &kp C_PREV  &kp HOME  &kp PG_UP  &kp PG_DN  &kp END  &none  &none  &none  &none  &none  &kp C_BRI_DN  &kp C_VOL_DN
                 &kp LGUI  &kp SPACE  &mo L_ADJ  &mo L_NAV  &kp BSPC
-                &kp LALT  &mt LCTRL TAB  &none
+                &kp LALT  &ent8 LCTRL RET  &none
             >;
             // sensor-bindings = <&enc_v6 &enc_h6>;
         };

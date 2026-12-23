@@ -4,8 +4,8 @@
 Each key shows its BASE legend in the centre (hold function at the bottom) and,
 in coloured corners, what it does on the other layers:
 
-    top-left  NUM (hold Enter)      top-right     NAV (hold Esc)
-    bottom-left PTR (hold Z)        bottom-right  ADJ (hold Enter + Esc)
+    top-left  NUM (hold Tab)        top-right     NAV (hold Esc)
+    bottom-left PTR (hold Z)        bottom-right  ADJ (hold Tab + Esc)
 
 Mac/PC keys show the action (for example "Word→"), which is the same on both.
 An extra legend key is placed in the gap between the halves.
