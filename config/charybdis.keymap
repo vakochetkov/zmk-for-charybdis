@@ -172,6 +172,16 @@
             #binding-cells = <0>;
             bindings = <&macro_tap &bt BT_CLR>;
         };
+        // Studio over USB: ZMK Studio only answers on the connection the keyboard is
+        // typing on, and the host keys (host6_*) select Bluetooth. This switches typing to
+        // USB, then unlocks Studio. Press a host key (ADJ + number row) to go back.
+        studio8: studio_usb_unlock {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <30>;
+            tap-ms = <15>;
+            bindings = <&macro_tap &out OUT_USB &studio_unlock>;
+        };
         // BLE output plus profile select. The Mac/PC mode follows via endpoint_layer.
         host6_1: host6_1 {
             compatible = "zmk,behavior-macro";
@@ -347,7 +357,7 @@
             display-name = "ADJ";
             bindings = <
                 &forget8 0 0  &host6_1  &host6_2  &host6_3  &host6_4  &host6_5  &host6_5  &host6_4  &host6_3  &host6_2  &host6_1  &forget8 0 0
-                &studio_unlock  &none  &none  &none  &none  &off6 L_ADJ  &off6 L_ADJ  &none  &none  &none  &none  &studio_unlock
+                &studio8  &none  &none  &none  &none  &off6 L_ADJ  &off6 L_ADJ  &none  &none  &none  &none  &studio_unlock
                 &boot8 0 0  &bt BT_PRV  &bt BT_NXT  &out OUT_USB  &out OUT_BLE  &tog L_DH  &tog L_DH  &out OUT_BLE  &out OUT_USB  &bt BT_NXT  &bt BT_PRV  &boot8 0 0
                 &reset8 0 0  &none  &none  &none  &none  &tog L_PC  &tog L_PC  &none  &none  &none  &none  &reset8 0 0
                 &none  &none  &none  &none  &none

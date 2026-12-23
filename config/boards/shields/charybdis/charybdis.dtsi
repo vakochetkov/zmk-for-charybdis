@@ -6,68 +6,71 @@
 / {
     physical_layout_0: physical_layout_0 {
         compatible = "zmk,physical-layout";
-        display-name = "default_transform";
+        display-name = "Charybdis 4x6";
 
         kscan = <&kscan0>;
-        transform = <&matrix_transform0>;
+        transform = <&default_transform>;
 
-        keys  //                     w   h    x    y     rot    rx    ry
-            = <&key_physical_attrs 100 100    0    0       0     0     0>
-            , <&key_physical_attrs 100 100  100    0       0     0     0>
-            , <&key_physical_attrs 100 100  200    0       0     0     0>
-            , <&key_physical_attrs 100 100  300    0       0     0     0>
-            , <&key_physical_attrs 100 100  400    0       0     0     0>
-            , <&key_physical_attrs 100 100  500    0       0     0     0>
-            , <&key_physical_attrs 100 100  700    0       0     0     0>
-            , <&key_physical_attrs 100 100  800    0       0     0     0>
-            , <&key_physical_attrs 100 100  900    0       0     0     0>
-            , <&key_physical_attrs 100 100 1000    0       0     0     0>
-            , <&key_physical_attrs 100 100 1100    0       0     0     0>
-            , <&key_physical_attrs 100 100 1200    0       0     0     0>
-            , <&key_physical_attrs 100 100    0  100       0     0     0>
-            , <&key_physical_attrs 100 100  100  100       0     0     0>
-            , <&key_physical_attrs 100 100  200  100       0     0     0>
-            , <&key_physical_attrs 100 100  300  100       0     0     0>
-            , <&key_physical_attrs 100 100  400  100       0     0     0>
-            , <&key_physical_attrs 100 100  500  100       0     0     0>
-            , <&key_physical_attrs 100 100  700  100       0     0     0>
-            , <&key_physical_attrs 100 100  800  100       0     0     0>
-            , <&key_physical_attrs 100 100  900  100       0     0     0>
-            , <&key_physical_attrs 100 100 1000  100       0     0     0>
-            , <&key_physical_attrs 100 100 1100  100       0     0     0>
-            , <&key_physical_attrs 100 100 1200  100       0     0     0>
-            , <&key_physical_attrs 100 100    0  200       0     0     0>
-            , <&key_physical_attrs 100 100  100  200       0     0     0>
-            , <&key_physical_attrs 100 100  200  200       0     0     0>
-            , <&key_physical_attrs 100 100  300  200       0     0     0>
-            , <&key_physical_attrs 100 100  400  200       0     0     0>
-            , <&key_physical_attrs 100 100  500  200       0     0     0>
-            , <&key_physical_attrs 100 100  700  200       0     0     0>
-            , <&key_physical_attrs 100 100  800  200       0     0     0>
-            , <&key_physical_attrs 100 100  900  200       0     0     0>
-            , <&key_physical_attrs 100 100 1000  200       0     0     0>
-            , <&key_physical_attrs 100 100 1100  200       0     0     0>
-            , <&key_physical_attrs 100 100 1200  200       0     0     0>
-            , <&key_physical_attrs 100 100    0  300       0     0     0>
-            , <&key_physical_attrs 100 100  100  300       0     0     0>
-            , <&key_physical_attrs 100 100  200  300       0     0     0>
-            , <&key_physical_attrs 100 100  300  300       0     0     0>
-            , <&key_physical_attrs 100 100  400  300       0     0     0>
-            , <&key_physical_attrs 100 100  500  300       0     0     0>
-            , <&key_physical_attrs 100 100  700  300       0     0     0>
-            , <&key_physical_attrs 100 100  800  300       0     0     0>
-            , <&key_physical_attrs 100 100  900  300       0     0     0>
-            , <&key_physical_attrs 100 100 1000  300       0     0     0>
-            , <&key_physical_attrs 100 100 1100  300       0     0     0>
-            , <&key_physical_attrs 100 100 1200  300       0     0     0>
-            , <&key_physical_attrs 100 100  300  400       0     0     0>
-            , <&key_physical_attrs 100 100  400  400       0     0     0>
-            , <&key_physical_attrs 100 100  500  400       0     0     0>
-            , <&key_physical_attrs 100 100  700  400       0     0     0>
-            , <&key_physical_attrs 100 100  800  400       0     0     0>
-            , <&key_physical_attrs 100 100  400  500       0     0     0>
-            , <&key_physical_attrs 100 100  500  500       0     0     0>
-            , <&key_physical_attrs 100 100  700  500       0     0     0>
+        // Real shape for the ZMK Studio picture: column stagger and angled thumbs,
+        // same geometry as docs/Shortcuts-Study.html. Units: 1/100 key, rotation 1/100 degree.
+        keys  //                     w   h     x    y     rot    rx   ry
+            = <&key_physical_attrs 100 100     0   55       0     0    0>
+            , <&key_physical_attrs 100 100   100   50       0     0    0>
+            , <&key_physical_attrs 100 100   200   18       0     0    0>
+            , <&key_physical_attrs 100 100   300    0       0     0    0>
+            , <&key_physical_attrs 100 100   400   15       0     0    0>
+            , <&key_physical_attrs 100 100   500   30       0     0    0>
+            , <&key_physical_attrs 100 100  1100   30       0     0    0>
+            , <&key_physical_attrs 100 100  1200   15       0     0    0>
+            , <&key_physical_attrs 100 100  1300    0       0     0    0>
+            , <&key_physical_attrs 100 100  1400   18       0     0    0>
+            , <&key_physical_attrs 100 100  1500   50       0     0    0>
+            , <&key_physical_attrs 100 100  1600   55       0     0    0>
+            , <&key_physical_attrs 100 100     0  155       0     0    0>
+            , <&key_physical_attrs 100 100   100  150       0     0    0>
+            , <&key_physical_attrs 100 100   200  118       0     0    0>
+            , <&key_physical_attrs 100 100   300  100       0     0    0>
+            , <&key_physical_attrs 100 100   400  115       0     0    0>
+            , <&key_physical_attrs 100 100   500  130       0     0    0>
+            , <&key_physical_attrs 100 100  1100  130       0     0    0>
+            , <&key_physical_attrs 100 100  1200  115       0     0    0>
+            , <&key_physical_attrs 100 100  1300  100       0     0    0>
+            , <&key_physical_attrs 100 100  1400  118       0     0    0>
+            , <&key_physical_attrs 100 100  1500  150       0     0    0>
+            , <&key_physical_attrs 100 100  1600  155       0     0    0>
+            , <&key_physical_attrs 100 100     0  255       0     0    0>
+            , <&key_physical_attrs 100 100   100  250       0     0    0>
+            , <&key_physical_attrs 100 100   200  218       0     0    0>
+            , <&key_physical_attrs 100 100   300  200       0     0    0>
+            , <&key_physical_attrs 100 100   400  215       0     0    0>
+            , <&key_physical_attrs 100 100   500  230       0     0    0>
+            , <&key_physical_attrs 100 100  1100  230       0     0    0>
+            , <&key_physical_attrs 100 100  1200  215       0     0    0>
+            , <&key_physical_attrs 100 100  1300  200       0     0    0>
+            , <&key_physical_attrs 100 100  1400  218       0     0    0>
+            , <&key_physical_attrs 100 100  1500  250       0     0    0>
+            , <&key_physical_attrs 100 100  1600  255       0     0    0>
+            , <&key_physical_attrs 100 100     0  355       0     0    0>
+            , <&key_physical_attrs 100 100   100  350       0     0    0>
+            , <&key_physical_attrs 100 100   200  318       0     0    0>
+            , <&key_physical_attrs 100 100   300  300       0     0    0>
+            , <&key_physical_attrs 100 100   400  315       0     0    0>
+            , <&key_physical_attrs 100 100   500  330       0     0    0>
+            , <&key_physical_attrs 100 100  1100  330       0     0    0>
+            , <&key_physical_attrs 100 100  1200  315       0     0    0>
+            , <&key_physical_attrs 100 100  1300  300       0     0    0>
+            , <&key_physical_attrs 100 100  1400  318       0     0    0>
+            , <&key_physical_attrs 100 100  1500  350       0     0    0>
+            , <&key_physical_attrs 100 100  1600  355       0     0    0>
+            , <&key_physical_attrs 100 100   435  450    1200   485  500>
+            , <&key_physical_attrs 100 100   545  482    2200   595  532>
+            , <&key_physical_attrs 100 100   648  536    3200   698  586>
+            , <&key_physical_attrs 100 100   952  536 (-3200)  1002  586>
+            , <&key_physical_attrs 100 100  1055  482 (-2200)  1105  532>
+            , <&key_physical_attrs 100 100   508  592    2200   558  642>
+            , <&key_physical_attrs 100 100   608  648    3200   658  698>
+            , <&key_physical_attrs 100 100   992  648 (-3200)  1042  698>
+
             ;
     };
 };
@@ -76,7 +79,7 @@
 / {
     chosen {
         zmk,kscan = &kscan0;
-        zmk,physical-layouts = &physical_layout_0;
+        zmk,physical-layout = &physical_layout_0;
 	// zmk,underglow = &led_strip; // RGB not fitted
     };
 

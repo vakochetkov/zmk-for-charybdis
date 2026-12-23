@@ -158,6 +158,7 @@ parse_config:
     '&boot8 0 0': {t: Boot, s: hold 1.2 s, type: danger}
     '&reset8 0 0': {t: Restart, s: hold 1.2 s, type: danger}
     '&studio_unlock': {t: Studio, h: unlock, type: sys}
+    '&studio8': {t: Studio, h: USB + unlock, type: sys}
 
 draw_config:
   key_w: 74
