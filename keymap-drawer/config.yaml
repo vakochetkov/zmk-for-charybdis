@@ -12,9 +12,9 @@ parse_config:
     '&none': ''
     # --- thumbs and hold-taps
     '&space8 LSHFT SPACE': {t: Space, h: ⇧ Shift, type: mod}
-    '&lt 3 RET': {t: Enter, h: NUM, type: layer}
+    '&lt 3 TAB': {t: Tab, h: NUM, type: layer}
     '&lt 4 ESC': {t: Esc, h: NAV, type: layer}
-    '&mt LCTRL TAB': {t: Tab, h: Ctrl, type: mod}
+    '&ent8 LCTRL RET': {t: Enter, h: Ctrl, type: mod}
     '&kp LGUI': {t: "Cmd\nWin", type: mod}
     '&kp LALT': {t: "Opt\nAlt", type: mod}
     '&kp LSHFT': {t: ⇧ Shift, type: mod}
@@ -166,7 +166,7 @@ draw_config:
   n_columns: 2
   append_colon_to_layer_header: false
   footer_text: >-
-    Charybdis 4x6 · layout v09 · hold Enter + Esc for ADJ ·
+    Charybdis 4x6 · layout v09 · hold Tab + Esc for ADJ ·
     big label = tap / action · small top = Mac · small bottom = hold or PC
   svg_extra_style: |
     svg.keymap { font-family: "DejaVu Sans", "Helvetica Neue", Arial, sans-serif; }

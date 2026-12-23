@@ -19,7 +19,7 @@ plugged in, the serial port appears but Studio gets no answer: "Failed to connec
 The left Studio key below fixes that by switching typing to USB first.
 
 1. Plug the right half in by USB. Keep the left half switched on, so you can test changes on both halves.
-2. On the keyboard, hold **Enter + Esc** (the two inner thumb keys) to reach the ADJ layer, then press the
+2. On the keyboard, hold **Tab + Esc** (the two inner thumb keys) to reach the ADJ layer, then press the
    outer key of the Q row on the **left** (`]` on the base layer). This switches typing to USB and unlocks Studio.
 3. Open <https://zmk.studio>, choose **USB** and pick the keyboard's serial port in the browser's list.
 4. When you are done, press a host key (ADJ + number row) to go back to Bluetooth.
