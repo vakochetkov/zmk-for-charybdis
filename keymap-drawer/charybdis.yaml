@@ -664,7 +664,7 @@ layers:
   - {t: BT 2, h: PC, type: sys}
   - {t: BT 1, h: PC, type: sys}
   - {t: Forget BT, s: hold 1.2 s, type: danger}
-  - {t: Studio, h: unlock, type: sys}
+  - {t: Studio, h: USB + unlock, type: sys}
   - ''
   - ''
   - ''
