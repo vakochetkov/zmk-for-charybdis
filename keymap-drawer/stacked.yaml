@@ -237,7 +237,7 @@ layers:
     type: base
     h: ⇧ Shift
     bl: LClick
-  - t: Enter
+  - t: Tab
     type: base
     h: NUM
     tl: ●
@@ -255,7 +255,7 @@ layers:
 
       Alt'
     type: base
-  - t: Tab
+  - t: Enter
     type: base
     h: Ctrl
     bl: RClick

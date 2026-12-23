@@ -359,7 +359,7 @@ text.hold, text.shifted { fill: #4b5563; }
 </g>
 <g transform="translate(405, 340) rotate(32.0)" class="key layer keypos-50">
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key layer"/>
-<text x="0" y="0" class="key layer tap">Enter</text>
+<text x="0" y="0" class="key layer tap">Tab</text>
 <a href="#NUM">
 <text x="0" y="25" class="key layer hold layer-activator">NUM</text>
 </a></g>
@@ -383,7 +383,7 @@ text.hold, text.shifted { fill: #4b5563; }
 </g>
 <g transform="translate(382, 405) rotate(32.0)" class="key mod keypos-54">
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key mod"/>
-<text x="0" y="0" class="key mod tap">Tab</text>
+<text x="0" y="0" class="key mod tap">Enter</text>
 <text x="0" y="25" class="key mod hold">Ctrl</text>
 </g>
 <g transform="translate(604, 405) rotate(-32.0)" class="key edit keypos-55">
@@ -1082,7 +1082,7 @@ text.hold, text.shifted { fill: #4b5563; }
 </g>
 <g transform="translate(382, 405) rotate(32.0)" class="key mod keypos-54">
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key mod"/>
-<text x="0" y="0" class="key mod tap">Tab</text>
+<text x="0" y="0" class="key mod tap">Enter</text>
 <text x="0" y="25" class="key mod hold">Ctrl</text>
 </g>
 <g transform="translate(604, 405) rotate(-32.0)" class="key keypos-55">
@@ -1577,4 +1577,4 @@ text.hold, text.shifted { fill: #4b5563; }
 </g>
 </g>
 </g>
-<text x="2062.0" y="1530.0" class="footer">Charybdis 4x6 · layout v09 · hold Enter + Esc for ADJ · big label = tap / action · small top = Mac · small bottom = hold or PC</text></svg>
+<text x="2062.0" y="1530.0" class="footer">Charybdis 4x6 · layout v09 · hold Tab + Esc for ADJ · big label = tap / action · small top = Mac · small bottom = hold or PC</text></svg>

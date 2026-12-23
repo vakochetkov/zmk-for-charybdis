@@ -53,13 +53,13 @@ layers:
 
       Win', type: mod}
   - {t: Space, h: ⇧ Shift, type: mod}
-  - {t: Enter, h: NUM, type: layer}
+  - {t: Tab, h: NUM, type: layer}
   - {t: Esc, h: NAV, type: layer}
   - {t: ⌫ Bksp, type: edit}
   - {t: 'Opt
 
       Alt', type: mod}
-  - {t: Tab, h: Ctrl, type: mod}
+  - {t: Enter, h: Ctrl, type: mod}
   - {t: Del ⌦, type: edit}
   DH:
   - {type: trans}
@@ -299,7 +299,7 @@ layers:
   - {t: 'Opt
 
       Alt', type: mod}
-  - {t: Tab, h: Ctrl, type: mod}
+  - {t: Enter, h: Ctrl, type: mod}
   - ''
   PTR:
   - ''
