@@ -13,13 +13,25 @@ Changes take effect immediately and are stored in the keyboard's own memory.
 
 ## Connect and unlock
 
+Studio only answers on the connection the keyboard is **typing on** right now. The host keys
+(ADJ + number row) switch typing to Bluetooth and the keyboard remembers that, so with the USB cable
+plugged in, the serial port appears but Studio gets no answer: "Failed to connect to the chosen device".
+The left Studio key below fixes that by switching typing to USB first.
+
 1. Plug the right half in by USB. Keep the left half switched on, so you can test changes on both halves.
-2. Open <https://zmk.studio> and choose **USB**. Pick the keyboard's serial port in the browser's list.
-3. Studio says the keyboard is **locked**. That is deliberate: a website can't change your keyboard unless
-   you are physically there.
-4. Unlock it on the keyboard: hold **Enter + Esc** (the two inner thumb keys) to reach the ADJ layer, then press
-   the outer key of the Q row, on either side. On the base layer these are `]` (left) and `[` (right).
-5. The keyboard locks again after 10 minutes without Studio activity. Unlock it the same way.
+2. On the keyboard, hold **Enter + Esc** (the two inner thumb keys) to reach the ADJ layer, then press the
+   outer key of the Q row on the **left** (`]` on the base layer). This switches typing to USB and unlocks Studio.
+3. Open <https://zmk.studio>, choose **USB** and pick the keyboard's serial port in the browser's list.
+4. When you are done, press a host key (ADJ + number row) to go back to Bluetooth.
+
+The keyboard locks again after 10 minutes without Studio activity. Unlock it again with the same key,
+or with the right outer Q-row key on ADJ (`[` on the base layer), which only unlocks.
+
+### Over Bluetooth instead
+
+Studio also works over Bluetooth, with no cable: choose **Bluetooth** instead of USB in Studio.
+The computer must be the one the keyboard is typing on. Unlock with the **right** Studio key
+(ADJ + right outer Q-row key), which leaves typing on Bluetooth.
 
 ## Change a key
 
@@ -62,8 +74,21 @@ push, flash the new firmware, then use Restore Stock Settings. That way the repo
 
 ## If something goes wrong
 
+- **"Failed to connect to the chosen device" although the serial port is listed:** the keyboard is typing over
+  Bluetooth. Press the left Studio key (ADJ + left outer Q-row key), then **reload the Studio page** and connect again.
+  After a failed attempt Studio keeps the port open, so a retry without reloading fails with "The port is already open"
+  ([zmk-studio#181](https://github.com/zmkfirmware/zmk-studio/issues/181)).
+- **On Windows:** close any other program that may hold the COM port (serial terminals, Arduino IDE, the Studio desktop
+  app in another window). Only one program can open it.
+- **Two serial ports listed:** only a debug build with USB logging has two. Studio works on one of them; try the other.
 - **No serial port listed:** the cable may be charge-only, the left half may be plugged in instead of the right,
   the browser may not be Chromium-based, or on Linux you may need the `dialout` group.
 - **Studio says locked:** press Studio Unlock on the keyboard again (ADJ + outer Q-row key).
 - **A key no longer works and you can't fix it in Studio:** use Restore Stock Settings, or flash `settings_reset`
   and then the firmware again.
+
+### Why it happened (for reference)
+
+ZMK v0.3.0 starts the Studio connection on the transport of the selected output only
+(`refresh_selected_transport()` in `app/src/studio/rpc.c`). When both USB and Bluetooth are connected,
+the output follows the last `&out` choice, and the host keys choose Bluetooth.
