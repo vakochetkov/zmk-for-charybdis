@@ -76,6 +76,7 @@ Option 1 (= original v09, Tab plain)      Option 2 (Ergonaut top row)
   `enter_ctrl_hold_tap` (ent8) is the balanced one to use for any thumb "tap X, hold Y". Studio edits survive reflashing
   until "Restore Stock Settings" or settings reset, and the printed charts show the firmware only.
 - Decide in this order: 1) Option 1 vs 2, 2) R3 Delete/Cmd, 3) R2 Backspace/Shift, 4) L1 Tab/Ctrl.
+- **2026-12-24 decided: start with Option 2** (owner tries it in ZMK Studio first). Mirrored Cmd etc. still open.
 
 ### 2026-12-23: keep the v09 finger keys; only swap Tab and Enter on the thumbs
 
