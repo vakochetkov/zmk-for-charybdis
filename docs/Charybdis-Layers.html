@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Charybdis MK2 · BASE · NAV · NUM</title>
+<style>
+:root{--paper:#f8f8f4;--ink:#192e32;--sub:#516465;--line:#d9e0dc;--teal:#00665e;--pale:#e0f1eb;--tap:#ffb762;--brown:#642d0c;--red:#a33f34}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.42 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(960px,94%);margin:0 auto;padding:0 0 30px}
+button,textarea{color:inherit;font:inherit}button{cursor:pointer;background:transparent;border:0;padding:0;font-weight:570;transition:background-color .12s}button:focus-visible,textarea:focus-visible{outline:3px solid #407cba;outline-offset:3px}
+[hidden]{display:none!important}
+header,.row,.brand,.legend,.grades,.switches,.steps,.rating,.actions{display:flex;align-items:center}
+header,.row{justify-content:space-between;gap:10px}
+header{padding:20px 0 17px}
+.brand{gap:10px;letter-spacing:-.035em;font-size:18px;font-weight:720}
+.brand small{font-size:11px;color:var(--teal);letter-spacing:.1em;line-height:1;border-left:1px solid #bdc8c3;padding-left:10px}
+.link{color:var(--teal);font-size:14px;padding:7px 0}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.038em;font-weight:680}
+.intro{padding:21px 0 16px;min-height:126px}
+.intro p,#summaryIntro{max-width:850px;color:var(--sub);margin-top:7px;font-size:16px}
+.stage{background:white;border:1px solid var(--line);border-radius:19px;box-shadow:0 3px 7px #21362e05;overflow:hidden}
+#guide{text-align:center;max-width:830px;margin:12px auto 0;min-height:48px;padding:0 12px;font-size:16px;line-height:1.43;text-wrap:balance}
+#guide b{font-weight:680;color:var(--teal)}
+#guide strong{color:#923720}
+#board{--gap:clamp(4px,.55vw,7px);display:grid;grid-template-columns:1fr 1fr;gap:7%;width:min(91%,822px);margin:13px auto 0;user-select:none}
+.half{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap);position:relative;align-content:start}
+.key{display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.08;gap:3px;border-radius:9px;border:1px solid #dae0dc;border-bottom:3px solid #d6dcd9;background:#f6f7f5;font-size:clamp(13px,1.76vw,18px);font-weight:550;aspect-ratio:1.22;min-width:0;color:#465858}
+.key small{font-size:clamp(10px,1.24vw,12px);font-weight:550;color:#526766}
+.key .word{font-size:clamp(11px,1.35vw,14px);letter-spacing:-.025em}
+.key.edge{background:#edf4f1;border-color:#ccdbd5;color:#1d4543}
+.key.thumb{margin-top:2px}
+.key.hold{background:var(--teal);border-color:#004b43;color:white}
+.key.hold small,.key.hit small{color:inherit}
+.key.hold small.hot{font-size:clamp(12px,1.5vw,16px);font-weight:750}
+.key.hold .dim,.key.hit .dim{font-size:11px;opacity:.8}
+.key.hit{background:var(--tap);border-color:#db8b35;color:#432207;font-weight:740}
+.key.block{background:#fbe4df;color:#932e26;border:2px dashed var(--red)}
+.key.block small{color:inherit}
+.ball{grid-area:5/3/7/5;justify-self:center;align-self:center;background:radial-gradient(circle at 34% 26%,#fbb9aa 0,#df6151 19%,#bc382f 51%,#802d28 85%);width:55%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 5px #e8eeeb,0 0 0 6px #d6e0db}
+.legend{justify-content:center;gap:22px;color:var(--sub);font-size:13px;margin:15px 6px 16px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:3px;background:var(--teal)}
+.legend .tap{background:var(--tap)}.legend .block{border:1.6px dashed var(--red);background:#fbe4df}
+header{padding:15px 0}
+.routes,.tabs,.controls,.toolbar,.actions,.decision{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.routes{border-bottom:1px solid var(--line);gap:16px}
+.routes button{display:flex;align-items:center;gap:12px;padding:9px 0 13px;flex:1;border-bottom:3px solid transparent;margin-bottom:-1px;text-align:left}
+.routes button[aria-pressed=true]{border-color:var(--teal)}
+.routes b{font-size:16px;background:#e6ebe7;color:#415d5b;border-radius:9px;padding:6px 11px}
+.routes [aria-pressed=true] b{background:var(--teal);color:white}
+.routes small{color:var(--sub);font-size:14px;font-weight:500}
+.intro{min-height:0;padding:17px 0 14px}.intro p{font-size:15px;margin-top:6px;max-width:none}
+.toolbar{padding:13px 18px;background:#f9faf8;justify-content:space-between;border-bottom:1px solid #e4eae6}
+.tabs button,.controls button,.pill,.decision button,.actions button{border:1px solid #d5dfd9;padding:7px 13px;font-size:14px;border-radius:9px;background:white}
+.controls button{font-size:13px;border-color:transparent;background:transparent;color:var(--sub);padding:7px 9px}
+button:hover:not(.key){color:var(--teal);background:#eaf2ef}
+.tabs [aria-pressed=true],.decision [aria-pressed=true],.actions .primary,.tabs [aria-pressed=true]:hover{background:var(--teal);color:white;border-color:var(--teal)}
+.controls [aria-pressed=true]{background:var(--pale);color:var(--teal)}
+#guide{min-height:45px;margin-top:14px;font-size:15px}
+#board{margin-top:10px;margin-bottom:12px}
+.key{padding:0;width:100%;max-width:100%;font-family:inherit;position:relative}
+.key:hover{outline:2px solid var(--teal);outline-offset:1px}
+.key.void{opacity:0;pointer-events:none}
+.key .tiny{font-size:clamp(10px,1.25vw,13px);letter-spacing:-.03em}
+.key.diff{border-color:#d79f56;background:#fff4df;color:var(--brown)}
+.key.linked{background:#e5f3ef;border-color:#a6cfc2;color:var(--teal)}
+.key.chosen{outline:2px solid #255868;outline-offset:2px}
+.key.faint{opacity:.58}
+.legend{margin:12px auto 15px;font-size:13px;flex-wrap:wrap;gap:6px 20px}
+.legend .gold{background:#fff4df;border:1px solid #d79f56}
+.legend .mint{background:#d5ede5;border:1px solid #95bfb7}
+#readout{background:#f5f8f6;text-align:center;padding:12px 10px;color:#374d4c;font-size:14px;border-top:1px solid #e8ece9}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px;flex-wrap:wrap}
+details{font-size:14px;margin-top:15px;color:var(--sub);border-top:1px solid var(--line);padding:11px 0}
+summary{cursor:pointer;font-weight:600;color:var(--teal)}details p{margin:9px 0}a{color:var(--teal)}
+.notes{margin-top:10px}label{font-weight:600;font-size:14px}
+textarea{padding:12px;display:block;border:1px solid #c8d3ce;border-radius:12px;width:100%;resize:vertical;background:white;margin-top:6px}
+#summary h1{margin:14px 0}h2{font-size:19px;letter-spacing:-.02em}
+.review{margin:15px 0;display:grid;gap:11px}
+.review article{background:white;border-radius:15px;border:1px solid var(--line);padding:14px 18px}
+.review p{font-size:15px;margin-top:5px;color:var(--sub);white-space:pre-wrap;overflow-wrap:anywhere}
+.review strong{color:var(--teal)}
+#status,#local{font-size:13px;color:var(--sub);margin-top:8px}
+@media(max-height:830px) and (min-width:760px){
+header{padding:7px 0}.intro{padding:11px 0}.intro h1{font-size:25px}
+.toolbar{padding:9px 14px}.routes button{padding:7px 0 10px}
+#board{max-width:min(810px,97vh);--gap:4px}#guide{margin-top:10px}
+.legend{margin:9px auto}#readout{padding:9px}.bottom{margin-top:10px}
+}
+@media(max-width:890px){
+#board{width:96%;gap:4%}.key{border-radius:6px;aspect-ratio:1.05}.key .word{font-size:11px}
+.routes small{font-size:13px}.toolbar{justify-content:center;padding:10px}.controls button{font-size:13px}
+}
+@media(max-width:725px){
+header{padding:8px 0}.brand{font-size:16px}
+.routes{gap:6px}.routes button{flex-direction:column;gap:5px;padding:6px 0 8px;text-align:center}.routes b{font-size:14px;padding:5px 11px}.routes small{font-size:11px}
+.intro{padding:12px 0}.intro h1{font-size:21px}.intro p,#guide{font-size:14px}
+.tabs,.controls,.decision{gap:4px;justify-content:center}.tabs button,.controls button,.decision button{font-size:12px;padding:7px 8px}
+#board{grid-template-columns:1fr;width:min(94%,365px);gap:9px;margin-top:8px}
+.half{gap:3px}.key{aspect-ratio:1.4;border-bottom-width:2px;font-size:15px;gap:1px}.key .word{font-size:12px}.key small{font-size:10px}.key.hold small.hot{font-size:12px}
+.key.thumb{margin-top:0}.ball{width:45%}.legend{font-size:12px;margin:9px 5px}
+.bottom{justify-content:center;gap:7px}.toolbar{padding:8px 4px}.key .tiny{font-size:11px}
+}
+@media(max-width:380px){.key .tiny,.key .word{font-size:10px}.key{aspect-ratio:1.25}.tabs button,.controls button,.decision button{font-size:11px;padding:7px 6px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">Charybdis MK2 <small>03</small></div><button id="results" class="link">Итоги →</button></header>
+<section id="editor">
+<nav id="layers" class="routes" aria-label="Рабочие слои"></nav>
+<div class="intro"><h1 id="heading"></h1><p id="intro"></p></div>
+<div class="stage">
+<div class="toolbar"><div class="tabs" id="source" role="group" aria-label="Вид раскладки"></div><div class="controls" id="examples" role="group" aria-label="Примеры"></div></div>
+<p id="guide" aria-live="polite"></p>
+<div id="board" role="group" aria-label="Раскладка"></div>
+<div id="legend" class="legend"></div>
+<div id="readout" aria-live="polite"></div>
+</div>
+<div class="bottom"><div id="decision" class="decision"></div><button id="next" class="link">К навигации →</button></div>
+<details id="detail"><summary id="explain"></summary><div id="more"></div></details>
+<div class="notes"><label for="notes" id="noteLabel">Замечания</label><textarea id="notes" rows="2" maxlength="550"></textarea></div>
+</section>
+<section id="summary" hidden>
+<h1>Решения по трём слоям</h1>
+<p>Каждый слой можно согласовать отдельно. Скопируйте итоги в чат или верните JSON с раскладкой и замечаниями.</p>
+<div class="review" id="review"></div>
+<div class="actions"><button id="copy" class="primary">Скопировать для чата</button><button id="download">Скачать JSON</button></div>
+<p id="status" role="status"></p><textarea id="fallback" aria-label="Текст для чата" readonly rows="8" hidden></textarea><p id="local"></p>
+<details><summary>Следующий этап · PTR и настройки</summary>
+<p>Удержание Z открывает PTR для трекбола. Порядок входа в настройки из черновика — сначала Del (NAV), затем Enter (NUM). В обратном порядке Del уже даёт цифру 0.</p>
+<p>Позже обсудим пять профилей Bluetooth, USB, ручной выбор ОС, связь профиля с ОС и переход на донгл. Переключатель ОС в этой схеме меняет только иллюстрацию NAV.</p></details>
+</section>
+<noscript>Откройте файл в браузере с включённым JavaScript.</noscript>
+</main>
+<script>
+'use strict';
+const kv=(tap,hold='')=>({tap,hold});
+const v1=[
+'Grave','1','2','3','4','5','6','7','8','9','0','-',
+'LGUI','Q','W','E','R','T','Y','U','I','O','P','Backslash',
+'LCtrl','A','S','D','F','G','H','J','K','L',';','Quote',
+'LAlt','Z|PTR','X','C','V','B','N','M',',','.','/','RAlt',
+'Tab|NAV','Space','Enter|NUM','Esc','Bksp','LShift','LCtrl','Del|NAV'
+].map(s=>kv(...s.split('|')));
+const bkb=Object.assign([...v1],{0:kv('Esc'),12:kv('Tab'),24:kv('LShift'),36:kv('LCtrl'),47:kv('LAlt'),48:kv('LGUI'),50:kv('','Lower'),51:kv('','Raise'),52:kv('Enter'),53:kv('LAlt'),54:kv('Bksp'),55:kv('Del')});
+const ergo=Object.assign([...v1],{12:kv(']','LGUI'),23:kv('['),24:kv('Grave','LCtrl'),35:kv('Quote','RCtrl'),36:kv('-','LAlt'),37:kv('Z'),47:kv('Backslash','RAlt'),48:kv('Tab','E-NUM'),49:kv('Space','LShift'),50:kv('Enter','SYM'),51:kv('Esc','SYM'),52:kv('Bksp','RShift'),53:null,54:null,55:kv('Del','E-NUM')});
+ergo.fill(null,0,12);
+const $=id=>document.getElementById(id);
+const el=(tag,cls='',text='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e};
+const btn=(title,fn,active,cls='')=>{const b=el('button',cls,title);b.onclick=fn;if(active!==undefined)b.setAttribute('aria-pressed',String(active));return b};
+const names=['BASE','NAV','NUM'],desc=['Основной слой','Держим Del','Держим Enter'];
+const topics=['Cmd и скобки','Навигация слева','Нампад справа'];
+const prompts=['Например, удобно ли чередовать Cmd справа и слева?','Укажите сочетание, которого вам не хватило в редакторе или терминале.','Как удобнее вводить ноль, дробную часть и подтверждать ввод?'];
+const choices=[['Два Cmd','Один Cmd'],['Как на схеме','Нужны правки'],['Нампад KP','Обычные цифры']];
+const os=['macOS','Windows','Linux'];
+const demos=[['Раскладка','⌘ + пробел','⌃⌥⌘ + K'],['Раскладка','Выделить слово','Терминал'],['Раскладка','Ввод 507','Скобки {}']];
+const storeKey='charybdis-layer-review-r3';
+let state={answers:[null,null,null],notes:['','','']},layer=0,ref=0,demo=0,system=0,selected=-1,showResults=false,trio=false;
+try{const x=JSON.parse(localStorage.getItem(storeKey));if(x&&Array.isArray(x.answers)&&x.answers.length===3&&x.answers.every(a=>[null,0,1].includes(a))&&Array.isArray(x.notes)&&x.notes.length===3&&x.notes.every(t=>typeof t==='string'&&t.length<=550))state={notes:x.notes,answers:x.answers}}catch{}
+function save(){
+ try{localStorage.setItem(storeKey,JSON.stringify(state));$('local').textContent='Сохранено в этом браузере. JSON содержит проект раскладки. Прошивка не меняется.'}
+ catch{$('local').textContent='Локальное сохранение недоступно. Скопируйте итоги перед закрытием.'}
+}
+const dual=()=>state.answers[0]!==1, keypad=()=>state.answers[2]!==1;
+function base(){
+ return Object.assign([...v1],{12:kv('Tab'),23:kv('['),35:kv(']'),36:kv('Backslash','LAlt'),47:kv('Quote',dual()?'RGUI':'RAlt'),48:kv('LGUI')});
+}
+const bind=a=>a.map(k=>typeof k==='string'?kv(k):k);
+function nav(o=system){
+ const b=base(),m=o===0,prim=m?'⌘':'Ctrl',word=m?'⌥':'Ctrl';
+ return bind([...Array.from({length:12},(_,i)=>'F'+(i+1)),
+ b[12],m?'⌘←':'Home',word+'←',word+'→',m?'⌘→':'End',m?'⌘↑':'Ctrl Home',prim+'Z',prim+'X',prim+'C',prim+'V',o===1?'Ctrl Y':prim+'⇧Z','Del',
+ b[24],'←','↑','↓','→',m?'⌘↓':'Ctrl End','Enter','LShift','LCtrl','LAlt','LGUI','Bksp',
+ b[36],'Home','PgUp','PgDn','End',word+'⌫',prim+'A',prim+'F',prim+'S','Ctrl⇧Tab','Ctrl Tab',b[47],
+ ...b.slice(48)]);
+}
+function num(){
+ const b=base(),n=d=>keypad()?'KP'+d:d;
+ return bind(['~','!','@','#','$','%','^','&','*','(',')','_',
+ b[12],'[',']','{','}','=','KP+',n('7'),n('8'),n('9'),'KP−','KP↵',
+ b[24],'LGUI','LAlt','LCtrl','LShift','NumLk','KP×',n('4'),n('5'),n('6'),'KP÷','=',
+ b[36],'F6','F7','F8','F9','F10',n('0'),n('1'),n('2'),n('3'),'KP.','KP↵',
+ ...b.slice(48,55),n('0')]);
+}
+const labels={Grave:String.fromCharCode(96),Quote:"'",Backslash:String.fromCharCode(92),LGUI:'Cmd',RGUI:'Cmd',LAlt:'Opt',RAlt:'Opt',LShift:'Shift',RShift:'Shift',RCtrl:'Ctrl',LCtrl:'Ctrl',Space:'Пробел','E-NUM':'NUM','Ctrl Home':'⌃Home','Ctrl End':'⌃End','Ctrl⇧Tab':'⌃⇧Tab','Ctrl Tab':'⌃Tab'};
+function label(k){return labels[k]||k}
+function human(k){return !k?'нет клавиши':(k.tap?label(k.tap):'')+(k.hold?(k.tap?' / ':'удерж. ')+label(k.hold):'')}
+const equal=(a,b)=>a&&b&&a.tap===b.tap&&a.hold===b.hold;
+function activeMap(){
+ if(layer===1)return nav();
+ if(layer===2)return num();
+ if(ref)return ref===1?bkb:ergo;
+ const b=base();if(demo===2&&trio)b[24]=kv('⌃⌥⌘');return b;
+}
+function test(){
+ if(layer===0){
+  if(ref===1)return [[],[],'BastardKB · Cmd слева от пробела. Удержание Lower даёт цифры, Raise — навигацию. Esc слева от 1.'];
+  if(ref===2)return [[],[],'Ergonaut One · Один Cmd на удержании ]. Ctrl и Option есть с обеих сторон. Верхнего ряда и двух нижних левых клавиш нет.'];
+  if(demo===1)return dual()?[[47],[49],'Правый мизинец удерживает апостроф как Cmd. Левый большой палец нажимает пробел. Для Cmd + Tab оставляем левый Cmd.']:[[48],[49],'Один Cmd и пробел соседствуют под левым большим пальцем. Сравните с вариантом «Два Cmd» под схемой.'];
+  if(demo===2){
+   if(trio)return [[24],[32],'Эксперимент. Одна клавиша слева от A удерживает сразу Ctrl, Option и Cmd. Справа нажмите K. Ctrl под большим пальцем остаётся. Это только пример.'];
+   return dual()?[[54,36,47],[32],'Ctrl внизу слева, Option рядом с Z, правый Cmd рядом с /. Нажмите K правым средним пальцем. Сравните с одной клавишей.']:[[24,47,48],[32],'Ctrl рядом с A, Option справа от /, левый Cmd рядом с пробелом. Остаётся нажать K. Сравните с одной клавишей.'];
+  }
+  return [[],[],'Попробуйте [ и ] правым мизинцем, затем те же клавиши с левым Cmd. Нажмите на схеме Del или Enter, чтобы открыть соответствующий слой.'];
+ }
+ if(layer===1){
+  if(demo===1)return [[55,31],[15],'Del справа открывает NAV. Удерживайте Shift на J, нажмите E слева. Получится '+(system?'Ctrl + Shift + →':'Option + Shift + →')+' для выделения до следующей границы слова.'];
+  if(demo===2)return [[55,32],[25],'Удерживайте Del и K (Ctrl) правой рукой. Нажмите A слева. Клавиатура отправит Ctrl + ←. Реакция зависит от терминала и ОС.'];
+  return [[55],[],'Слева A S D F дают ← ↑ ↓ →. Над ними Q W E R ведут к началу строки, по словам и к концу строки. Справа J K L ; удерживают модификаторы.'];
+ }
+ if(demo===1)return [[50],[32,55,19],'Держите Enter слева. Справа нажмите K → Del → U, затем клавишу справа от P для подтверждения. Ноль также доступен на N.'];
+ if(demo===2)return [[50],[15,16],'Держите Enter слева и нажмите E, затем R. Квадратные скобки для той же руки есть на Q и W. Сравните с правым краем BASE.'];
+ return [[50],[],'Правые U I O, J K L и M , . образуют цифровой блок. Ноль на N и под правым большим пальцем. Слева A S D F зеркально повторяют модификаторы NAV.'];
+}
+const tips={
+ 0:['Обратная кавычка слева от 1, Tab рядом с Q, Esc под правым большим пальцем. Shift и Ctrl остаются внизу. Нижняя подпись означает удержание.',
+ 'Выбраны два Cmd. Слева — отдельная клавиша, справа — удержание апострофа. Правого Option в этом варианте нет.',
+ 'При одном Cmd апостроф на удержании снова даёт правый Option. Для Cmd + пробел обе клавиши слева.'],
+ 1:['Удерживайте Del справа. Левая рука перемещает курсор, правая добавляет модификаторы. Для терминала можно отправлять обычные стрелки.'],
+ 2:['Удерживайте Enter слева. Цифры и операции доступны правой руке. Нажатие Enter на BASE по-прежнему переводит строку.']
+};
+function openLayer(n){
+ layer=n;ref=demo=0;selected=-1;trio=false;showResults=false;$('detail').open=false;
+ draw();if(typeof window!=='undefined')window.scrollTo(0,0)
+}
+function chooseKey(i){
+ if(!ref&&!layer&&(i===50||i===55)){openLayer(i===50?2:1);return}
+ if((layer===1&&i===55)||(layer===2&&i===50)){openLayer(0);return}
+ selected=i===selected?-1:i;paint()
+}
+const slots={48:[5,4],49:[5,5],50:[5,6],51:[5,1],52:[5,2],53:[6,5],54:[6,6],55:[6,1]};
+function paint(){
+ const keys=activeMap(),b=base(),[held,tap,guide]=test();
+ $('guide').textContent=guide;
+ const root=$('board');root.replaceChildren();
+ for(let side=0;side<2;side++){
+  const half=el('div','half');
+  keys.forEach((k,i)=>{
+   if((i<48?Number(i%12>=6):Number([51,52,55].includes(i)))!==side)return;
+   const [r,c]=slots[i]||[Math.floor(i/12)+1,i%6+1];
+   const hold=held.includes(i),hit=tap.includes(i),changed=ref&&!equal(b[i],k);
+   const shown=hold&&((layer===1&&i===55)||(layer===2&&i===50));
+   const linked=!ref&&!layer&&[12,23,35,36,47,48,50,55].includes(i);
+   const key=k?btn('',()=>chooseKey(i),undefined,'key'):el('span','key void');
+   key.style.gridRow=String(r);key.style.gridColumn=String(c);key.dataset.index=i;
+   if(k){
+    key.className+=' '+(hold?'hold':hit?'hit':changed?'diff':linked?'linked':layer&&!demo&&equal(k,b[i])?'faint':'')+(i>=48?' thumb':'')+(i===selected?' chosen':'');
+    const text=label(k.tap)||label(k.hold),sub=k.tap&&k.hold?label(k.hold):'';
+    key.append(el('span',hold&&sub?'dim':text.length>4?'tiny':text.length>1?'word':'',text));
+    if(sub)key.append(el('small',hold?'hot':'',sub));
+    key.title=human(k)+(ref?' · Наш вариант '+human(b[i]):'');
+    key.setAttribute('aria-label',(shown?'Вернуться на BASE. ':'')+key.title);
+   }
+   half.append(key)
+  });
+  if(side&&ref!==2)half.append(el('div','ball'));root.append(half)
+ }
+ const leg=$('legend');leg.replaceChildren();
+ function legend(cls,t){const e=el('span');e.append(el('i',cls),el('span','',t));leg.append(e)}
+ if(ref)legend('gold','Отличие от нашей BASE');
+ else if(!layer&&!demo)legend('mint','Клавиши для сравнения');
+ else{legend('','Удерживать');if(tap.length)legend('tap',tap.length>1?'Нажимать по очереди':'Нажать')}
+ const out=$('readout');out.replaceChildren();
+ if(selected>=0 && !(demo===2&&!layer&&!ref)){
+  const i=selected;
+  out.textContent=layer?'BASE · '+human(b[i])+'     →     NAV · '+human(nav()[i])+'     /     NUM · '+human(num()[i]):'Наша BASE · '+human(b[i])+'     /     BastardKB · '+human(bkb[i])+'     /     Ergonaut · '+human(ergo[i]);
+ }else if(!layer&&demo===2&&!ref){
+  out.append(btn(trio?'← Показать три отдельные клавиши':'Показать одну клавишу вместо трёх →',()=>{trio=!trio;paint()},undefined,'link'));
+ }else if(ref)out.textContent='Нажмите любую клавишу для сравнения трёх назначений.';
+ else if(!layer)out.textContent=tips[0][dual()?1:2];
+ else out.textContent=layer===1?'Нажмите клавишу для сравнения слоёв. Повторный клик по Del вернёт BASE.':(keypad()?'KP означает код цифрового блока. Проверьте Num Lock на целевой ОС.':'Только цифры 0–9 заменены обычными. Операции, разделитель и Enter остались клавишами KP.');
+}
+function group(id,items,active,onClick){
+ $(id).replaceChildren(...items.map((t,i)=>btn(t,()=>onClick(i),i===active)))
+}
+const details=[
+ ['Откуда взяты оригиналы и что меняется при выборе Cmd?',
+ '<p>Сравниваем сохранённые в первом редакторе раскладки <a href="https://github.com/Bastardkb/qmk_userspace/blob/main/keyboards/bastardkb/charybdis/4x6/keymaps/vendor/keymap.c" target="_blank" rel="noopener">BastardKB 4×6 vendor</a> и <a href="https://github.com/ergonautkb/one-zmk-config/blob/master/config/ergonaut_one.keymap" target="_blank" rel="noopener">Ergonaut One</a>. Это снимки BASE. Позиции больших пальцев совмещены условно. Геометрия корпуса и расстояния упрощены.</p><p>В нашей версии левая обратная косая черта даёт Option на удержании. Второй Cmd справа полезен для Cmd + пробел, Cmd + Enter и Cmd + Shift + P. Попробуйте эти движения. Платой за это станет отсутствие правого Option. Сочетание Shift + пробел по-прежнему требует двух левых клавиш под большим пальцем.</p><p>Демонстрация одной клавиши ⌃⌥⌘ доступна в примере «⌃⌥⌘ + K». Это только иллюстрация. В проекте слева от A сохраняется Ctrl. Tab срабатывает сразу, отдельного входа в NAV на нём больше нет. Равенство доступно на NUM + T, минус справа от 0.</p>'],
+ ['Как связаны навигация, терминал и будущий перенос?',
+ '<p>Q и R ведут к краям строки, T и G — документа. Z X C V дают Home, Page Up, Page Down и End. B удаляет предыдущее слово. Y U I O P отвечают за отмену, вырезание, копирование, вставку и повтор. N M и запятая — выделить всё, найти и сохранить.</p><p>При смене ОС меняются команды редактора. В терминале проверьте обычные стрелки и явные модификаторы. Ctrl + C в терминале может прервать процесс. Обозначения ⌃, ⌥, ⇧, ⌘ означают Ctrl, Option, Shift и Cmd. На ПК физические Cmd и Option соответствуют GUI и Alt.</p><p>Три буквенных ряда сохраняют общий блок 3×12 для возможного переноса на Ergonaut. F1–F12 здесь показаны по черновику v1. Порядок верхнего ряда оставляем на будущее. Не удерживайте Enter поверх NAV для обычного ввода. Это путь к настройкам. Короткий Enter также доступен на H.</p>'],
+ ['Чем отличаются два способа ввода цифр?',
+ '<p>В режиме KP приложения получают коды отдельной цифровой клавиатуры. Если программы интерпретируют их как навигацию, проверьте Num Lock. Второй вариант отправляет для цифр обычные коды верхнего ряда. Он оставляет операции, разделитель и подтверждение на KP.</p><p>На NUM слева на G находится Num Lock, на Q W E R T — квадратные и фигурные скобки и знак равенства. Отдельные скобки помогают, когда правая рука остаётся на трекболе. Верхний ряд символов и F6–F10 перенесены из черновика для контекста. Их обсудим отдельно.</p><p>Если первым удержать Enter, Del становится нулём. Для настроек из BASE сначала зажмите Del, затем Enter. На этом этапе обсуждаем только доступ к настройкам.</p>']
+];
+function draw(){
+ $('summary').hidden=!showResults;$('editor').hidden=showResults;
+ $('results').textContent=showResults?'← К слоям':'Итоги →';
+ save();
+ if(showResults){summary();return}
+ $('layers').replaceChildren(...names.map((n,i)=>{
+   const button=btn('',()=>openLayer(i),i===layer);button.append(el('b','',n),el('small','',desc[i]+(state.answers[i]!==null?' ✓':'')));return button
+ }));
+ $('heading').textContent=topics[layer];$('intro').textContent=ref?'Сравнение с нашей BASE. Мелкая подпись означает удержание. Клавиши больших пальцев совмещены по порядку.':tips[layer][0];
+ const list=layer===0?['Наша BASE','BastardKB','Ergonaut']:layer===1?os:['NUM · '+(keypad()?'KP':'0–9')];
+ group('source',list,layer===1?system:ref,i=>{
+  selected=-1;trio=false;
+  if(layer===0){ref=i;demo=0}else if(layer===1)system=i;else demo=0;
+  draw()
+ });
+ group('examples',demos[layer],ref?-1:demo,i=>{selected=-1;ref=0;demo=i;trio=false;draw()});
+ group('decision',choices[layer],state.answers[layer],i=>{
+  state.answers[layer]=state.answers[layer]===i?null:i;
+  ref=0;selected=-1;trio=false;draw()
+ });
+ $('decision').hidden=!!ref;
+ $('next').textContent=['К навигации →','К нампаду →','К итогам →'][layer];
+ $('explain').textContent=details[layer][0];$('more').innerHTML=details[layer][1];
+ $('notes').value=state.notes[layer];$('noteLabel').textContent='Замечания к '+names[layer];$('notes').placeholder=prompts[layer];paint()
+}
+const selectedText=i=>state.answers[i]===null?'Пока без решения':choices[i][state.answers[i]];
+function report(){
+ const lines=['Charybdis MK2 · Обсуждение 03','BASE · Обратная кавычка слева от 1, Tab слева от Q, скобки справа. Cmd рядом с пробелом. Нижние Shift и Ctrl сохранены.'];
+ names.forEach((n,i)=>lines.push(n+' — '+selectedText(i)+(state.notes[i].trim()?' · '+state.notes[i].trim():'')));
+ lines.push('NAV через Del, NUM через Enter. Порядок верхнего ряда вне BASE, PTR и настройки обсуждаем позже.');
+ return lines.join('\n');
+}
+function review(){
+ const fmt=arr=>arr.map((k,i)=>({i,...k,discuss:false,note:''}));
+ return {schema:'charybdis-base-review/1',baseline:'BastardKB Adapted v1.0',layer:'BASE',keys:fmt(base()),notes:report(),
+ discussion:{version:3,project:'Charybdis MK2',status:'draft',answers:names.map((layer,i)=>({layer,choice:selectedText(i),note:state.notes[i]})),
+ activeDefaults:{rightCommand:dual(),keypadDigits:keypad()},previewOnly:true,displayLabels:'Mac modifiers also denote GUI and Alt. Actions are labels, not ZMK bindings.',
+ NAV:Object.fromEntries(os.map((name,i)=>[name,fmt(nav(i))])),NUM:fmt(num()),deferred:['PTR','ADJ','function row','BT','USB','OS profiles','dongle']}};
+}
+function summary(){
+ $('fallback').hidden=true;$('status').textContent='';
+ const descriptions=[dual()?'В проекте отдельный Cmd слева и Cmd на удержании апострофа справа.':'В проекте Cmd слева, правый Option на удержании апострофа.',
+ 'Del открывает стрелки на A S D F и модификаторы на J K L ;. Смена ОС в примере не задаёт режим прошивки.',
+ keypad()?'Enter открывает цифровой блок с клавишами KP.':'Enter открывает блок с обычными кодами цифр.'];
+ $('review').replaceChildren(...names.map((n,i)=>{
+  const box=el('article'),row=el('div','row');
+  row.append(el('h2','',n+' · '+selectedText(i)),btn('Изменить',()=>openLayer(i),undefined,'link'));
+  box.append(row,el('p','',descriptions[i]));
+  if(state.notes[i])box.append(el('p','',state.notes[i]));
+  return box
+ }));
+}
+function toggle(){showResults=!showResults;draw();if(typeof window!=='undefined')window.scrollTo(0,0)}
+$('results').onclick=toggle;
+$('next').onclick=()=>layer===2?toggle():openLayer(layer+1);
+$('notes').oninput=()=>{state.notes[layer]=$('notes').value;save()};
+$('copy').onclick=async()=>{
+ const t=report();
+ try{await navigator.clipboard.writeText(t);$('status').textContent='Скопировано. Вставьте в чат.'}
+ catch{$('fallback').value=t;$('fallback').hidden=false;$('fallback').focus();$('fallback').select();$('status').textContent='Скопируйте выделенный текст сочетанием ⌘ + C или Ctrl + C.'}
+};
+$('download').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(review(),null,2)],{type:'application/json'}));
+ const a=el('a');a.href=url;a.download='Charybdis-Layers-03.json';document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),3000);
+ $('status').textContent='JSON включает все три слоя. Старый редактор прочитает только BASE и текст замечаний.'
+};
+draw();
+</script>
+</body>
+</html>

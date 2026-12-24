@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Charybdis · shortcuts and thumbs study (v10 draft)</title>
+<style>
+:root{--ink:#1d2b2f;--sub:#5b6b6d;--line:#dde3df;--paper:#f7f7f3;--teal:#00665e;--tap:#ffb35c;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(1280px,97%);margin:0 auto;padding:14px 0 40px}
+h1{font-size:21px;margin:4px 0 2px}h2{font-size:17px;margin:18px 0 6px}h3{font-size:15px;margin:4px 0}
+p{margin:6px 0}.sub{color:var(--sub)}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:white;border-radius:8px;padding:5px 10px;color:var(--ink)}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.group{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}.group>span{color:var(--sub);font-size:13px;margin-right:2px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+svg.kb{width:100%;height:auto;display:block}
+svg.kb text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:none}
+svg.kb .k{cursor:pointer}
+.readout{background:#f3f6f4;border-radius:10px;padding:9px 12px;margin-top:8px;min-height:40px}
+.readout b{color:var(--teal)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--sub);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:1px solid #0002}
+.split{display:grid;grid-template-columns:400px 1fr;gap:14px;align-items:start}
+@media(max-width:980px){.split{grid-template-columns:1fr}}
+.list{max-height:860px;overflow:auto;padding:4px}
+.list h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub);margin:10px 4px 4px}
+.item,.head{display:grid;grid-template-columns:1fr repeat(6,30px);gap:2px;align-items:center}
+.item{width:100%;text-align:left;border:0;border-radius:8px;padding:5px 6px;background:transparent}
+.item:hover{background:#eef4f1}.item[aria-pressed=true]{background:#dcefe9;color:var(--ink)}
+.item small{display:block;color:var(--sub);font-size:12px}
+.item .r{text-align:center;font-size:14px;line-height:1.1}.item .r i{display:block;font-style:normal;font-size:10px;color:#7c3aed}
+.head{font-size:10.5px;color:var(--sub);padding:0 6px;position:sticky;top:0;background:white}
+.head span{text-align:center}
+.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:12px}
+.bd{border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.bd .lbl{font-weight:650;margin:0}.bd .lbl small{font-weight:400;color:var(--sub)}
+.steps{margin:4px 0 2px;font-size:13.5px}
+.ok{color:#15803d}.warn{color:#b45309}.bad,.no{color:var(--red)}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:12px;padding:6px 10px;cursor:pointer;background:white}
+.mini[aria-pressed=true]{outline:2px solid var(--teal)}
+.mini h3 small{font-weight:400;color:var(--sub)}
+.score{font-size:13px;color:var(--sub)}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}
+textarea{width:100%;min-height:54px;font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.q{margin:12px 0}.q label{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+.pill{display:inline-block;border-radius:6px;padding:0 6px;background:#eef1ef;font-size:12.5px}
+.picker{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.picker button{font-size:13px;padding:4px 8px}
+#toast{color:var(--teal);font-size:13px;margin-left:8px}
+code{background:#f0f3f1;border-radius:4px;padding:0 4px}
+</style>
+</head>
+<body>
+<main>
+<h1>Charybdis 4×6 · shortcuts and thumb keys</h1>
+<p class="sub">Study after the first day on v9. Compares the current layout (v9), two v10 drafts, Ergonaut One, BastardKB and your own variant.
+Every shortcut is worked out automatically on each layout and scored by your thumb ranking, so the results update as you change things.
+Key positions are named by QWERTY; thumb keys are L1–L5 and R1–R3. Nothing here is in the firmware yet.</p>
+<nav class="tabs" id="tabs"></nav>
+<div class="bar">
+  <div class="group"><span>System</span><button data-os="mac">Mac</button><button data-os="pc">Windows / Linux</button></div>
+</div>
+<section id="view"></section>
+</main>
+
+<script>
+'use strict';
+/* ================= geometry (key units) ================= */
+// Index order = ZMK keymap order: 4 rows x 12, then thumbs
+// 48 L1, 49 L2, 50 L3, 51 R1, 52 R2 (upper), 53 L4, 54 L5, 55 R3 (lower).
+const STAG=[0.55,0.5,0.18,0,0.15,0.3];           // left half, outer pinky -> inner index
+const MIRROR=17;                                   // right x = MIRROR - left x
+const LT={48:[4.85,5.0,12],49:[5.95,5.32,22],50:[6.98,5.86,32],53:[5.58,6.42,22],54:[6.58,6.98,32]};
+const RT={51:50,52:49,55:54};                     // right thumb = mirror of a left thumb
+const BALL=[MIRROR-4.35,5.45,0.92];
+const THUMB_NAME={48:'L1',49:'L2',50:'L3',53:'L4',54:'L5',51:'R1',52:'R2',55:'R3'};
+const THUMBS=[48,49,50,53,54,51,52,55];
+function geom(){
+  const g=[];
+  for(let r=0;r<4;r++)for(let c=0;c<6;c++){
+    g[r*12+c]=[c+0.5,r+0.5+STAG[c],0];
+    const m=5-c;
+    g[r*12+6+c]=[MIRROR-(m+0.5),r+0.5+STAG[m],0];
+  }
+  for(const i in LT)g[i]=LT[i];
+  for(const i in RT){const [x,y,a]=LT[RT[i]];g[i]=[MIRROR-x,y,-a];}
+  return g;
+}
+const G=geom();
+const isThumb=i=>i>=48;
+const thumbSide=i=>[48,49,50,53,54].includes(i)?'L':[51,52,55].includes(i)?'R':null;
+const colOf=i=>{const cc=i%12;return cc<6?cc:11-cc;};    // 0 outer pinky .. 5 inner index
+const isLeft=i=>i>=48?thumbSide(i)==='L':i%12<6;
+const finger=i=>i>=48?thumbSide(i)+'T':(i%12<6?'L':'R')+['p','p','r','m','i','i'][colOf(i)];
+
+/* ================= key specs ================= */
+// "tap|hold|type|pcTap|pcHold", "~" = transparent (as BASE).
+// type: m modifier, l layer, h held layer, o letter with hold, n move, d delete, e edit key,
+// w window/tab, x media, f F-key, k mouse, p keypad digit, s system, - empty
+const P=s=>{if(s==='~')return {trans:true};const [t='',h='',ty='',pt,ph]=s.split('|');return {t,h,ty:ty||(t?'':'-'),pt:pt===undefined?t:pt,ph:ph===undefined?h:ph};};
+const mk=(cells,patch={})=>{const a=cells.map(P);for(const i in patch)a[i]=P(patch[i]);return a;};
+const NUMROW=['`','1','2','3','4','5','6','7','8','9','0','-'];
+const LETTERS=[
+ ']|Opt|o|]|Alt','Q','W','E','R','T','Y','U','I','O','P','[|Opt|o|[|Alt',
+ '⇧||m','A','S','D','F','G','H','J','K','L',';',"'|⇧|o",
+ '=|Ctrl|o','Z|PTR|o','X','C','V','B','N','M',',','.','/','\\|Ctrl|o'];
+const T8=(l1,l2,l3,r1,r2,l4,l5,r3)=>[l1,l2,l3,r1,r2,l4,l5,r3];   // ZMK order 48..55
+const BASES={
+ v9:  mk([...NUMROW,...LETTERS,...T8('Cmd||m|Win','Space|⇧|m','Enter|NUM|l','Esc|NAV|l','Bksp||e','Opt||m|Alt','Tab|Ctrl|m','Del||e')]),
+ v10: mk([...NUMROW,...LETTERS,...T8('Ctrl||m|Win','Space|⇧|m','Opt||m|Alt','Bksp|⇧|m','Enter||e','Cmd||m|Ctrl','Tab|NUM|l','Esc|NAV|l')],{35:"'"}),
+ v10b:mk([...NUMROW,...LETTERS,...T8('Ctrl||m|Win','Space|⇧|m','NUM||l','NAV||l','Enter||e','Cmd||m|Ctrl','Tab|Opt|m|Tab|Alt','Bksp|⇧|m')],{0:'Esc||e',35:"'"}),
+ erg: mk([...NUMROW.map(()=>'||-'),...LETTERS,...T8('Tab|RAISE|l','Space|⇧|m','Enter|LOWER|l','Esc|LOWER|l','Bksp|⇧|m','||-','||-','Del|RAISE|l')],
+        {12:']|Cmd|o|]|Win',24:'`|Ctrl|o',36:'-|Opt|o|-|Alt',23:'[',35:"'|Ctrl|o",47:'\\|Opt|o|\\|Alt'}),
+ bkb: mk(['Esc||e',...NUMROW.slice(1),...LETTERS,...T8('Cmd||m|Win','Space','LOWER||l','RAISE||l','Enter||e','Opt||m|Alt','Bksp||e','Del||e')],
+        {12:'Tab||e',23:'\\',24:'⇧||m',35:"'",36:'Ctrl||m',47:'Opt||m|Alt'}),
+};
+const E12=Array(12).fill('');
+const FROW=['F12','F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11'].map(x=>x+'||f');
+const TR8=Array(8).fill('~');
+// finger parts of layers (48 cells); thumbs are added per variant
+const NAV9F=[...FROW,
+  'Next||x','Line ⇤||n','Word ←||n','Word →||n','Line ⇥||n','Doc ⤒||n','ADJ ⇪||l','','','','Bri+||x','Vol+||x',
+  'Play||x','←||n','↑||n','↓||n','→||n','Doc ⤓||n','','⇧||m','Ctrl||m','Opt||m|Alt','Cmd||m|Win','Mute||x',
+  'Prev||x','Home||n','PgUp||n','PgDn||n','End||n','','','','','','Bri−||x','Vol−||x'];
+const NAV10F=[...FROW,
+  'Doc ⤒||n','Line ⇤||n','Word ←||n','Word →||n','Line ⇥||n','PgUp||n','ADJ ⇪||l','Tab ←||w','Tab →||w','Back||w','Fwd||w','Vol+||x',
+  'Doc ⤓||n','←||n','↑||n','↓||n','→||n','PgDn||n','Launch||w','⇧||m','Ctrl||m','Opt||m|Alt','Cmd||m|Win','Mute||x',
+  'Del||e','⌫ line||d','⌫ word||d','⌦ word||d','⌦ line||d','Bksp||e','Desk ←||w','Win ←||w','Win ▢||w','Win →||w','Desk →||w','Vol−||x'];
+const NUMF=['~|tilde|s','!','@','#','$','%','^','&','*','(',')','_',
+  'NumLk||s','','','','','ADJ ⇪||l','[','7||p','8||p','9||p',']','',
+  'Lang||s','Cmd||m|Win','Opt||m|Alt','Ctrl||m','⇧||m','','+','4||p','5||p','6||p','-','=',
+  'Caps||s','','','','','','*','1||p','2||p','3||p','/','.'];
+const PTRF=a=>[...E12,'','','MB4|back|k','MB5|fwd|k','','','','','','','','',
+  '',...a,'','','⇧||m','Ctrl||m','Opt||m|Alt','Cmd||m|Win','',
+  '','PTR|held|h','Scroll||l','Snipe||l','Undo||e','Redo||e','','','','','',''];
+const PTR_T=T8('R click||k','L click||k','M click||k','','','','R click||k','');
+const BKB_LOWER=mk(['~|tilde|s','!','@','#','$','%','^','&','*','(',')','_',
+  '','','','','','','[','7||p','8||p','9||p',']','',
+  '','Cmd||m|Win','Opt||m|Alt','Ctrl||m','⇧||m','','+','4||p','5||p','6||p','-','=',
+  '','','','','','','*','1||p','2||p','3||p','/','.',...T8('','','LOWER|held|h','','~','','','0||p')]);
+const BKB_RAISE=mk([...FROW,'Next||x','','','','','','','','','','','Vol+||x',
+  'Play||x','←||n','↑||n','↓||n','→||n','','','⇧||m','Ctrl||m','Opt||m|Alt','Cmd||m|Win','Mute||x',
+  'Prev||x','Home||n','PgUp||n','PgDn||n','End||n','','','','','','','Vol−||x',...T8('~','~','','RAISE|held|h','','~','~','')]);
+const BKB_PTR=mk([...E12,'','Zoom||s','Vol||s','Tabs||s','DPI||s','S-DPI||s','','','','','','',
+  '','Cmd||m|Win','Opt||m|Alt','Ctrl||m','⇧||m','Hist||s','','⇧||m','Ctrl||m','Opt||m|Alt','Cmd||m|Win','',
+  '','PTR|held|h','Scroll||l','Snipe||l','Cursor||s','Bright||s','','','','','','',...PTR_T]);
+const ERG_LOWER=mk([...E12.map(()=>'||-'),
+  'F1|Cmd|o|F1|Win','F2||f','F3||f','F4||f','F5||f','F6||f','F7||f','F8||f','F9||f','F10||f','F11||f','F12||f',
+  '+|Ctrl|o','!','@','#','$','%','^','&','*','(',')','-|Ctrl|o',
+  '=|Opt|o|=|Alt','1','2','3','4','5','6','7','8','9','0','Opt||m|Alt',...TR8]);
+const ERG_RAISE=mk([...E12.map(()=>'||-'),
+  'NumLk|Cmd|o|NumLk|Win','/||p','7||p','8||p','9||p','-||p','Vol+||x','Home||n','PrtSc||s','PgUp||n','ScrLk||s','Caps||s',
+  '=|Ctrl|o','*||p','4||p','5||p','6||p','+||p','Mute||x','←||n','↑||n','→||n','Ins||e','Menu|Ctrl|o',
+  'Cmd|Opt|o|Win|Alt','0||p','1||p','2||p','3||p','.||p','Vol−||x','End||n','↓||n','PgDn||n','Pause||s','Opt||m|Alt',...TR8]);
+
+// what the semantic keys send: [Mac, Windows/Linux] (also used by the solver)
+const SEMC={
+ 'Line ⇤':['gui+←','Home'],'Line ⇥':['gui+→','End'],'Word ←':['alt+←','ctrl+←'],'Word →':['alt+→','ctrl+→'],
+ 'Doc ⤒':['gui+↑','ctrl+Home'],'Doc ⤓':['gui+↓','ctrl+End'],
+ '⌫ line':['gui+Bksp','MACRO_LS'],'⌫ word':['alt+Bksp','ctrl+Bksp'],'⌦ word':['alt+Del','ctrl+Del'],'⌦ line':['MACRO_LE','MACRO_LE'],
+ 'Tab ←':['gui+shift+[','ctrl+PgUp'],'Tab →':['gui+shift+]','ctrl+PgDn'],'Back':['gui+[','alt+←'],'Fwd':['gui+]','alt+→'],
+ 'Launch':['gui+Space','GUI'],'Desk ←':['ctrl+←','ctrl+gui+←'],'Desk →':['ctrl+→','ctrl+gui+→'],
+ 'Win ←':['ctrl+alt+gui+←','gui+←'],'Win →':['ctrl+alt+gui+→','gui+→'],'Win ▢':['ctrl+alt+gui+↑','gui+↑'],
+ 'App ⇥':['gui+Tab','alt+Tab'],'Undo':['gui+Z','ctrl+Z'],'Redo':['gui+shift+Z','ctrl+Y'],
+};
+const SEMTXT={
+ 'Home':['Home (on Mac it scrolls, the cursor stays)','Home'],'End':['End (on Mac it scrolls)','End'],
+ '⌫ line':['⌘⌫','macro: Shift+Home, Backspace'],'⌦ line':['macro: ⌘⇧→, ⌫','macro: Shift+End, Delete'],
+ 'Launch':['⌘Space (Spotlight, Raycast)','Win tap (Start, GNOME overview)'],
+ 'Desk ←':['⌃←','Win+Ctrl+← (GNOME: Super+PgUp)'],'Desk →':['⌃→','Win+Ctrl+→ (GNOME: Super+PgDn)'],
+ 'Win ←':['⌃⌥⌘← (your Rectangle setup)','Win+←'],'Win →':['⌃⌥⌘→ (Rectangle)','Win+→'],'Win ▢':['⌃⌥⌘↑ (Rectangle)','Win+↑'],
+ 'App ⇥':['holds ⌘, taps Tab; arrows move; release NAV to pick (needs the zmk-tri-state module)','holds Alt, taps Tab; release NAV to pick'],
+};
+const MODSYM={mac:{gui:'⌘',ctrl:'⌃',alt:'⌥',shift:'⇧'},pc:{gui:'Win+',ctrl:'Ctrl+',alt:'Alt+',shift:'Shift+'}};
+function chordText(c,os){
+  if(c.startsWith('MACRO'))return 'macro';
+  const parts=c.split('+'),code=parts.pop();
+  const mods=['ctrl','alt','shift','gui'].filter(m=>parts.includes(m)).map(m=>MODSYM[os][m]).join('');
+  const nice={GUI:os==='mac'?'⌘':'Win',LCLK:' click',Bksp:os==='mac'?'⌫':'Backspace',Del:os==='mac'?'⌦':'Delete',Enter:os==='mac'?'↩':'Enter'};
+  return mods+(nice[code]||code);
+}
+
+/* ================= variants ================= */
+const MODS={Cmd:'gui',Win:'gui',Ctrl:'ctrl',Opt:'alt',Alt:'alt','⇧':'shift'};
+const LAYERNAMES=['NUM','NAV','PTR','LOWER','RAISE','ADJ'];
+// layer thumbs derived from BASE: transparent, the layer key held, overrides by BASE tap label
+function deriveThumbs(base,lname,over={}){
+  const out={};
+  for(const i of THUMBS){
+    const b=base[i];
+    if(b.h===lname||(b.t===lname&&!b.h))out[i]=P(lname+'|held|h');
+    else if(over[b.t])out[i]=P(over[b.t]);
+    else out[i]=P('~');
+  }
+  return out;
+}
+const withThumbs=(fingers,thumbs)=>{const a=mk(fingers.slice(0,48));for(const i of THUMBS)a[i]=thumbs[i]||P('~');return a;};
+const thumbMap=arr8=>Object.fromEntries(arr8.map((s,n)=>[48+n,P(s)]));
+const NAVOVER={Tab:'App ⇥|switch|w',Space:'⇧|select|m'};
+function ourVariant(id,name,short,base,desc){
+  return {id,name,short,base,desc,layers:{
+    NUM:withThumbs(NUMF,deriveThumbs(base,'NUM')),
+    NAV:withThumbs(NAV10F,deriveThumbs(base,'NAV',NAVOVER)),
+    PTR:withThumbs(PTRF(['Ctrl||m|Win','Opt||m|Alt','Cmd||m|Ctrl','⇧||m']),thumbMap(PTR_T))}};
+}
+const VDESC={
+ v9:'Everything on the left thumb: Cmd, Space/⇧, Enter/NUM, Option, Tab/Ctrl. The right thumb has only Esc/NAV, Backspace and Delete.',
+ v10:'Draft A. Shortcut key (Cmd on Mac, Ctrl on PC) on L4 under Space. Layers on the lower keys: NUM on L5, NAV on R3, ADJ = both. Shift on both thumbs (Space and Backspace, as on Ergonaut). Enter is a plain key on the right thumb. \' (э) becomes a plain letter.',
+ v10b:'Draft B, closer to BastardKB: plain layer keys on L3 and R1, where BastardKB has them. Enter on R2, Backspace/⇧ on R3, Tab/Option on L5. Esc goes to the top-left key.',
+ erg:'Ergonaut One mapped onto Charybdis: 3+3 thumbs, Tab/RAISE, Space/⇧, Enter/LOWER | Esc/LOWER, Backspace/⇧, Del/RAISE. Modifiers on the outer pinky columns, no number row (faded). R3 stands in for the outer right thumb, where Charybdis has the ball. Z/PTR added for the trackball.',
+ bkb:'BastardKB 4×6 vendor keymap. LOWER and RAISE on L3 and R1 (the v9 NUM and NAV spots). Enter is a plain key on the right thumb. Tab and Esc on the left pinky column, Shift and Ctrl on the pinky.',
+ custom:'Your variant: the finger keys and layers of draft A, with the thumb keys you set. Click a thumb key below to change it.'};
+function buildVariants(customThumbs){
+  const V={};
+  V.v9={id:'v9',name:'v9 now',short:'v9',base:BASES.v9,desc:VDESC.v9,layers:{
+    NUM:withThumbs(NUMF,thumbMap(T8('','','NUM|held|h','ADJ||l','Enter||e','','','0||p'))),
+    NAV:withThumbs(NAV9F,thumbMap(T8('Cmd||m|Win','Space||e','ADJ||l','NAV|held|h','Bksp||e','Opt||m|Alt','Tab|Ctrl|m',''))),
+    PTR:withThumbs(PTRF(['Cmd||m|Win','Opt||m|Alt','Ctrl||m','⇧||m']),thumbMap(PTR_T))}};
+  V.v10=ourVariant('v10','v10 draft A','A',BASES.v10,VDESC.v10);
+  V.v10b=ourVariant('v10b','v10 draft B','B',BASES.v10b,VDESC.v10b);
+  const ergBase=BASES.erg.slice();ergBase[37]=P('Z|PTR|o');
+  const lay=(src,base,l)=>{const a=src.slice();const t=deriveThumbs(base,l);for(const i of THUMBS)a[i]=t[i];return a;};
+  V.erg={id:'erg',name:'Ergonaut One',short:'Erg',base:ergBase,desc:VDESC.erg,layers:{
+    LOWER:lay(ERG_LOWER,ergBase,'LOWER'),RAISE:lay(ERG_RAISE,ergBase,'RAISE'),
+    PTR:withThumbs(PTRF(['Cmd||m|Win','Opt||m|Alt','Ctrl||m','⇧||m']),thumbMap(PTR_T))}};
+  const bkbBase=BASES.bkb.slice();bkbBase[37]=P('Z|PTR|o');
+  V.bkb={id:'bkb',name:'BastardKB',short:'BKB',base:bkbBase,desc:VDESC.bkb,layers:{LOWER:BKB_LOWER,RAISE:BKB_RAISE,PTR:BKB_PTR}};
+  const cb=BASES.v10.slice();THUMBS.forEach(i=>{if(customThumbs&&customThumbs[i]!==undefined)cb[i]=P(customThumbs[i]);});
+  V.custom=ourVariant('custom','Your variant','You',cb,VDESC.custom);
+  return V;
+}
+const VORDER=['v9','v10','v10b','erg','bkb','custom'];
+const NAVLIKE={v9:'NAV',v10:'NAV',v10b:'NAV',erg:'RAISE',bkb:'RAISE',custom:'NAV'};
+function keyAt(V,lname,i){
+  if(lname==='BASE')return V.base[i];
+  const k=V.layers[lname][i];
+  return !k||k.trans?V.base[i]:k;
+}
+const layerView=(V,lname)=>Array.from({length:56},(_,i)=>keyAt(V,lname,i));
+
+/* ================= solver ================= */
+const lab=(k,os)=>os==='pc'?[k.pt,k.ph]:[k.t,k.h];
+const ROLECACHE=new WeakMap();
+function roleOf(k,os){
+  if(!k)return {};
+  let c=ROLECACHE.get(k);if(!c){c={};ROLECACHE.set(k,c);}
+  return c[os]||(c[os]=roleOf_(k,os));
+}
+function roleOf_(k,os){
+  const r={};
+  const [t,h]=lab(k,os);
+  if(!t&&!h)return r;
+  if(h==='held'){r.held=true;return r;}
+  if(MODS[h])r.holdMod=MODS[h];
+  else if(LAYERNAMES.includes(h))r.holdLayer=h;
+  r.dual=!!(r.holdMod||r.holdLayer);
+  if(MODS[t]){if(!r.dual)r.plainMod=MODS[t];if(MODS[t]==='gui')r.tap='GUI';return r;}
+  if(!r.dual&&LAYERNAMES.includes(t)){r.plainLayer=t;return r;}
+  if(SEMC[k.t])r.tap=SEMC[k.t][os==='pc'?1:0];
+  else if(k.ty==='p')r.tap='KP'+t;
+  else r.tap=({'L click':'LCLK','R click':'RCLK','M click':'MCLK'})[t]||t;
+  return r;
+}
+const parseChord=c=>{const p=c.split('+');const code=p.pop();return {mods:new Set(p),code};};
+let THUMB_EFF={};
+const DEFAULT_RANK=[49,53,55,54,51,48,50,52];   // L2 L4 R3 L5 R1 L1 L3 R2 (assumption until you rank)
+const RANK_EFF=[1.0,1.08,1.16,1.24,1.35,1.5,1.6,1.7];
+function setRanking(rank){
+  const ranked=Object.entries(rank||{}).sort((a,b)=>a[1]-b[1]).map(([i])=>+i);
+  const order=[...ranked,...DEFAULT_RANK.filter(i=>!ranked.includes(i))];
+  THUMB_EFF={};order.forEach((i,n)=>THUMB_EFF[i]=RANK_EFF[n]);
+  return order;
+}
+setRanking({});
+function effort(i,hold){
+  if(i>=48)return THUMB_EFF[i];
+  const r=Math.floor(i/12),c=colOf(i);
+  return [2.0,1.25,1.0,1.3][r]+[0.6,0.25,0.05,0,0,0.2][c]+(hold&&c===0?0.3:0);
+}
+function* product(lists,at=0,acc=[]){if(at===lists.length){yield acc.slice();return;}for(const x of lists[at]){acc.push(x);yield* product(lists,at+1,acc);acc.pop();}}
+const memo=(V,key,f)=>{V._c=V._c||{};return key in V._c?V._c[key]:(V._c[key]=f());};
+function layerKeys(V,os,lname){return memo(V,'lk'+os+lname,()=>layerKeys_(V,os,lname));}
+function layerKeys_(V,os,lname){const out=[];for(let i=0;i<56;i++){const r=roleOf(V.base[i],os);if(r.holdLayer===lname||r.plainLayer===lname)out.push(i);}return out;}
+function modSources(V,os,lname,m){return memo(V,'ms'+os+lname+m,()=>modSources_(V,os,lname,m));}
+function modSources_(V,os,lname,m){
+  const s=new Set();
+  for(let i=0;i<56;i++){const r=roleOf(V.base[i],os);if(r.holdMod===m||r.plainMod===m)s.add(i);}
+  if(lname!=='BASE')for(let i=0;i<56;i++){const r=roleOf(keyAt(V,lname,i),os);if(r.holdMod===m||r.plainMod===m)s.add(i);}
+  return [...s];
+}
+function evaluate(V,os,steps){
+  const fing={};let dupF=null;
+  for(const [p] of steps){const f=finger(p);if(fing[f]!==undefined&&dupF===null)dupF=f;fing[f]=p;}
+  let cost=0;const reasons=[];
+  for(const [p,a] of steps){
+    const e=effort(p,a==='h');
+    cost+=e+(a==='h'&&roleOf(V.base[p],os).dual?0.15:0);
+    if(p>=48&&e>=1.5)reasons.push('hard thumb key '+THUMB_NAME[p]);
+    else if(p<48&&e>=1.6)reasons.push(Math.floor(p/12)===0?'number-row reach':'outer pinky column');
+  }
+  if(steps.length>=4)reasons.push('four keys at once');
+  let rating='ok',note='';
+  if(dupF){rating='bad';note=dupF.endsWith('T')?'One thumb has to press two keys.':'One finger has to press two keys.';}
+  else if(reasons.length){rating='warn';note=[...new Set(reasons)].join(', ')+'.';note=note[0].toUpperCase()+note.slice(1);}
+  return {cost:cost+(dupF?100:0),rating,note};
+}
+const RANKR={ok:0,warn:1,bad:2};
+function solve(V,os,wants,leftOnly){
+  let best=null,sameKey=false;
+  for(const w of wants){
+    const want=parseChord(w);
+    for(const lname of ['BASE',...Object.keys(V.layers)]){
+      const lks=lname==='BASE'?[null]:layerKeys(V,os,lname);
+      for(let p=0;p<56;p++){
+        const r=roleOf(keyAt(V,lname,p),os);if(!r.tap)continue;
+        const ch=parseChord(r.tap);
+        if(ch.code!==want.code)continue;
+        if(![...ch.mods].every(m=>want.mods.has(m)))continue;
+        if(ch.code.startsWith('MACRO')&&want.mods.size>ch.mods.size)continue;
+        const rest=[...want.mods].filter(m=>!ch.mods.has(m));
+        const srcs=rest.map(m=>modSources(V,os,lname,m));
+        if(srcs.some(s=>!s.length))continue;
+        for(const lk of lks)for(const combo of product(srcs)){
+          // a modifier that exists on the layer is held after the layer key; one that only
+          // exists on BASE must be held before the layer key
+          const pre=[],post=[];
+          combo.forEach((x,ix)=>{const lr=lname==='BASE'?{}:roleOf(keyAt(V,lname,x),os);
+            if(lr.holdMod===rest[ix]||lr.plainMod===rest[ix])post.push([x,'h','L']);else pre.push([x,'h','B']);});
+          const steps=[...pre,...(lk===null?[]:[[lk,'h','B']]),...post,[p,'t']];
+          const pos=steps.map(s=>s[0]);
+          if(new Set(pos).size!==pos.length){sameKey=true;continue;}
+          if(leftOnly&&pos.some(x=>!isLeft(x)))continue;
+          const ev=evaluate(V,os,steps);
+          const better=!best||RANKR[ev.rating]<RANKR[best.rating]||(RANKR[ev.rating]===RANKR[best.rating]&&ev.cost<best.cost);
+          if(better)best={...ev,L:lname,s:steps,chord:w};
+        }
+      }
+    }
+  }
+  if(!best)return {rating:wants.length?'no':'na',L:'BASE',s:[],note:wants.length?(sameKey?'Not possible: it needs the same key twice.':'Not possible on this layout without a macro key.'):'Not used on this system.'};
+  return best;
+}
+
+/* ================= shortcuts ================= */
+const SC=[
+ ['Editing','Copy, paste, undo, save, find',['gui+C'],['ctrl+C']],
+ ['Editing','Copy with the right hand on the ball',['gui+C'],['ctrl+C'],1],
+ ['Editing','Shortcut with a right-hand letter (address bar)',['gui+L'],['ctrl+L']],
+ ['Editing','Redo',['gui+shift+Z'],['ctrl+Y','ctrl+shift+Z']],
+ ['Editing','Reopen closed tab',['gui+shift+T'],['ctrl+shift+T']],
+ ['Editing','Command palette (VS Code)',['gui+shift+P'],['ctrl+shift+P']],
+ ['Chats and forms','New line in a chat',['shift+Enter'],['shift+Enter']],
+ ['Chats and forms','Send / submit',['gui+Enter'],['ctrl+Enter']],
+ ['Chats and forms','Shift+Tab',['shift+Tab'],['shift+Tab']],
+ ['Apps and tabs','Switch app',['gui+Tab'],['alt+Tab']],
+ ['Apps and tabs','Next tab',['ctrl+Tab','gui+shift+]'],['ctrl+Tab','ctrl+PgDn']],
+ ['Apps and tabs','Launcher',['gui+Space'],['GUI']],
+ ['Apps and tabs','Quit app',['gui+Q'],['alt+F4']],
+ ['Apps and tabs','Windows of the same app',['gui+`'],[]],
+ ['Moving and selecting','Jump a word',['alt+→'],['ctrl+→']],
+ ['Moving and selecting','Select a word',['alt+shift+→'],['ctrl+shift+→']],
+ ['Moving and selecting','Line end',['gui+→'],['End']],
+ ['Moving and selecting','Move line down (VS Code)',['alt+↓'],['alt+↓']],
+ ['Deleting','Delete word back',['alt+Bksp'],['ctrl+Bksp']],
+ ['Deleting','Delete to line start',['gui+Bksp'],['MACRO_LS']],
+ ['Deleting','Delete to line end',['ctrl+K','MACRO_LE'],['MACRO_LE']],
+ ['Windows and desktops','Browser back',['gui+['],['alt+←']],
+ ['Windows and desktops','Window to the left half',['ctrl+alt+gui+←'],['gui+←']],
+ ['Windows and desktops','Next desktop',['ctrl+→'],['ctrl+gui+→']],
+ ['Terminal','Interrupt (Ctrl+C)',['ctrl+C'],['ctrl+C']],
+ ['Terminal','Linux terminal copy',[],['ctrl+shift+C']],
+ ['System','Screenshot of an area',['gui+shift+4'],['gui+shift+S']],
+ ['System','Lock screen',['ctrl+gui+Q'],['gui+L']],
+ ['System','Developer tools',['gui+alt+I','F12'],['F12']],
+ ['Trackball','Cmd/Ctrl+click (new tab)',['gui+LCLK'],['ctrl+LCLK'],1],
+ ['Trackball','Shift+click',['shift+LCLK'],['shift+LCLK'],1],
+ ['Trackball','Undo with the hand on the ball',['gui+Z'],['ctrl+Z'],1],
+].map(([c,name,mac,pc,left])=>({c,name,mac,pc,left:!!left}));
+function solveAll(VS){
+  const res={};
+  for(const id of VORDER)res[id]=SC.map(sc=>({mac:solve(VS[id],'mac',sc.mac,sc.left),pc:solve(VS[id],'pc',sc.pc,sc.left)}));
+  return res;
+}
+const samePlaces=(a,b)=>a.s.length&&b.s.length&&a.s.map(x=>x[0]).sort().join()===b.s.map(x=>x[0]).sort().join();
+const ICON={ok:'✅',warn:'⚠️',bad:'❌',no:'⛔',na:'·'};
+
+/* ================= drawing ================= */
+const S=58,KS=0.9;
+const FILL={'':['#f6f7f5','#d3dad6','#33474a'],o:['#f6f7f5','#d3dad6','#33474a'],m:['#e3ecfa','#b7cbe9','#22436b'],l:['#dff1eb','#a9d3c4','#0b5d55'],
+ h:['#0b5d55','#0b5d55','#ffffff'],n:['#eaf2fb','#c3d6ea','#24507a'],d:['#fdecea','#efc0b8','#8f2a1d'],e:['#f1efe9','#d6d0c2','#4b4535'],
+ w:['#f1ecfb','#d3c6ef','#4e3591'],x:['#f4f4f4','#dddddd','#666666'],f:['#f4f4f4','#dddddd','#555555'],k:['#f6e9fb','#dcc0ea','#6b2a85'],
+ p:['#f6f7f5','#d3dad6','#33474a'],s:['#f4f4f4','#dddddd','#666666'],'-':['#fbfbf9','#ecefec','#b5bdba']};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+// o: {keys, os, recipe, rank, sel, crop, diff:Set}
+function boardSVG(o){
+  const parts=[];
+  const rec=o.recipe,mark={},order={};
+  if(rec)rec.s.forEach(([i,a],n)=>{mark[i]=a;order[i]=String(n+1);});
+  const clash=rec?clashes(rec):new Set();
+  const vb=o.crop?[3.75,2.95,10.15,4.85]:[-0.35,-0.3,MIRROR+0.4,8.0];
+  parts.push(`<svg class="kb" viewBox="${vb[0]*S} ${vb[1]*S} ${vb[2]*S} ${vb[3]*S}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Charybdis 4x6 keyboard">`);
+  const [bx,by,br]=BALL;
+  parts.push(`<circle cx="${bx*S}" cy="${by*S}" r="${br*S}" fill="#c8443a" stroke="#e4ebe7" stroke-width="6"/><circle cx="${(bx-0.3)*S}" cy="${(by-0.3)*S}" r="${0.2*S}" fill="#ffffff55"/>`);
+  if(!o.crop)parts.push(`<text x="${bx*S}" y="${(by+br+0.32)*S}" text-anchor="middle" font-size="11" fill="#8a9a97">trackball</text>`);
+  for(let i=0;i<56;i++){
+    const [x,y,a]=G[i],k=o.keys[i]||P('');
+    let [fill,stroke,ink]=FILL[k.ty]||FILL[''];
+    let sw=1.2,dash='',op=1;
+    const m=mark[i];
+    if(m==='h'){fill='#00665e';stroke='#004a44';ink='#fff';}
+    else if(m==='t'){fill='#ffb35c';stroke='#d98a2c';ink='#3d2205';}
+    else if(rec)op=0.42;
+    if(o.crop&&!isThumb(i))op=0.3;
+    if(o.diff&&o.diff.has(i)){stroke='#d97706';sw=3;}
+    if(clash.has(i)){stroke='#c0392b';sw=3;dash=' stroke-dasharray="5 3"';}
+    if(o.sel===i){stroke='#1d2b2f';sw=3;}
+    const [t,h]=lab(k,o.os),w=KS*S,r=0.13*S;
+    parts.push(`<g class="k" data-i="${i}" transform="translate(${x*S} ${y*S}) rotate(${a})" opacity="${op}">`);
+    parts.push(`<rect x="${-w/2}" y="${-w/2}" width="${w}" height="${w}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash}/>`);
+    const fs=t.length<=2?17:t.length<=4?13.5:t.length<=6?11.5:10;
+    if(t)parts.push(`<text y="${h?-2:5}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="${ink}">${esc(t)}</text>`);
+    if(h)parts.push(`<text y="${w/2-8}" text-anchor="middle" font-size="10" fill="${ink}" opacity=".8">${esc(h)}</text>`);
+    if(isThumb(i))parts.push(`<text x="${-w/2+4}" y="${-w/2+11}" font-size="9" fill="${m==='h'?'#cfe':'#8a9a97'}">${THUMB_NAME[i]}</text>`);
+    const badge=order[i]||(o.rank&&o.rank[i]);
+    if(badge)parts.push(`<circle cx="${w/2-3}" cy="${-w/2+3}" r="9.5" fill="${o.rank?'#7c3aed':'#1d2b2f'}"/><text x="${w/2-3}" y="${-w/2+6.5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${esc(badge)}</text>`);
+    parts.push('</g>');
+  }
+  parts.push('</svg>');
+  return parts.join('');
+}
+function clashes(rec){
+  const out=new Set(),by={};
+  for(const [i] of rec.s)(by[finger(i)]=by[finger(i)]||[]).push(i);
+  for(const f in by)if(by[f].length>1)by[f].forEach(i=>out.add(i));
+  return out;
+}
+function stepsText(V,rec,os){
+  if(!rec.s.length)return '';
+  const where=i=>isThumb(i)?THUMB_NAME[i]:i%12===0?'left outer column':i%12===11?'right outer column':'key '+(BASES.v9[i].t||'?');   // QWERTY position name
+  return rec.s.map(([i,a,src])=>{
+    let what;
+    if(a==='t'){const [t,h]=lab(keyAt(V,rec.L,i),os);what=t||h;}
+    else{
+      const k=src==='L'?keyAt(V,rec.L,i):V.base[i],r=roleOf(k,os),[t,h]=lab(k,os);
+      what=r.holdLayer||(r.holdMod?h:t);
+    }
+    const w=where(i);
+    return (a==='h'?'hold ':'tap ')+'<b>'+esc(what)+'</b>'+(w==='key '+what?'':' <span class="sub">('+esc(w)+')</span>');
+  }).join(' → ');
+}
+
+if(typeof module!=='undefined'){module.exports={boardSVG,buildVariants,solveAll,solve,SC,VORDER,layerView,setRanking,keyAt,stepsText,BASES};}
+else{
+/* ================= page ================= */
+const $=s=>document.querySelector(s);
+const STORE='charybdis-shortcuts-study-v2';
+function specOf(k){return [k.t,k.h,k.ty,k.pt,k.ph].join('|');}
+let st=Object.assign({tab:'thumbs',os:'mac',variant:'custom',ref:'bkb',show:['v9','v10','bkb','custom'],navV:'v10',sc:0,sel:null,rank:{},answers:{},custom:null},
+  JSON.parse(localStorage.getItem(STORE)||'{}'));
+if(!st.custom)st.custom=Object.fromEntries(THUMBS.map(i=>[i,specOf(BASES.v10[i])]));
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(st));}catch(e){}};
+let VS,RES,ORDER;
+let LASTRANK='',LASTCUSTOM='';
+function recompute(){
+  const rk=JSON.stringify(st.rank),ck=JSON.stringify(st.custom);
+  if(rk!==LASTRANK){ORDER=setRanking(st.rank);VS=buildVariants(st.custom);RES=solveAll(VS);}
+  else if(ck!==LASTCUSTOM){VS.custom=buildVariants(st.custom).custom;RES.custom=SC.map(sc=>({mac:solve(VS.custom,'mac',sc.mac,sc.left),pc:solve(VS.custom,'pc',sc.pc,sc.left)}));}
+  LASTRANK=rk;LASTCUSTOM=ck;
+}
+const TABS=[['thumbs','Thumb clusters'],['shortcuts','Shortcuts'],['nav','NAV layers'],['answers','Rank and answers'],['overview','Findings']];
+const ROLES=[
+ ['Cmd||m|Ctrl','Shortcut key (Mac Cmd, PC Ctrl)'],['Ctrl||m|Win','Ctrl (PC: Win)'],['Cmd||m|Win','Cmd / Win (no swap)'],['Ctrl||m','Ctrl on both'],
+ ['Opt||m|Alt','Option / Alt'],['⇧||m','Shift'],['Space|⇧|m','Space, hold ⇧'],['Space||e','Space'],
+ ['Enter||e','Enter'],['Enter|⇧|m','Enter, hold ⇧'],['Enter|NUM|l','Enter, hold NUM'],
+ ['Bksp||e','Backspace'],['Bksp|⇧|m','Backspace, hold ⇧'],['Bksp|NAV|l','Backspace, hold NAV'],
+ ['Tab||e','Tab'],['Tab|NUM|l','Tab, hold NUM'],['Tab|Ctrl|m','Tab, hold Ctrl'],['Tab|Cmd|m|Tab|Ctrl','Tab, hold shortcut key'],['Tab|Opt|m|Tab|Alt','Tab, hold Option'],
+ ['Esc||e','Esc'],['Esc|NAV|l','Esc, hold NAV'],['Esc|NUM|l','Esc, hold NUM'],['Del||e','Delete'],['Del|NAV|l','Delete, hold NAV'],
+ ['NUM||l','NUM (plain)'],['NAV||l','NAV (plain)'],['||-','nothing']];
+
+function scoreOf(id){
+  const c={ok:0,warn:0,bad:0,no:0,same:0,both:0};
+  RES[id].forEach(r=>{const x=r[st.os];if(c[x.rating]!==undefined)c[x.rating]++;if(r.mac.s.length&&r.pc.s.length){c.both++;if(samePlaces(r.mac,r.pc))c.same++;}});
+  return c;
+}
+const scoreText=c=>`✅ ${c.ok} · ⚠️ ${c.warn} · ❌ ${c.bad+c.no} · same keys on Mac and PC ${c.same}/${c.both}`;
+function render(){
+  recompute();
+  document.querySelectorAll('[data-os]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===st.os));
+  $('#tabs').innerHTML=TABS.map(([id,t])=>`<button data-tab="${id}" aria-pressed="${st.tab===id}">${t}</button>`).join('');
+  $('#view').innerHTML=({thumbs,shortcuts,nav:navView,answers,overview})[st.tab]();
+  save();
+}
+const legend=()=>`<div class="legend"><span><i style="background:#00665e"></i>hold</span><span><i style="background:#ffb35c"></i>tap</span><span><i style="background:#fff;border:2px dashed #c0392b"></i>one thumb or finger on two keys</span><span><i style="background:#fff;border:2px solid #d97706"></i>differs from the reference</span><span><i style="background:#e3ecfa"></i>modifier</span><span><i style="background:#dff1eb"></i>layer</span><span><i style="background:#eaf2fb"></i>move</span><span><i style="background:#fdecea"></i>delete</span><span><i style="background:#f1ecfb"></i>tabs, windows</span></div>`;
+function diffSet(id){
+  if(id===st.ref)return new Set();
+  const a=VS[id].base,b=VS[st.ref].base,out=new Set();
+  for(const i of THUMBS)if(lab(a[i],st.os).join('|')!==lab(b[i],st.os).join('|'))out.add(i);
+  return out;
+}
+function thumbs(){
+  const minis=VORDER.map(id=>`<div class="mini" data-pick="${id}" aria-pressed="${st.variant===id}">
+     <h3>${esc(VS[id].name)} ${id===st.ref?'<small>· reference</small>':`<small>· ${diffSet(id).size} of 8 differ</small>`}</h3>
+     ${boardSVG({keys:VS[id].base,os:st.os,crop:true,diff:diffSet(id)})}
+     <div class="score">${scoreText(scoreOf(id))}</div></div>`).join('');
+  const V=VS[st.variant];
+  let picker='';
+  if(st.variant==='custom'){
+    picker=st.sel!=null&&isThumb(st.sel)
+      ?`<p><b>${THUMB_NAME[st.sel]}</b>: choose what it does. Scores update straight away.</p><div class="picker">${ROLES.map(([s,t])=>`<button data-role="${esc(s)}" aria-pressed="${st.custom[st.sel]===s}">${esc(t)}</button>`).join('')}</div>`
+      :`<p class="sub">Click a thumb key on the board to change it. Or start from: ${['v9','v10','v10b'].map(id=>`<button data-copy="${id}">${esc(VS[id].name)}</button>`).join(' ')}</p>`;
+  }
+  return `<div class="card"><div class="bar"><div class="group"><span>Compare against</span>${VORDER.map(id=>`<button data-ref="${id}" aria-pressed="${st.ref===id}">${esc(VS[id].name)}</button>`).join('')}</div></div>
+   <p class="sub">Orange outline = the key differs from the one you compare against. Scores count the ${SC.length} shortcuts on the Shortcuts tab for the selected system, scored with your thumb ranking.
+   Click a cluster to see that whole keyboard below. Pick "Your variant" to edit its thumb keys.</p>
+   <div class="minis">${minis}</div></div>
+   <div class="card" style="margin-top:12px"><h2 style="margin-top:0">${esc(V.name)}</h2>
+   ${boardSVG({keys:V.base,os:st.os,sel:st.variant==='custom'?st.sel:null,diff:diffSet(st.variant)})}
+   <div class="readout">${esc(V.desc)}</div>${picker}${legend()}
+   <h2>All thumb keys (${st.os==='mac'?'Mac':'PC'})</h2>
+   <table><tr><th>Key</th>${VORDER.map(id=>`<th>${esc(VS[id].name)}</th>`).join('')}</tr>
+   ${ORDER.map((i,n)=>`<tr><td><b>${THUMB_NAME[i]}</b> <span class="sub">#${n+1}</span></td>${VORDER.map(id=>{const [t,h]=lab(VS[id].base[i],st.os);return `<td>${esc(t||'—')}${h?` <span class="pill">${esc(h)}</span>`:''}</td>`;}).join('')}</tr>`).join('')}
+   </table><p class="sub">Rows follow your ranking, easiest first (#). Pill = function on hold.</p></div>`;
+}
+function shortcuts(){
+  const cur=SC[st.sc];let cat='';
+  const list=SC.map((s,n)=>{const h=s.c!==cat?`<h4>${esc(cat=s.c)}</h4>`:'';
+    const want=st.os==='mac'?s.mac:s.pc;
+    return h+`<button class="item" data-sc="${n}" aria-pressed="${n===st.sc}"><span>${esc(s.name)}<small>${esc(want.map(w=>chordText(w,st.os)).join(' or ')||'—')}${s.left?' · left hand only':''}</small></span>${VORDER.map(id=>{const r=RES[id][n];const x=r[st.os];
+      const diff=r.mac.s.length&&r.pc.s.length&&!samePlaces(r.mac,r.pc);return `<span class="r" title="${esc(VS[id].name)}">${ICON[x.rating]}${diff?'<i>⇄</i>':''}</span>`;}).join('')}</button>`;}).join('');
+  const boards=st.show.map(id=>{const V=VS[id],r=RES[id][st.sc][st.os];
+    const other=RES[id][st.sc][st.os==='mac'?'pc':'mac'];
+    const cross=r.s.length&&other.s.length&&!samePlaces(r,other)?' <span class="warn">⇄ other keys on '+(st.os==='mac'?'PC':'Mac')+'.</span>':'';
+    return `<div class="bd"><p class="lbl">${esc(V.name)} <small>· ${r.L==='BASE'?'base layer':r.L+' layer'}${r.chord?' · '+esc(chordText(r.chord,st.os)):''}</small></p>
+      ${r.rating==='na'?'<p class="sub">Not used on this system.</p>':boardSVG({keys:layerView(V,r.L),os:st.os,recipe:r})}
+      <div class="steps">${ICON[r.rating]} ${stepsText(V,r,st.os)} <span class="${r.rating}">${esc(r.note)}</span>${cross}</div></div>`;}).join('');
+  return `<div class="split"><div class="card list"><div class="head"><span></span>${VORDER.map(id=>`<span>${esc(VS[id].short)}</span>`).join('')}</div>${list}
+    <p class="sub" style="padding:8px">⇄ = different keys on Mac and PC. ⛔ = not possible.</p></div>
+   <div class="card"><h2 style="margin-top:0">${esc(cur.name)}</h2>
+   <div class="bar"><div class="group"><span>Show</span>${VORDER.map(id=>`<button data-show="${id}" aria-pressed="${st.show.includes(id)}">${esc(VS[id].name)}</button>`).join('')}</div></div>
+   <div class="boards">${boards}</div>${legend()}
+   <p class="sub">The easiest way to press each shortcut is worked out from the layout. Numbers = press order. Thumb effort follows your ranking. The three hardest-ranked thumb keys, the number row and the outer pinky column count as a stretch (⚠️).</p></div></div>`;
+}
+function navView(){
+  const V=VS[st.navV],L=NAVLIKE[st.navV],keys=layerView(V,L),k=st.sel!=null?keys[st.sel]:null;
+  let info='Click a key to see what it sends on Mac and on Windows/Linux.';
+  if(k&&(k.t||k.h)){
+    const s=SEMTXT[k.t]||(SEMC[k.t]&&[chordText(SEMC[k.t][0],'mac'),chordText(SEMC[k.t][1],'pc')]);
+    info=`<b>${esc(k.t)}</b>${k.h?' ('+esc(k.h)+')':''}: `+(s?`Mac <b>${esc(s[0])}</b> · Windows/Linux <b>${esc(s[1])}</b>`:`${esc(lab(k,st.os).filter(Boolean).join(' / '))}`);
+  }
+  return `<div class="card"><div class="bar"><div class="group"><span>Layout</span>${VORDER.map(id=>`<button data-navv="${id}" aria-pressed="${st.navV===id}">${esc(VS[id].name)} · ${NAVLIKE[id]}</button>`).join('')}</div></div>
+   ${boardSVG({keys,os:st.os,sel:st.sel})}<div class="readout">${info}</div>${legend()}
+   <p>In the drafts, <b>row 1 moves and the key under it in row 3 deletes</b> over the same distance (line start, word back, word forward, line end). Hold NAV and use the Space thumb as Shift to select. The Tab thumb becomes the app switcher. The right hand keeps Shift, Ctrl, Option and Cmd on J K L ;. The free keys get tabs, back/forward, launcher, window halves and desktops. Brightness and media keys would move to NUM.</p>
+   <p class="sub">BastardKB RAISE sends plain keys only: word jumps need a modifier held as well, and that modifier differs between Mac and PC. Ergonaut RAISE has the arrows on the right hand.</p></div>`;
+}
+const QUESTIONS=[
+ ['space','Does holding Space give Shift on your board now (is the right half on the latest firmware)?'],
+ ['switcher','App switcher: the zmk-tri-state module (hold NAV + tap) or the three-key version without a module?'],
+ ['nav','NAV draft: is "row 1 moves, row 3 deletes" good? Which window and tab keys do you use daily?'],
+ ['outer','[ ] = \\ : keep their hold modifiers as spares, or make them plain keys like \'?'],
+ ['variant','Thumbs: draft A, draft B, your variant, or something else?'],
+ ['linux','Linux desktop: GNOME, KDE or other?'],
+ ['studio','Studio: which computer and browser, and did a serial port appear?'],
+ ['other','Anything else from the day'],
+];
+function answers(){
+  const order=Object.entries(st.rank).sort((a,b)=>a[1]-b[1]).map(([i])=>THUMB_NAME[i]);
+  return `<div class="card"><h2 style="margin-top:0">1. Rank the thumb keys</h2>
+  <p>Click the thumb keys from <b>easiest</b> to <b>hardest</b> to press. Click a ranked key again to remove it. <button id="rankReset">Reset</button></p>
+  ${boardSVG({keys:VS.v9.base,os:st.os,rank:st.rank})}
+  <p>Your order: <b>${order.length?order.join(' > '):'— (until you rank, the scores assume L2 > L4 > R3 > L5 > R1 > L1 > L3 > R2)'}</b></p>
+  <p class="sub">The scores on the other tabs follow this ranking.</p>
+  <h2>2. Questions</h2>
+  ${QUESTIONS.map(([id,q])=>`<div class="q"><label for="a_${id}">${esc(q)}</label><textarea id="a_${id}" data-a="${id}">${esc(st.answers[id]||'')}</textarea></div>`).join('')}
+  <p><button id="copy">Copy for chat</button> <button id="dl">Download as text</button><span id="toast"></span></p>
+  <p class="sub">Answers, ranking and your variant are kept in this browser.</p></div>`;
+}
+function summary(){
+  const order=Object.entries(st.rank).sort((a,b)=>a[1]-b[1]).map(([i])=>THUMB_NAME[i]);
+  const mine=THUMBS.map(i=>`${THUMB_NAME[i]}=${lab(VS.custom.base[i],'mac').filter(Boolean).join('/')||'—'}`).join(', ');
+  const scores=VORDER.map(id=>`${VS[id].name}: ${scoreText(scoreOf(id))}`).join('\n');
+  return ['Shortcuts study answers','Thumb ranking (easiest first): '+(order.join(' > ')||'—'),'Your variant (Mac labels): '+mine,'Scores ('+st.os+'):\n'+scores,
+    ...QUESTIONS.map(([id,q])=>`${q}\n→ ${st.answers[id]||'—'}`)].join('\n\n');
+}
+function overview(){
+  return `<div class="card">
+  <h2 style="margin-top:0">What the first day showed</h2>
+  <ul>
+   <li><b>Almost everything is on the left thumb in v9</b> (Cmd, Space/⇧, Enter/NUM, Option, Tab/Ctrl). Shift+Enter, Cmd+Enter, Cmd+Shift+…, Cmd+Tab, Shift+Tab and Cmd+Space need one thumb on two keys. Ctrl+Tab is impossible: same key. The workarounds go through the pinky.</li>
+   <li><b>BastardKB has its layer keys in the same spots as v9</b> (L3, R1). It feels easier because Enter is a plain key on the right thumb, and Tab and Esc are on the pinky.</li>
+   <li><b>Ergonaut One had Shift on both thumbs</b> (Space and Backspace). v9 kept only the left one.</li>
+   <li><b>Russian typing can misfire:</b> ' is the letter э, and holding it gives Shift. If the next letter is pressed before you let go of э, you get a capital letter and no э. [ ] (х ъ) give Option on hold.</li>
+   <li><b>Cmd+click on Mac is impossible on PTR in v9:</b> the pinky holds Z, and PTR's Cmd is A, also the pinky.</li>
+   <li><b>Windows and Linux have no delete-to-line-start or delete-to-line-end shortcut.</b> It needs a macro key. Mac Home/End scroll instead of moving the cursor.</li>
+   <li><b>Terminals are their own world:</b> Ctrl+W, Ctrl+U, Ctrl+K, Ctrl+A, Ctrl+E work everywhere. ⌥⌫ in a shell needs Terminal "Use Option as Meta" or iTerm2 "Option as Esc+".</li>
+  </ul>
+  <h2>Rules for v10</h2>
+  <ul><li>No two keys on one thumb: the left thumb holds at most one modifier at a time.</li><li>Shift on both thumbs. Enter on the right thumb.</li>
+   <li>One "shortcut key" spot on every system: Cmd on Mac, Ctrl on PC.</li><li>Copy, paste, undo, save and find with the left hand alone, while the right hand is on the ball.</li>
+   <li>Semantic NAV keys: one key per action, the right shortcut per system.</li><li>No hold function on keys that are Russian letters. Layer keys on easy thumb keys. Fewer pinky holds.</li></ul>
+  <h2>Rejected: home-row modifiers on BASE</h2>
+  <p>The reliable setup only accepts a modifier from the opposite hand, so Cmd+C with the left hand alone would be impossible while the right hand is on the ball. They also add timing misfires to two languages. NUM, NAV and PTR already have home-row modifiers, where they are safe.</p>
+  <h2>Two or more modifiers (rare shortcuts)</h2>
+  <p>Hold a layer, hold the modifiers on its home row, let go of the layer, then press the key. A held key keeps what it was pressed as. Example: ⌘⌥I = hold NUM, hold A (Cmd) + S (Option), let go of NUM, tap I. The scores don't count this trick.</p>
+  <h2>How the scores work</h2>
+  <p>For each shortcut and layout, every way to press it is tried: the key itself on any layer, plus each needed modifier from any key that gives it. The easiest way wins.
+  Effort: home row 1.0, top row 1.25, bottom row 1.3, number row 2.0, plus a little for the pinky and outer columns. Thumb keys follow your ranking.
+  ❌ = the same thumb or finger needs two keys. ⚠️ = a stretch (one of the three hardest thumb keys, the number row, the outer pinky column) or four keys at once. ⛔ = not possible.
+  BastardKB has an automatic mouse layer when the ball moves; here, like ours, its mouse layer is reached by holding Z.</p>
+  <h2>ZMK Studio over USB</h2>
+  <ul><li>Cable into the <b>right</b> half, a data cable.</li><li>A serial port should appear: <code>ls /dev/cu.usbmodem*</code> (Mac), <code>ls /dev/ttyACM*</code> (Linux, plus the <code>dialout</code> group), or a COM port (Windows).</li>
+   <li>No port: cable or firmware. Port present: Chrome or Edge, or the Studio desktop app (Safari and Firefox can't connect).</li><li>If needed: an extra right-half download with USB logging, read with <code>tio</code> or <code>screen</code>.</li></ul></div>`;
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('g.k');
+  if(g&&!e.target.closest('[data-pick]')){
+    const i=+g.dataset.i;
+    if(st.tab==='answers'){if(!isThumb(i))return;if(st.rank[i]){const n=st.rank[i];delete st.rank[i];for(const j in st.rank)if(st.rank[j]>n)st.rank[j]--;}else st.rank[i]=Object.keys(st.rank).length+1;}
+    else st.sel=st.sel===i?null:i;
+    render();return;
+  }
+  const b=e.target.closest('button,[data-pick]');
+  if(!b)return;
+  const d=b.dataset;
+  if(d.tab){st.tab=d.tab;st.sel=null;}
+  else if(d.os)st.os=d.os;
+  else if(d.pick){st.variant=d.pick;st.sel=null;}
+  else if(d.ref)st.ref=d.ref;
+  else if(d.role!==undefined&&st.sel!=null)st.custom[st.sel]=d.role;
+  else if(d.copy)st.custom=Object.fromEntries(THUMBS.map(i=>[i,specOf(BASES[d.copy][i])]));
+  else if(d.show){st.show=st.show.includes(d.show)?st.show.filter(x=>x!==d.show):VORDER.filter(x=>st.show.includes(x)||x===d.show);}
+  else if(d.navv){st.navV=d.navv;st.sel=null;}
+  else if(d.sc)st.sc=+d.sc;
+  else if(b.id==='rankReset')st.rank={};
+  else if(b.id==='copy'){navigator.clipboard.writeText(summary()).then(()=>{$('#toast').textContent='Copied.';},()=>{$('#toast').textContent='Copy failed: select the text by hand.';});return;}
+  else if(b.id==='dl'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([summary()],{type:'text/plain'}));a.download='shortcuts-study-answers.txt';a.click();return;}
+  else return;
+  render();
+});
+document.addEventListener('input',e=>{const id=e.target.dataset&&e.target.dataset.a;if(id){st.answers[id]=e.target.value;save();}});
+render();
+}
+</script>
+</body>
+</html>

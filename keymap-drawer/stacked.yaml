@@ -1,0 +1,271 @@
+layers:
+  Charybdis 4x6 · all layers:
+  - t: '`'
+    type: base
+    tl: '~'
+    tr: F12
+    br: BT clr
+  - t: '1'
+    type: base
+    tl: '!'
+    tr: F1
+    br: BT1
+  - t: '2'
+    type: base
+    tl: '@'
+    tr: F2
+    br: BT2
+  - t: '3'
+    type: base
+    tl: '#'
+    tr: F3
+    br: BT3
+  - t: '4'
+    type: base
+    tl: $
+    tr: F4
+    br: BT4
+  - t: '5'
+    type: base
+    tl: '%'
+    tr: F5
+    br: BT5
+  - t: '6'
+    type: base
+    tl: ^
+    tr: F6
+    br: BT5
+  - t: '7'
+    type: base
+    tl: '&'
+    tr: F7
+    br: BT4
+  - t: '8'
+    type: base
+    tl: '*'
+    tr: F8
+    br: BT3
+  - t: '9'
+    type: base
+    tl: (
+    tr: F9
+    br: BT2
+  - t: '0'
+    type: base
+    tl: )
+    tr: F10
+    br: BT1
+  - t: '-'
+    type: base
+    tl: _
+    tr: F11
+    br: BT clr
+  - t: ']'
+    type: base
+    h: Opt/Alt
+    tl: NumLk
+    tr: Next
+    br: Unlock
+  - t: Q
+    type: base
+    tr: ⇤Line
+  - t: W
+    type: base
+    tr: ←Word
+    bl: Back
+  - t: E
+    type: base
+    tr: Word→
+    bl: Fwd
+  - t: R
+    type: base
+    tr: Line⇥
+  - t: T
+    type: base
+    tl: ADJ⇪
+    tr: ⤒Doc
+    br: ADJ✕
+  - t: Y
+    type: base
+    tl: '['
+    tr: ADJ⇪
+    br: ADJ✕
+  - t: U
+    type: base
+    tl: '7'
+  - t: I
+    type: base
+    tl: '8'
+  - t: O
+    type: base
+    tl: '9'
+  - t: P
+    type: base
+    tl: ']'
+    tr: Bri+
+  - t: '['
+    type: base
+    h: Opt/Alt
+    tr: Vol+
+    br: Unlock
+  - t: ⇧ Shift
+    type: base
+    tl: Lang
+    tr: Play
+    br: Boot
+  - t: A
+    type: base
+    tl: Cmd
+    tr: ←
+    bl: Cmd
+    br: BT◀
+  - t: S
+    type: base
+    tl: Alt
+    tr: ↑
+    bl: Alt
+    br: BT▶
+  - t: D
+    type: base
+    tl: Ctrl
+    tr: ↓
+    bl: Ctrl
+    br: USB
+  - t: F
+    type: base
+    tl: Shift
+    tr: →
+    bl: Shift
+    br: BLE
+  - t: G
+    type: base
+    tr: ⤓Doc
+    br: DH
+  - t: H
+    type: base
+    tl: +
+    br: DH
+  - t: J
+    type: base
+    tl: '4'
+    tr: Shift
+    bl: Shift
+    br: BLE
+  - t: K
+    type: base
+    tl: '5'
+    tr: Ctrl
+    bl: Ctrl
+    br: USB
+  - t: L
+    type: base
+    tl: '6'
+    tr: Alt
+    bl: Alt
+    br: BT▶
+  - t: ;
+    type: base
+    tl: '-'
+    tr: Cmd
+    bl: Cmd
+    br: BT◀
+  - t: ''''
+    type: base
+    h: ⇧ Shift
+    tl: '='
+    tr: Mute
+    br: Boot
+  - t: '='
+    type: base
+    h: Ctrl
+    tl: Caps
+    tr: Prev
+    br: Reset
+  - t: Z
+    type: base
+    h: PTR
+    tl: Eisu
+    tr: Home
+  - t: X
+    type: base
+    tl: Kana
+    tr: PgUp
+    bl: Scroll
+  - t: C
+    type: base
+    tl: Hira
+    tr: PgDn
+    bl: Slow
+  - t: V
+    type: base
+    tl: Kata
+    tr: End
+    bl: Undo
+  - t: B
+    type: base
+    tl: Zen
+    bl: Redo
+    br: Mac/PC
+  - t: N
+    type: base
+    tl: '*'
+    br: Mac/PC
+  - t: M
+    type: base
+    tl: '1'
+  - t: ','
+    type: base
+    tl: '2'
+  - t: .
+    type: base
+    tl: '3'
+  - t: /
+    type: base
+    tr: Bri−
+  - t: \
+    type: base
+    h: Ctrl
+    tl: .
+    tr: Vol−
+    br: Reset
+  - t: 'Cmd
+
+      Win'
+    type: base
+    bl: RClick
+  - t: Space
+    type: base
+    h: ⇧ Shift
+    bl: LClick
+  - t: Tab
+    type: base
+    h: NUM
+    tl: ●
+    tr: ADJ
+    bl: MClick
+  - t: Esc
+    type: base
+    h: NAV
+    tl: ADJ
+    tr: ●
+  - t: ⌫ Bksp
+    type: base
+    tl: Enter
+  - t: 'Opt
+
+      Alt'
+    type: base
+  - t: Enter
+    type: base
+    h: Ctrl
+    bl: RClick
+  - t: Del ⌦
+    type: base
+    tl: '0'
+  - t: BASE
+    h: hold
+    tl: NUM
+    tr: NAV
+    bl: PTR
+    br: ADJ
+    type: legend
