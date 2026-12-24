@@ -8,6 +8,8 @@ Related files:
 - `docs/Charybdis-04.html` … `Charybdis-09.html`, `Charybdis-Guide-09.pdf`: the owner's own design history up to v9.
 - `docs/Shortcuts-Study.md` and `docs/Shortcuts-Study.html`: the thumb/shortcut study after the first day with v9,
   with a live comparison against BastardKB, Ergonaut One and drafts (2026-12-22).
+- `docs/Thumbs-Decision.html`: the thumb decision after testing (2026-12-24): Option 1 vs 2, mirrored modifiers,
+  one-hand mode, exact ZMK Studio steps.
 - `docs/ZMK-Studio-Guide.md`: Studio how-to and troubleshooting.
 - `keymap-drawer/charybdis.png`, `keymap-drawer/stacked.png`: printable charts, redrawn by CI on every keymap change.
 
@@ -46,6 +48,34 @@ Thumb names used everywhere:
 ```
 
 ## Decisions
+
+### 2026-12-24: owner's thumb test, two options left (PENDING, decide one at a time)
+
+Owner tested and narrowed the left thumb to two options. Backspace stays on R2. Enter goes back to L3 (with NUM on hold, as on Ergonaut).
+
+```
+Option 1 (= original v09, Tab plain)      Option 2 (Ergonaut top row)
+ [Cmd] [Space/⇧] [Enter/NUM]               [Tab] [Space/⇧] [Enter/NUM]
+       [Alt]     [Tab]                           [Alt]     [Cmd]
+```
+
+- **How the owner presses Cmd+Tab:** NUM layer's Cmd + Tab "in its thumb position". That is the layer trick:
+  hold NUM, hold A (Cmd on NUM), let go of NUM, tap Tab. Keep NUM down a moment first, or it counts as a tap.
+- **Owner wants symmetric modifiers like Ergonaut** (one-hand work with a mouse/trackpad in the other hand), and
+  floated moving modifiers from the upper to the lower thumb row, trying it in ZMK Studio first (no reflash).
+- **Analysis (Thumbs-Decision.html):**
+  - Mirror keys: R1 = L3, R2 = L2, R3 = L5. L1 and L4 have no twin (the ball). So only Option 2's Cmd (L5) can be mirrored.
+  - Option 2 = "top row types, bottom row holds" (Tab, Space, Enter up; Alt, Cmd down).
+  - Proposed **R3 = tap Delete, hold Cmd** (`&ent8 RGUI DEL`, balanced). Cmd+Tab, Cmd+Enter, Cmd+Space, Cmd+Shift+P become
+    two-thumb chords. Right hand alone gets Cmd+L/K/P//. Mac score (both hands) 18 → 21 ✅ of 33.
+  - Both options take Ctrl off the thumbs (it was the hold on Enter). On PC (no swap), Ctrl+C/V/Z go to the pinky corner.
+    Optional: L1 = tap Tab, hold Ctrl.
+  - Optional: R2 = tap Backspace, hold Shift (Ergonaut's second Shift) for Shift+Enter and Shift+Tab with two thumbs.
+  - Left hand alone (right hand on the ball) cannot use arrows/word jumps in any variant: NAV is the right thumb.
+- **Studio:** custom hold-taps are usable in Studio (v0.3.0 builds their parameter lists from the wrapped behaviors).
+  `enter_ctrl_hold_tap` (ent8) is the balanced one to use for any thumb "tap X, hold Y". Studio edits survive reflashing
+  until "Restore Stock Settings" or settings reset, and the printed charts show the firmware only.
+- Decide in this order: 1) Option 1 vs 2, 2) R3 Delete/Cmd, 3) R2 Backspace/Shift, 4) L1 Tab/Ctrl.
 
 ### 2026-12-23: keep the v09 finger keys; only swap Tab and Enter on the thumbs
 
@@ -115,7 +145,8 @@ Thumb names used everywhere:
 - **One-thumb chords (the v9 root cause, still partly there):** Cmd (L1), Space/Shift (L2), Tab (L3), Alt (L4),
   Ctrl/Enter (L5) are all on the left thumb. With the swap:
   - **Cmd+Tab** is L1 + L3, one thumb on two keys with L2 between them. **Open problem**
-    (owner's feedback 2). Options on the table (2026-12-23):
+    (owner's feedback 2). 2026-12-24: owner uses the NUM-Cmd layer trick; the mirrored Cmd on R3 (pending) would make it
+    R3 + L1. Older options (2026-12-23):
     - A: Q-row edges hold Cmd on Mac and Alt on PC, as on Ergonaut.
     - B: an app-switcher key on NAV with the zmk-tri-state module.
     - C: a plain Tab on NAV, used together with the L1 Cmd.
@@ -125,6 +156,7 @@ Thumb names used everywhere:
 
 ## Open questions (next steps)
 
+0. **Thumb decision 2026-12-24** (see the top of Decisions): Option 1 vs 2, then the mirrored modifiers.
 1. **Cmd+Tab** (see above).
 2. **NAV and NUM for stacked modifiers**: Ctrl+Shift+Esc, Cmd+Shift+P, Ctrl+Shift+Backspace, Alt+Delete should be easy
    "without thinking about layers", as on a regular keyboard or Ergonaut. Today on the main layer:

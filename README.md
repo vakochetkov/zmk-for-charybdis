@@ -7,6 +7,7 @@ Fork of [Vzhao-L/zmk-for-charybdis](https://github.com/Vzhao-L/zmk-for-charybdis
 Keymap `config/charybdis.keymap` implements layout v09, with Tab and Enter swapped on the thumbs (NUM/Tab, Ctrl/Enter).
 The layout's design history and user guide are in `docs/` (`Charybdis-09.html`, `Charybdis-Guide-09.pdf`).
 Why the layout is the way it is, what was rejected and what is still open: [`docs/Layout-Decisions.md`](docs/Layout-Decisions.md).
+Thumb cluster decision in progress (interactive, open in a browser): [`docs/Thumbs-Decision.html`](https://htmlpreview.github.io/?https://github.com/vakochetkov/zmk-for-charybdis/blob/feat/v9-keymap/docs/Thumbs-Decision.html).
 
 Layers: BASE 0, DH 1, PC 2, NUM 3, NAV 4, PTR 5, PCPTR 6, SCROLL 7, SNIPE 8, PCNAV 9, PCNUM 10, ADJ 11.
 SCROLL and SNIPE numbers are also used by the trackball listener in `charybdis_right.overlay`.
