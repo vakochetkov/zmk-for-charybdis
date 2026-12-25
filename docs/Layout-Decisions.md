@@ -178,3 +178,7 @@ Option 1 (= original v09, Tab plain)      Option 2 (Ergonaut top row)
 - Check every option against Russian typing before proposing it.
 - Prefer layouts close to known muscle memory (Ergonaut One, regular keyboards, BastardKB) over novel designs.
 - Firmware changes only after the owner decides; flash the right half only when only the keymap changed.
+- **2026-12-25 decided (v10 plan, see [v10-plan/README.md](v10-plan/README.md)):** Option A thumbs (Cmd far left, Opt + Tab lower row, no swap);
+  NAV on Enter + Esc, NUM on Space + Bksp; Del = tap Delete / hold Cmd; Shift leaves Space (pinky Shift);
+  ADJ = NUM key then NAV key, hold-only, ADJ lock keys removed; Mac language key = Ctrl+Option+Space (Globe opened Apple Music).
+  Owner tests in ZMK Studio first, then firmware.
