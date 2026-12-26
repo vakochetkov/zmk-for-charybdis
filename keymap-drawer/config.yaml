@@ -9,6 +9,15 @@ parse_config:
   sticky_label: sticky
   toggle_label: lock
   raw_binding_map:
+    # --- v10 thumbs: NUM on Space/Bksp, NAV on Enter/Esc, ADJ = any NUM key + any NAV key
+    '&lt 3 SPACE': {t: Space, h: NUM, type: layer}
+    '&lt 3 BSPC': {t: ⌫ Bksp, h: NUM, type: layer}
+    '&lt 4 RET': {t: Enter, h: NAV, type: layer}
+    '&lt 11 SPACE': {t: Space, h: ADJ, type: layer}
+    '&lt 11 BSPC': {t: ⌫ Bksp, h: ADJ, type: layer}
+    '&lt 11 RET': {t: Enter, h: ADJ, type: layer}
+    '&ent8 RGUI DEL': {t: Del ⌦, h: Cmd/Win, type: mod}
+    '&kp TAB': {t: Tab, type: edit}
     '&none': ''
     # --- thumbs and hold-taps
     '&space8 LSHFT SPACE': {t: Space, h: ⇧ Shift, type: mod}
@@ -166,7 +175,7 @@ draw_config:
   n_columns: 2
   append_colon_to_layer_header: false
   footer_text: >-
-    Charybdis 4x6 · layout v09 · hold Tab + Esc for ADJ ·
+    Charybdis 4x6 · layout v10 · hold any NUM key + any NAV key for ADJ ·
     big label = tap / action · small top = Mac · small bottom = hold or PC
   svg_extra_style: |
     svg.keymap { font-family: "DejaVu Sans", "Helvetica Neue", Arial, sans-serif; }

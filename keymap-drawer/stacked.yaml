@@ -82,13 +82,11 @@ layers:
     tr: Line⇥
   - t: T
     type: base
-    tl: ADJ⇪
     tr: ⤒Doc
     br: ADJ✕
   - t: Y
     type: base
     tl: '['
-    tr: ADJ⇪
     br: ADJ✕
   - t: U
     type: base
@@ -235,32 +233,30 @@ layers:
     bl: RClick
   - t: Space
     type: base
-    h: ⇧ Shift
-    bl: LClick
-  - t: Tab
-    type: base
     h: NUM
-    tl: ●
-    tr: ADJ
+    bl: LClick
+  - t: Enter
+    type: base
+    h: NAV
     bl: MClick
   - t: Esc
     type: base
     h: NAV
-    tl: ADJ
-    tr: ●
+    tl: Enter
   - t: ⌫ Bksp
     type: base
-    tl: Enter
+    h: NUM
   - t: 'Opt
 
       Alt'
     type: base
-  - t: Enter
+    tl: '0'
+  - t: Tab
     type: base
-    h: Ctrl
     bl: RClick
   - t: Del ⌦
     type: base
+    h: Cmd/Win
     tl: '0'
   - t: BASE
     h: hold

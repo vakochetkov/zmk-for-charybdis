@@ -352,16 +352,17 @@ text.hold, text.shifted { fill: #4b5563; }
 <tspan x="0" dy="-0.6em">Cmd</tspan><tspan x="0" dy="1.2em">Win</tspan>
 </text>
 </g>
-<g transform="translate(345, 309) rotate(22.0)" class="key mod keypos-49">
-<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key mod"/>
-<text x="0" y="0" class="key mod tap">Space</text>
-<text x="0" y="25" class="key mod hold">⇧ Shift</text>
-</g>
-<g transform="translate(405, 340) rotate(32.0)" class="key layer keypos-50">
+<g transform="translate(345, 309) rotate(22.0)" class="key layer keypos-49">
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key layer"/>
-<text x="0" y="0" class="key layer tap">Tab</text>
+<text x="0" y="0" class="key layer tap">Space</text>
 <a href="#NUM">
 <text x="0" y="25" class="key layer hold layer-activator">NUM</text>
+</a></g>
+<g transform="translate(405, 340) rotate(32.0)" class="key layer keypos-50">
+<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key layer"/>
+<text x="0" y="0" class="key layer tap">Enter</text>
+<a href="#NAV">
+<text x="0" y="25" class="key layer hold layer-activator">NAV</text>
 </a></g>
 <g transform="translate(581, 340) rotate(-32.0)" class="key layer keypos-51">
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key layer"/>
@@ -369,28 +370,30 @@ text.hold, text.shifted { fill: #4b5563; }
 <a href="#NAV">
 <text x="0" y="25" class="key layer hold layer-activator">NAV</text>
 </a></g>
-<g transform="translate(641, 309) rotate(-22.0)" class="key edit keypos-52">
-<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key edit"/>
-<text x="0" y="0" class="key edit tap">
-<tspan x="0" dy="-0.6em">⌫</tspan><tspan x="0" dy="1.2em">Bksp</tspan>
+<g transform="translate(641, 309) rotate(-22.0)" class="key layer keypos-52">
+<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key layer"/>
+<text x="0" y="0" class="key layer tap">
+<tspan x="0" dy="-0.9em">⌫</tspan><tspan x="0" dy="1.2em">Bksp</tspan>
 </text>
-</g>
+<a href="#NUM">
+<text x="0" y="25" class="key layer hold layer-activator">NUM</text>
+</a></g>
 <g transform="translate(324, 372) rotate(22.0)" class="key mod keypos-53">
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key mod"/>
 <text x="0" y="0" class="key mod tap">
 <tspan x="0" dy="-0.6em">Opt</tspan><tspan x="0" dy="1.2em">Alt</tspan>
 </text>
 </g>
-<g transform="translate(382, 405) rotate(32.0)" class="key mod keypos-54">
-<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key mod"/>
-<text x="0" y="0" class="key mod tap">Enter</text>
-<text x="0" y="25" class="key mod hold">Ctrl</text>
-</g>
-<g transform="translate(604, 405) rotate(-32.0)" class="key edit keypos-55">
+<g transform="translate(382, 405) rotate(32.0)" class="key edit keypos-54">
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key edit"/>
-<text x="0" y="0" class="key edit tap">
-<tspan x="0" dy="-0.6em">Del</tspan><tspan x="0" dy="1.2em">⌦</tspan>
+<text x="0" y="0" class="key edit tap">Tab</text>
+</g>
+<g transform="translate(604, 405) rotate(-32.0)" class="key mod keypos-55">
+<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key mod"/>
+<text x="0" y="0" class="key mod tap">
+<tspan x="0" dy="-0.9em">Del</tspan><tspan x="0" dy="1.2em">⌦</tspan>
 </text>
+<text x="0" y="25" class="key mod hold">Cmd/Win</text>
 </g>
 </g>
 </g>
@@ -656,11 +659,8 @@ text.hold, text.shifted { fill: #4b5563; }
 <g transform="translate(261, 96)" class="key keypos-16">
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key"/>
 </g>
-<g transform="translate(319, 104)" class="key layer keypos-17">
-<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key layer"/>
-<a href="#ADJ">
-<text x="0" y="0" class="key layer tap layer-activator">ADJ</text>
-</a><text x="0" y="25" class="key layer hold">lock</text>
+<g transform="translate(319, 104)" class="key keypos-17">
+<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key"/>
 </g>
 <g transform="translate(667, 104)" class="key sym keypos-18">
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key sym"/>
@@ -689,7 +689,7 @@ text.hold, text.shifted { fill: #4b5563; }
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key lang"/>
 <text x="0" y="0" class="key lang tap">Lang</text>
 <text x="0" y="25" class="key lang hold"><tspan style="font-size: 78%">Win+Space</tspan></text>
-<text x="0" y="-25" class="key lang shifted">Globe</text>
+<text x="0" y="-25" class="key lang shifted">⌃⌥Space</text>
 </g>
 <g transform="translate(87, 174)" class="key mod keypos-25">
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key mod"/>
@@ -790,31 +790,33 @@ text.hold, text.shifted { fill: #4b5563; }
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key num"/>
 <text x="0" y="0" class="key num tap">.</text>
 </g>
-<g transform="translate(281, 290) rotate(12.0)" class="key keypos-48">
-<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key"/>
+<g transform="translate(281, 290) rotate(12.0)" class="key trans keypos-48">
+<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key trans"/>
 </g>
-<g transform="translate(345, 309) rotate(22.0)" class="key keypos-49">
-<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key"/>
+<g transform="translate(345, 309) rotate(22.0)" class="key trans keypos-49">
+<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key trans"/>
 </g>
 <g transform="translate(405, 340) rotate(32.0)" class="key layer keypos-50">
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key layer"/>
-<a href="#NUM">
-<text x="0" y="0" class="key layer tap layer-activator">NUM</text>
+<text x="0" y="0" class="key layer tap">Enter</text>
+<a href="#ADJ">
+<text x="0" y="25" class="key layer hold layer-activator">ADJ</text>
 </a></g>
 <g transform="translate(581, 340) rotate(-32.0)" class="key layer keypos-51">
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key layer"/>
+<text x="0" y="0" class="key layer tap">Enter</text>
 <a href="#ADJ">
-<text x="0" y="0" class="key layer tap layer-activator">ADJ</text>
+<text x="0" y="25" class="key layer hold layer-activator">ADJ</text>
 </a></g>
-<g transform="translate(641, 309) rotate(-22.0)" class="key edit keypos-52">
-<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key edit"/>
-<text x="0" y="0" class="key edit tap">Enter</text>
+<g transform="translate(641, 309) rotate(-22.0)" class="key trans keypos-52">
+<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key trans"/>
 </g>
-<g transform="translate(324, 372) rotate(22.0)" class="key keypos-53">
-<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key"/>
+<g transform="translate(324, 372) rotate(22.0)" class="key num keypos-53">
+<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key num"/>
+<text x="0" y="0" class="key num tap">0</text>
 </g>
-<g transform="translate(382, 405) rotate(32.0)" class="key keypos-54">
-<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key"/>
+<g transform="translate(382, 405) rotate(32.0)" class="key trans keypos-54">
+<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key trans"/>
 </g>
 <g transform="translate(604, 405) rotate(-32.0)" class="key num keypos-55">
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key num"/>
@@ -917,11 +919,8 @@ text.hold, text.shifted { fill: #4b5563; }
 <text x="0" y="25" class="key nav hold"><tspan style="font-size: 78%">Ctrl+Home</tspan></text>
 <text x="0" y="-25" class="key nav shifted">⌘↑</text>
 </g>
-<g transform="translate(667, 104)" class="key layer keypos-18">
-<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key layer"/>
-<a href="#ADJ">
-<text x="0" y="0" class="key layer tap layer-activator">ADJ</text>
-</a><text x="0" y="25" class="key layer hold">lock</text>
+<g transform="translate(667, 104)" class="key keypos-18">
+<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key"/>
 </g>
 <g transform="translate(725, 96)" class="key keypos-19">
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key"/>
@@ -1048,45 +1047,37 @@ text.hold, text.shifted { fill: #4b5563; }
 <tspan x="0" dy="-0.6em">Vol</tspan><tspan x="0" dy="1.2em">−</tspan>
 </text>
 </g>
-<g transform="translate(281, 290) rotate(12.0)" class="key mod keypos-48">
-<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key mod"/>
-<text x="0" y="0" class="key mod tap">
-<tspan x="0" dy="-0.6em">Cmd</tspan><tspan x="0" dy="1.2em">Win</tspan>
-</text>
+<g transform="translate(281, 290) rotate(12.0)" class="key trans keypos-48">
+<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key trans"/>
 </g>
-<g transform="translate(345, 309) rotate(22.0)" class="key edit keypos-49">
-<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key edit"/>
-<text x="0" y="0" class="key edit tap">Space</text>
-</g>
-<g transform="translate(405, 340) rotate(32.0)" class="key layer keypos-50">
+<g transform="translate(345, 309) rotate(22.0)" class="key layer keypos-49">
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key layer"/>
+<text x="0" y="0" class="key layer tap">Space</text>
 <a href="#ADJ">
-<text x="0" y="0" class="key layer tap layer-activator">ADJ</text>
+<text x="0" y="25" class="key layer hold layer-activator">ADJ</text>
 </a></g>
-<g transform="translate(581, 340) rotate(-32.0)" class="key layer keypos-51">
+<g transform="translate(405, 340) rotate(32.0)" class="key trans keypos-50">
+<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key trans"/>
+</g>
+<g transform="translate(581, 340) rotate(-32.0)" class="key trans keypos-51">
+<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key trans"/>
+</g>
+<g transform="translate(641, 309) rotate(-22.0)" class="key layer keypos-52">
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key layer"/>
-<a href="#NAV">
-<text x="0" y="0" class="key layer tap layer-activator">NAV</text>
+<text x="0" y="0" class="key layer tap">
+<tspan x="0" dy="-0.9em">⌫</tspan><tspan x="0" dy="1.2em">Bksp</tspan>
+</text>
+<a href="#ADJ">
+<text x="0" y="25" class="key layer hold layer-activator">ADJ</text>
 </a></g>
-<g transform="translate(641, 309) rotate(-22.0)" class="key edit keypos-52">
-<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key edit"/>
-<text x="0" y="0" class="key edit tap">
-<tspan x="0" dy="-0.6em">⌫</tspan><tspan x="0" dy="1.2em">Bksp</tspan>
-</text>
+<g transform="translate(324, 372) rotate(22.0)" class="key trans keypos-53">
+<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key trans"/>
 </g>
-<g transform="translate(324, 372) rotate(22.0)" class="key mod keypos-53">
-<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key mod"/>
-<text x="0" y="0" class="key mod tap">
-<tspan x="0" dy="-0.6em">Opt</tspan><tspan x="0" dy="1.2em">Alt</tspan>
-</text>
+<g transform="translate(382, 405) rotate(32.0)" class="key trans keypos-54">
+<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key trans"/>
 </g>
-<g transform="translate(382, 405) rotate(32.0)" class="key mod keypos-54">
-<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key mod"/>
-<text x="0" y="0" class="key mod tap">Enter</text>
-<text x="0" y="25" class="key mod hold">Ctrl</text>
-</g>
-<g transform="translate(604, 405) rotate(-32.0)" class="key keypos-55">
-<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key"/>
+<g transform="translate(604, 405) rotate(-32.0)" class="key trans keypos-55">
+<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key trans"/>
 </g>
 </g>
 </g>
@@ -1577,4 +1568,4 @@ text.hold, text.shifted { fill: #4b5563; }
 </g>
 </g>
 </g>
-<text x="2062.0" y="1530.0" class="footer">Charybdis 4x6 · layout v09 · hold Tab + Esc for ADJ · big label = tap / action · small top = Mac · small bottom = hold or PC</text></svg>
+<text x="2062.0" y="1530.0" class="footer">Charybdis 4x6 · layout v10 · hold any NUM key + any NAV key for ADJ · big label = tap / action · small top = Mac · small bottom = hold or PC</text></svg>
