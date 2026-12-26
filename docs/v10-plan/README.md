@@ -30,6 +30,8 @@ NUM       Cmd       Space/NUM  Enter/ADJ  Enter/ADJ  Bksp/NUM   0          Tab  
 
 ![v10 layers](boards-v10.png)
 
+Red outline = changed vs. today's firmware.
+
 ## Try it in ZMK Studio
 
 1. Right half on USB. Hold Tab + Esc, press the left `]` edge key (USB + unlock).
