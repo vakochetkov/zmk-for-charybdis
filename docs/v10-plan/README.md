@@ -32,12 +32,15 @@ and a long Backspace never lands you on the Bluetooth keys of ADJ.
 
 ## 3. What changes on NUM and NAV
 
+NAV finger keys stay exactly as they are today. Only its thumb keys follow the new thumbs,
+and the ADJ lock key (`Y`) goes, as on NUM (`T`).
+
+
 | | Problem | v10 |
 |---|---|---|
 | NUM | Enter was on Bksp, which is now the NUM key | tap Enter as usual (firmware) |
 | NUM | 0 sits under the right thumb when it holds Bksp | 0 also on the Opt key (Opt stays on S) |
 | NUM | Esc key was ADJ | tap = Esc, hold = ADJ |
-| NAV | left pinky had Play / Prev instead of Shift / Ctrl | Shift, Ctrl, Opt back on the left edge; Prev Play Next moved to U I O |
 | NAV | Enter key was ADJ | tap = Enter |
 | BASE | holding Bksp no longer repeats (it is NUM now) | tap then hold quickly = repeat; Opt+Bksp = delete word |
 
@@ -104,7 +107,7 @@ In the test, ADJ = Space or Bksp, then Enter or Esc - same as the final design.
 After saving, Studio unlock = hold Space + Esc, press left `]` edge key.
 
 Studio can't do: the real ADJ rule, tap Enter / tap Esc while a layer is held, removing the
-ADJ lock keys, the NAV pinky Shift/Ctrl. These come with the firmware.
+ADJ lock keys. These come with the firmware.
 
 ## 8. Firmware (when the test feels right)
 
