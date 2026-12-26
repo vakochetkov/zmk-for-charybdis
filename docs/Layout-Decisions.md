@@ -182,3 +182,6 @@ Option 1 (= original v09, Tab plain)      Option 2 (Ergonaut top row)
   NAV on Enter + Esc, NUM on Space + Bksp; Del = tap Delete / hold Cmd; Shift leaves Space (pinky Shift);
   ADJ = NUM key then NAV key, hold-only, ADJ lock keys removed; Mac language key = Ctrl+Option+Space (Globe opened Apple Music).
   Owner tests in ZMK Studio first, then firmware.
+- **2026-12-26:** NAV finger keys stay as they are (settled; never change them unasked). Thumb keys work the same on every layer:
+  NAV thumbs = normal thumbs; NUM thumbs = normal thumbs with 0 on the Opt and Del positions; Enter/Esc inside NUM = tap key, hold ADJ.
+  No ADJ lock keys on NUM and NAV. Open: inside NUM, Esc key = Esc (a, rule kept) or Enter (b).
