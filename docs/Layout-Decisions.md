@@ -185,3 +185,5 @@ Option 1 (= original v09, Tab plain)      Option 2 (Ergonaut top row)
 - **2026-12-26:** NAV finger keys stay as they are (settled; never change them unasked). Thumb keys work the same on every layer:
   NAV thumbs = normal thumbs; NUM thumbs = normal thumbs with 0 on the Opt and Del positions; Enter/Esc inside NUM = tap key, hold ADJ.
   No ADJ lock keys on NUM and NAV. Open: inside NUM, Esc key = Esc (a, rule kept) or Enter (b).
+- **2026-12-26 decided:** option b (inside NUM the Esc key types Enter). ADJ = any NUM key + any NAV key in any order:
+  NUM's Enter/Esc keys and NAV's Space/Bksp keys are Layer-Tap ADJ. Accepted cost: inside NAV, a long Bksp gives ADJ, not repeat.
