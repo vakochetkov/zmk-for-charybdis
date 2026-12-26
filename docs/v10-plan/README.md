@@ -16,47 +16,49 @@ Red outline = changed vs. today. Lavender = layer key (tap / **hold**), blue = m
 - Shift leaves Space: pinky Shift on both hands (left home edge, right `'` edge).
 - **Thumb keys work the same on every layer.** NAV and NUM thumbs copy the normal thumbs;
   NUM only adds two 0 keys.
-- **ADJ** = hold a NUM key, then a NAV key (any side). Only while held, no ADJ lock keys on NUM and NAV.
+- **ADJ** = any NUM key + any NAV key, **in any order**, any side. Only while held, no ADJ lock keys on NUM and NAV.
 - **Language key** on Mac = Ctrl+Option+Space (Globe opened Apple Music). PC stays Win+Space.
 
 ## 2. ADJ
 
-Pink = hold first (NUM), yellow = then press (NAV).
+Hold one key of a pair, then the other, **in either order** - 8 ways, all give ADJ:
 
-| Space, then Enter (one thumb) | Space, then Esc |
+| Space + Enter (one thumb) | Space + Esc |
 |---|---|
 | ![](adj0.png) | ![](adj1.png) |
-| **Bksp, then Enter** | **Bksp, then Esc (one thumb)** |
+| **Bksp + Enter** | **Bksp + Esc (one thumb)** |
 | ![](adj2.png) | ![](adj3.png) |
 
-NUM must come first: inside NAV, Space and Bksp stay plain keys so Backspace still repeats
-and a long Backspace never lands you on the Bluetooth keys of ADJ.
-Inside NUM, Enter and Esc are tap = Enter / Esc, hold = ADJ (plain ZMK Layer-Tap).
+How: the key you press second is a Layer-Tap (tap = its normal key, hold = ADJ):
+
+| holding | Space / Bksp | Enter / Esc |
+|---|---|---|
+| NUM (Space or Bksp) | - | Enter / Enter (option b) **hold = ADJ** |
+| NAV (Enter or Esc) | Space / Bksp **hold = ADJ** | - |
+
+Cost: inside NAV, holding Bksp gives ADJ instead of repeating (tap then hold quickly still
+repeats). Careful: ADJ's left home row is BT prev / BT next / USB / BLE, right under the arrows.
 
 ## 3. What changes on NUM and NAV
 
 Finger keys of both layers stay exactly as today. Only the ADJ lock keys go (`T` on NUM, `Y` on NAV).
 
-**NAV thumbs** = the normal thumbs (Enter, Tab, Del/Cmd added; Space and Bksp plain).
+**NAV thumbs** = the normal thumbs (Enter, Tab, Del/Cmd added); Space and Bksp also hold ADJ.
 
 **NUM thumbs** = the normal thumbs, except Opt and Del/Cmd give **0**
-(Opt and Cmd are still on the NUM left home row).
+(Opt and Cmd are still on the NUM left home row). **Decided: option b** - inside NUM the Esc
+key types Enter, so the right thumb has Enter while the left holds Space.
 
-| NUM thumbs today | **a)** same as normal thumbs (recommended) | **b)** Esc key gives Enter |
-|---|---|---|
-| ![](num-today.png) | ![](num-a.png) | ![](num-b.png) |
-
-**Open: a or b.**
-- a) Holding Space for NUM, the right thumb has no Enter. Need Enter with numbers -> hold Bksp
-  for NUM instead; the left thumb then has Enter and 0.
-- b) Inside NUM the Esc key types Enter instead of Esc.
+| NUM thumbs today | NUM thumbs v10 (option b) |
+|---|---|
+| ![](num-today.png) | ![](num-b.png) |
 
 Other effects:
 
 | | Change | Note |
 |---|---|---|
 | BASE | holding Bksp no longer repeats (it is NUM now) | tap then hold quickly = repeat; Opt+Bksp = delete word |
-| NUM | Enter no longer on the Bksp position | Enter is on the Enter key (and Esc key with b) |
+| NUM | Enter no longer on the Bksp position | Enter is on the Enter key and the Esc key |
 
 ## 4. One hand: which thumb holds the layer
 
@@ -112,15 +114,17 @@ Connect: right half on USB, hold Tab + Esc, press left `]` edge key. Then
 | NAV | upper inner left (ADJ) | Key Press -> Enter |
 | NAV | lower inner left | Key Press -> Tab |
 | NAV | Del position | `enter_ctrl_hold_tap` -> hold Right GUI, tap Delete |
+| NAV | Space | Layer-Tap -> ADJ, Space |
+| NAV | Bksp | Layer-Tap -> ADJ, Backspace |
 | NAV | `Y` (ADJ lock) | None |
 | NUM | Cmd position, Space, lower inner left, Bksp position | Transparent |
 | NUM | upper inner left | Layer-Tap -> ADJ, Enter |
-| NUM | Esc position (ADJ) | Layer-Tap -> ADJ, Esc (option b: ADJ, Enter) |
+| NUM | Esc position (ADJ) | Layer-Tap -> ADJ, Enter |
 | NUM | Opt position | Key Press -> Keypad 0 |
 | NUM | `T` (ADJ lock) | None |
 | NUM | Lang (left pinky home) | Key Press -> Space + Left Control + Left Alt |
 
-Leave alone: Cmd, Opt, Esc/NAV on BASE; Space and Bksp on NAV; 0 on NUM Del position;
+Leave alone: Cmd, Opt, Esc/NAV on BASE; 0 on NUM Del position;
 all finger keys except `T`, `Y` and Lang.
 After saving, Studio unlock = hold Space + Esc, press left `]` edge key.
 Everything in this plan can be done in Studio.
