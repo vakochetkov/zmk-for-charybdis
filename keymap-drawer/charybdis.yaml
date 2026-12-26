@@ -52,15 +52,15 @@ layers:
   - {t: 'Cmd
 
       Win', type: mod}
-  - {t: Space, h: ⇧ Shift, type: mod}
-  - {t: Tab, h: NUM, type: layer}
+  - {t: Space, h: NUM, type: layer}
+  - {t: Enter, h: NAV, type: layer}
   - {t: Esc, h: NAV, type: layer}
-  - {t: ⌫ Bksp, type: edit}
+  - {t: ⌫ Bksp, h: NUM, type: layer}
   - {t: 'Opt
 
       Alt', type: mod}
-  - {t: Enter, h: Ctrl, type: mod}
-  - {t: Del ⌦, type: edit}
+  - {t: Tab, type: edit}
+  - {t: Del ⌦, h: Cmd/Win, type: mod}
   DH:
   - {type: trans}
   - {type: trans}
@@ -193,14 +193,14 @@ layers:
   - ''
   - ''
   - ''
-  - {t: ADJ, h: lock, type: layer}
+  - ''
   - {t: '[', type: sym}
   - {t: '7', type: num}
   - {t: '8', type: num}
   - {t: '9', type: num}
   - {t: ']', type: sym}
   - ''
-  - {t: Lang, h: Win+Space, s: Globe, type: lang}
+  - {t: Lang, h: Win+Space, s: ⌃⌥Space, type: lang}
   - {t: 'Cmd
 
       Win', type: mod}
@@ -228,13 +228,13 @@ layers:
   - {t: '3', type: num}
   - {t: /, type: num}
   - {t: ., type: num}
-  - ''
-  - ''
-  - {t: NUM, type: layer}
-  - {t: ADJ, type: layer}
-  - {t: Enter, type: edit}
-  - ''
-  - ''
+  - {type: trans}
+  - {type: trans}
+  - {t: Enter, h: ADJ, type: layer}
+  - {t: Enter, h: ADJ, type: layer}
+  - {type: trans}
+  - {t: '0', type: num}
+  - {type: trans}
   - {t: '0', type: num}
   NAV:
   - {t: F12, type: fn}
@@ -255,7 +255,7 @@ layers:
   - {t: Word →, h: Ctrl→, s: ⌥→, type: nav}
   - {t: Line end, h: End, s: ⌘→, type: nav}
   - {t: Doc top, h: Ctrl+Home, s: ⌘↑, type: nav}
-  - {t: ADJ, h: lock, type: layer}
+  - ''
   - ''
   - ''
   - ''
@@ -289,18 +289,14 @@ layers:
   - ''
   - {t: Bright −, type: media}
   - {t: Vol −, type: media}
-  - {t: 'Cmd
-
-      Win', type: mod}
-  - {t: Space, type: edit}
-  - {t: ADJ, type: layer}
-  - {t: NAV, type: layer}
-  - {t: ⌫ Bksp, type: edit}
-  - {t: 'Opt
-
-      Alt', type: mod}
-  - {t: Enter, h: Ctrl, type: mod}
-  - ''
+  - {type: trans}
+  - {t: Space, h: ADJ, type: layer}
+  - {type: trans}
+  - {type: trans}
+  - {t: ⌫ Bksp, h: ADJ, type: layer}
+  - {type: trans}
+  - {type: trans}
+  - {type: trans}
   PTR:
   - ''
   - ''

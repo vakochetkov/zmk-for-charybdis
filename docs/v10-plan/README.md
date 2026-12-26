@@ -1,6 +1,6 @@
 # v10 layout
 
-Final plan, 2026-12-26. Test in ZMK Studio first, firmware later. Nothing is flashed yet.
+Final plan, 2026-12-26. **Applied to the firmware** (config/charybdis.keymap); flash the right half.
 Reasoning and alternatives: [discussion.md](discussion.md).
 
 ## Thumbs
@@ -33,6 +33,8 @@ NUM       Cmd       Space/NUM  Enter/ADJ  Enter/ADJ  Bksp/NUM   0          Tab  
 Red outline = changed vs. today's firmware.
 
 ## Try it in ZMK Studio
+
+Not needed once the v10 firmware is flashed - kept for reference.
 
 1. Right half on USB. Hold Tab + Esc, press the left `]` edge key (USB + unlock).
 2. In Studio: **Restore Stock Settings**.
