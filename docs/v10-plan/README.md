@@ -14,7 +14,9 @@ Red outline = changed vs. today. Lavender = layer key (tap / **hold**), blue = m
 - **NAV** on Enter (left) and Esc (right). **NUM** on Space (left) and Bksp (right).
 - **Cmd mirror**: Del = tap Delete, hold Cmd.
 - Shift leaves Space: pinky Shift on both hands (left home edge, right `'` edge).
-- **ADJ** = hold a NUM key, then a NAV key (any side). Only while held, no ADJ lock keys.
+- **Thumb keys work the same on every layer.** NAV and NUM thumbs copy the normal thumbs;
+  NUM only adds two 0 keys.
+- **ADJ** = hold a NUM key, then a NAV key (any side). Only while held, no ADJ lock keys on NUM and NAV.
 - **Language key** on Mac = Ctrl+Option+Space (Globe opened Apple Music). PC stays Win+Space.
 
 ## 2. ADJ
@@ -29,20 +31,32 @@ Pink = hold first (NUM), yellow = then press (NAV).
 
 NUM must come first: inside NAV, Space and Bksp stay plain keys so Backspace still repeats
 and a long Backspace never lands you on the Bluetooth keys of ADJ.
+Inside NUM, Enter and Esc are tap = Enter / Esc, hold = ADJ (plain ZMK Layer-Tap).
 
 ## 3. What changes on NUM and NAV
 
-NAV finger keys stay exactly as they are today. Only its thumb keys follow the new thumbs,
-and the ADJ lock key (`Y`) goes, as on NUM (`T`).
+Finger keys of both layers stay exactly as today. Only the ADJ lock keys go (`T` on NUM, `Y` on NAV).
 
+**NAV thumbs** = the normal thumbs (Enter, Tab, Del/Cmd added; Space and Bksp plain).
 
-| | Problem | v10 |
+**NUM thumbs** = the normal thumbs, except Opt and Del/Cmd give **0**
+(Opt and Cmd are still on the NUM left home row).
+
+| NUM thumbs today | **a)** same as normal thumbs (recommended) | **b)** Esc key gives Enter |
 |---|---|---|
-| NUM | Enter was on Bksp, which is now the NUM key | tap Enter as usual (firmware) |
-| NUM | 0 sits under the right thumb when it holds Bksp | 0 also on the Opt key (Opt stays on S) |
-| NUM | Esc key was ADJ | tap = Esc, hold = ADJ |
-| NAV | Enter key was ADJ | tap = Enter |
+| ![](num-today.png) | ![](num-a.png) | ![](num-b.png) |
+
+**Open: a or b.**
+- a) Holding Space for NUM, the right thumb has no Enter. Need Enter with numbers -> hold Bksp
+  for NUM instead; the left thumb then has Enter and 0.
+- b) Inside NUM the Esc key types Enter instead of Esc.
+
+Other effects:
+
+| | Change | Note |
+|---|---|---|
 | BASE | holding Bksp no longer repeats (it is NUM now) | tap then hold quickly = repeat; Opt+Bksp = delete word |
+| NUM | Enter no longer on the Bksp position | Enter is on the Enter key (and Esc key with b) |
 
 ## 4. One hand: which thumb holds the layer
 
@@ -95,23 +109,25 @@ Connect: right half on USB, hold Tab + Esc, press left `]` edge key. Then
 | BASE | Bksp | Layer-Tap -> NUM, Backspace |
 | BASE | lower inner left (Enter/Ctrl) | Key Press -> Tab |
 | BASE | Del | `enter_ctrl_hold_tap` -> hold Right GUI, tap Delete |
-| NAV | upper inner left | Key Press -> Enter |
+| NAV | upper inner left (ADJ) | Key Press -> Enter |
 | NAV | lower inner left | Key Press -> Tab |
 | NAV | Del position | `enter_ctrl_hold_tap` -> hold Right GUI, tap Delete |
-| NUM | upper inner left | Momentary Layer -> ADJ |
+| NAV | `Y` (ADJ lock) | None |
+| NUM | Cmd position, Space, lower inner left, Bksp position | Transparent |
+| NUM | upper inner left | Layer-Tap -> ADJ, Enter |
+| NUM | Esc position (ADJ) | Layer-Tap -> ADJ, Esc (option b: ADJ, Enter) |
 | NUM | Opt position | Key Press -> Keypad 0 |
+| NUM | `T` (ADJ lock) | None |
 | NUM | Lang (left pinky home) | Key Press -> Space + Left Control + Left Alt |
 
-Leave alone: Cmd, Opt, Esc/NAV on BASE; Space and Bksp on NAV.
-In the test, ADJ = Space or Bksp, then Enter or Esc - same as the final design.
+Leave alone: Cmd, Opt, Esc/NAV on BASE; Space and Bksp on NAV; 0 on NUM Del position;
+all finger keys except `T`, `Y` and Lang.
 After saving, Studio unlock = hold Space + Esc, press left `]` edge key.
-
-Studio can't do: the real ADJ rule, tap Enter / tap Esc while a layer is held, removing the
-ADJ lock keys. These come with the firmware.
+Everything in this plan can be done in Studio.
 
 ## 8. Firmware (when the test feels right)
 
-One build: everything above, ADJ as a conditional layer, `LANG_MODE8 1`, redrawn charts.
+One build: everything above, `LANG_MODE8 1`, redrawn charts.
 Keymap only, so flash the **right half only**, then **Restore Stock Settings** once so old
 Studio edits stop overriding it.
 
