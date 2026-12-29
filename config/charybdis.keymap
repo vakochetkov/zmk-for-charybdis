@@ -1,5 +1,6 @@
-// Charybdis MK2 4x6 keymap, layout v09 (docs/Charybdis-09.html), Vzhao-L main-20250226 hardware.
-// v09 change: Tab and Enter swapped on the thumbs (NUM/Tab, Ctrl/Enter).
+// Charybdis MK2 4x6 keymap, layout v11 (docs/v11/README.md), Vzhao-L main-20250226 hardware.
+// v11 thumbs: Cmd, Space/Shift, Enter/NAV | Esc/NAV, Bksp/Shift; Opt, Tab/NUM | Del/NUM.
+// ADJ = any NUM key + any NAV key, held. Thumbs work the same on every layer.
 // No changes to physical matrix, pins or split roles.
 // Layer numbers 7 (SCROLL) and 8 (SNIPE) are also used by the trackball listener
 // in boards/shields/charybdis/charybdis_right.overlay: keep them in sync, and do not
@@ -105,12 +106,11 @@
             tapping-term-ms = <200>;
             quick-tap-ms = <0>;
         };
-        // Enter on tap, left Ctrl on hold (lower inner left thumb).
-        // balanced: Ctrl only when another key is pressed AND released while this one
-        // is still down, so rolling from Enter into the next word stays an Enter
-        // (the default mod-tap would turn that roll into Ctrl + letter).
-        // quick-tap 150: tap then hold repeats Enter.
-        ent8: enter_ctrl_hold_tap {
+        // Backspace on tap, right Shift on hold (as on Ergonaut One).
+        // balanced: Shift only when another key is pressed AND released while
+        // Backspace is still down, so fast rolls stay a Backspace.
+        // quick-tap 150: tap then hold repeats Backspace.
+        bksp8: bksp_shift_hold_tap {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             bindings = <&kp>, <&kp>;
@@ -242,8 +242,8 @@
                 &bracket8 LALT RBKT  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &bracket8 RALT LBKT
                 &kp LSHFT  &kp A  &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K  &kp L  &kp SEMI  &edge8 RSHFT SQT
                 &edge8 LCTRL EQUAL  &ball_lt L_PTR Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &edge8 RCTRL BSLH
-                &kp LGUI  &lt L_NUM SPACE  &lt L_NAV RET  &lt L_NAV ESC  &lt L_NUM BSPC
-                &kp LALT  &kp TAB  &ent8 RGUI DEL
+                &kp LGUI  &space8 LSHFT SPACE  &lt L_NAV RET  &lt L_NAV ESC  &bksp8 RSHFT BSPC
+                &kp LALT  &lt L_NUM TAB  &lt L_NUM DEL
             >;
             // sensor-bindings = <&enc_v6 &enc_h6>;
         };
@@ -278,8 +278,8 @@
                 &kp KP_NUMLOCK  &none  &none  &none  &none  &none  &kp LBKT  &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp RBKT  &none
                 LANG_MAC8  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &none  &kp KP_PLUS  &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_MINUS  &kp KP_EQUAL
                 &kp CAPS  &kp LANG2  &kp INT2  &kp LANG4  &kp LANG3  &kp LANG5  &kp KP_MULTIPLY  &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_DIVIDE  &kp KP_DOT
-                &trans  &trans  &lt L_ADJ RET  &lt L_ADJ RET  &trans
-                &kp KP_N0  &trans  &kp KP_N0
+                &trans  &trans  &lt L_ADJ RET  &lt L_ADJ KP_N0  &trans
+                &trans  &trans  &trans
             >;
             // sensor-bindings = <&enc_v6 &enc_h6>;
         };
@@ -290,8 +290,8 @@
                 &kp C_NEXT  &kp LG(LEFT)  &kp LA(LEFT)  &kp LA(RIGHT)  &kp LG(RIGHT)  &kp LG(UP)  &none  &none  &none  &none  &kp C_BRI_UP  &kp C_VOL_UP
                 &kp C_PP  &kp LEFT  &kp UP  &kp DOWN  &kp RIGHT  &kp LG(DOWN)  &none  &kp RSHFT  &kp RCTRL  &kp RALT  &kp RGUI  &kp C_MUTE
                 &kp C_PREV  &kp HOME  &kp PG_UP  &kp PG_DN  &kp END  &none  &none  &none  &none  &none  &kp C_BRI_DN  &kp C_VOL_DN
-                &trans  &lt L_ADJ SPACE  &trans  &trans  &lt L_ADJ BSPC
-                &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans
+                &trans  &lt L_ADJ TAB  &lt L_ADJ DEL
             >;
             // sensor-bindings = <&enc_v6 &enc_h6>;
         };

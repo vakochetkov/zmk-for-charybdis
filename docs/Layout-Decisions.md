@@ -188,3 +188,7 @@ Option 1 (= original v09, Tab plain)      Option 2 (Ergonaut top row)
 - **2026-12-26 decided:** option b (inside NUM the Esc key types Enter). ADJ = any NUM key + any NAV key in any order:
   NUM's Enter/Esc keys and NAV's Space/Bksp keys are Layer-Tap ADJ. Accepted cost: inside NAV, a long Bksp gives ADJ, not repeat.
 - **2026-12-26 applied to firmware:** v10 plan as in [v10-plan/README.md](v10-plan/README.md) (keymap only; ADJ via Layer-Tap ADJ keys on NUM and NAV, no conditional layer; LANG_MODE8 1).
+- **2026-12-29 decided and applied (v11, see [v11/README.md](v11/README.md)):** Shift back on the thumbs: Space/Shift, Bksp/Shift;
+  NUM on Tab and Del; NAV stays on Enter and Esc. NUM thumbs: Esc position = 0 (hold ADJ), Opt position no longer 0.
+  NAV thumbs: Tab and Del = hold ADJ. Left pinky key stays plain Shift (maybe Ctrl later). Accepted: no hold-repeat on
+  Tab/Del, no right Cmd. Timing stays balanced (not Ergonaut's hold-preferred).
