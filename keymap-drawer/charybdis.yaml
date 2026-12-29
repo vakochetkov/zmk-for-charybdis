@@ -52,15 +52,15 @@ layers:
   - {t: 'Cmd
 
       Win', type: mod}
-  - {t: Space, h: NUM, type: layer}
+  - {t: Space, h: ⇧ Shift, type: mod}
   - {t: Enter, h: NAV, type: layer}
   - {t: Esc, h: NAV, type: layer}
-  - {t: ⌫ Bksp, h: NUM, type: layer}
+  - {t: ⌫ Bksp, h: ⇧ Shift, type: mod}
   - {t: 'Opt
 
       Alt', type: mod}
-  - {t: Tab, type: edit}
-  - {t: Del ⌦, h: Cmd/Win, type: mod}
+  - {t: Tab, h: NUM, type: layer}
+  - {t: Del ⌦, h: NUM, type: layer}
   DH:
   - {type: trans}
   - {type: trans}
@@ -231,11 +231,11 @@ layers:
   - {type: trans}
   - {type: trans}
   - {t: Enter, h: ADJ, type: layer}
-  - {t: Enter, h: ADJ, type: layer}
+  - {t: '0', h: ADJ, type: layer}
   - {type: trans}
-  - {t: '0', type: num}
   - {type: trans}
-  - {t: '0', type: num}
+  - {type: trans}
+  - {type: trans}
   NAV:
   - {t: F12, type: fn}
   - {t: F1, type: fn}
@@ -290,13 +290,13 @@ layers:
   - {t: Bright −, type: media}
   - {t: Vol −, type: media}
   - {type: trans}
-  - {t: Space, h: ADJ, type: layer}
-  - {type: trans}
-  - {type: trans}
-  - {t: ⌫ Bksp, h: ADJ, type: layer}
   - {type: trans}
   - {type: trans}
   - {type: trans}
+  - {type: trans}
+  - {type: trans}
+  - {t: Tab, h: ADJ, type: layer}
+  - {t: Del ⌦, h: ADJ, type: layer}
   PTR:
   - ''
   - ''

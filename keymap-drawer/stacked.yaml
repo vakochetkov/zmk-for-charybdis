@@ -233,7 +233,7 @@ layers:
     bl: RClick
   - t: Space
     type: base
-    h: NUM
+    h: ⇧ Shift
     bl: LClick
   - t: Enter
     type: base
@@ -242,22 +242,21 @@ layers:
   - t: Esc
     type: base
     h: NAV
-    tl: Enter
+    tl: '0'
   - t: ⌫ Bksp
     type: base
-    h: NUM
+    h: ⇧ Shift
   - t: 'Opt
 
       Alt'
     type: base
-    tl: '0'
   - t: Tab
     type: base
+    h: NUM
     bl: RClick
   - t: Del ⌦
     type: base
-    h: Cmd/Win
-    tl: '0'
+    h: NUM
   - t: BASE
     h: hold
     tl: NUM
