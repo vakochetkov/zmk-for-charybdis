@@ -16,10 +16,7 @@ parse_config:
     '&lt 3 DEL': {t: Del ⌦, h: NUM, type: layer}
     '&lt 4 RET': {t: Enter, h: NAV, type: layer}
     '&lt 4 ESC': {t: Esc, h: NAV, type: layer}
-    '&lt 11 TAB': {t: Tab, h: ADJ, type: layer}
-    '&lt 11 DEL': {t: Del ⌦, h: ADJ, type: layer}
-    '&lt 11 RET': {t: Enter, h: ADJ, type: layer}
-    '&lt 11 KP_N0': {t: '0', h: ADJ, type: layer}
+    '&lt 4 KP_N0': {t: '0', h: NAV, type: layer}
     '&kp TAB': {t: Tab, type: edit}
     '&none': ''
     # --- thumbs and hold-taps

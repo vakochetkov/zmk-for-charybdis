@@ -4,7 +4,7 @@
 Each key shows its BASE legend in the centre (hold function at the bottom) and,
 in coloured corners, what it does on the other layers:
 
-    top-left  NUM (hold Space/Bksp)  top-right     NAV (hold Enter/Esc)
+    top-left  NUM (hold Tab/Del)     top-right     NAV (hold Enter/Esc)
     bottom-left PTR (hold Z)         bottom-right  ADJ (hold a NUM + a NAV key)
 
 Mac/PC keys show the action (for example "Word→"), which is the same on both.
