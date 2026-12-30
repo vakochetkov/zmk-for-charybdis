@@ -39,7 +39,7 @@ ZMK Studio for beginners: [`docs/ZMK-Studio-Guide.md`](docs/ZMK-Studio-Guide.md)
   CPI and direction are on the trackball node; scroll (layer 7) and snipe (layer 8) are ZMK input processors.
 - Mac/PC mode follows the active output: a small module in this repo (`zephyr/module.yml`, `src/endpoint_layer.c`)
   sets the PC layer per BLE profile and for USB, as configured by the `endpoint_layer` node in the keymap
-  (BT1, BT2 = PC; BT3 = Mac; BT4, BT5 and USB keep the current mode; ADJ B/N toggles it by hand).
+  (BT1, BT2 = PC; BT3, BT4 = Mac; BT5 = mobile, PC mode; USB keeps the current mode; ADJ B/N toggles it by hand).
 - ZMK Studio on the right half, with locking. Over USB: ADJ + `]` switches typing to USB and unlocks; ADJ + `[` only unlocks (for Bluetooth).
 
 ## Build
