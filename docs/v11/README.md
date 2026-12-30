@@ -1,7 +1,8 @@
 # v11 layout: Shift back on the thumbs
 
-Decided 2026-12-29. Applied to the firmware (config/charybdis.keymap). Keymap only: flash the right half,
-then ZMK Studio **Restore Stock Settings** once.
+Decided 2026-12-29. Applied to the firmware (config/charybdis.keymap). Keymap only: if the left half already runs
+firmware from this branch, flash the right half only; coming from `main-20250226`, flash both halves (sleep and
+battery settings). Then ZMK Studio **Restore Stock Settings** once.
 
 ## Thumbs
 
