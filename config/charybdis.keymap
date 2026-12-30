@@ -79,8 +79,9 @@
     endpoint_layer {
         compatible = "zmk,endpoint-layer";
         layer = <L_PC>;
-        //                     BT1      BT2      BT3       BT4        BT5
-        ble-profile-states = <MODE_PC MODE_PC MODE_MAC MODE_KEEP MODE_KEEP>;
+        // Every profile has a fixed mode, so switching host never keeps a wrong one.
+        //                     BT1 PC   BT2 PC   BT3 Mac   BT4 Mac   BT5 mobile
+        ble-profile-states = <MODE_PC  MODE_PC  MODE_MAC  MODE_MAC  MODE_PC>;
         usb-state = <MODE_KEEP>;
     };
 

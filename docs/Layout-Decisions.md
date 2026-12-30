@@ -18,7 +18,7 @@ Related files:
 - **Hardware:** Charybdis 4x6 (Vzhao-L `main-20250226`), nice!nano v2 halves, right half is the central with the
   PMW3610 trackball. No RGB, no encoders. Thumbs: 5 on the left, 3 on the right (the ball takes the rest).
 - **Muscle memory to keep:** Ergonaut One (the owner's previous keyboard, 3x6 + 3 thumbs) and regular keyboards.
-- **Hosts:** Mac first, also Windows/Linux. Mac/PC mode follows the Bluetooth profile (BT1, BT2 = PC; BT3 = Mac).
+- **Hosts:** Mac first, also Windows/Linux. Mac/PC mode follows the Bluetooth profile (BT1, BT2 = PC; BT3, BT4 = Mac; BT5 = mobile, PC mode).
 - **Russian typing.** This decides more than anything else. On Windows Russian (and Mac "Russian – PC"):
   `` ` `` = ё, `[` = х, `]` = ъ, `;` = ж, `'` = э, `,` = б, `.` = ю, `/` = period (Shift = comma).
   On Mac "Russian": `\` = ё, `` ` `` = `]`/`[`, period and comma are Shift+7 / Shift+6
@@ -192,3 +192,9 @@ Option 1 (= original v09, Tab plain)      Option 2 (Ergonaut top row)
   NUM on Tab and Del; NAV stays on Enter and Esc. NUM thumbs: Esc position = 0 (hold ADJ), Opt position no longer 0.
   NAV thumbs: Tab and Del = hold ADJ. Left pinky key stays plain Shift (maybe Ctrl later). Accepted: no hold-repeat on
   Tab/Del, no right Cmd. Timing stays balanced (not Ergonaut's hold-preferred).
+- **2026-12-30 decided:** every Bluetooth profile has a fixed Mac/PC mode: BT1 PC, BT2 PC, BT3 Mac, BT4 Mac, BT5 mobile (PC mode).
+  Before, BT4/BT5 kept the current mode, and switching from USB could leave them in the wrong one (review finding).
+  USB still keeps the current mode.
+- **2026-12-30 accepted:** each half sleeps on its own 2 h timer. The left half can sleep during long trackball-only use;
+  then its first key press only wakes it and the halves reconnect (about a second). Normal typing uses the left
+  Space thumb, so this is rare.
