@@ -797,17 +797,14 @@ text.hold, text.shifted { fill: #4b5563; }
 <g transform="translate(345, 309) rotate(22.0)" class="key trans keypos-49">
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key trans"/>
 </g>
-<g transform="translate(405, 340) rotate(32.0)" class="key layer keypos-50">
-<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key layer"/>
-<text x="0" y="0" class="key layer tap">Enter</text>
-<a href="#ADJ">
-<text x="0" y="25" class="key layer hold layer-activator">ADJ</text>
-</a></g>
+<g transform="translate(405, 340) rotate(32.0)" class="key trans keypos-50">
+<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key trans"/>
+</g>
 <g transform="translate(581, 340) rotate(-32.0)" class="key layer keypos-51">
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key layer"/>
 <text x="0" y="0" class="key layer tap">0</text>
-<a href="#ADJ">
-<text x="0" y="25" class="key layer hold layer-activator">ADJ</text>
+<a href="#NAV">
+<text x="0" y="25" class="key layer hold layer-activator">NAV</text>
 </a></g>
 <g transform="translate(641, 309) rotate(-22.0)" class="key trans keypos-52">
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key trans"/>
@@ -1064,20 +1061,12 @@ text.hold, text.shifted { fill: #4b5563; }
 <g transform="translate(324, 372) rotate(22.0)" class="key trans keypos-53">
 <rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key trans"/>
 </g>
-<g transform="translate(382, 405) rotate(32.0)" class="key layer keypos-54">
-<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key layer"/>
-<text x="0" y="0" class="key layer tap">Tab</text>
-<a href="#ADJ">
-<text x="0" y="25" class="key layer hold layer-activator">ADJ</text>
-</a></g>
-<g transform="translate(604, 405) rotate(-32.0)" class="key layer keypos-55">
-<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key layer"/>
-<text x="0" y="0" class="key layer tap">
-<tspan x="0" dy="-0.9em">Del</tspan><tspan x="0" dy="1.2em">⌦</tspan>
-</text>
-<a href="#ADJ">
-<text x="0" y="25" class="key layer hold layer-activator">ADJ</text>
-</a></g>
+<g transform="translate(382, 405) rotate(32.0)" class="key trans keypos-54">
+<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key trans"/>
+</g>
+<g transform="translate(604, 405) rotate(-32.0)" class="key trans keypos-55">
+<rect rx="6" ry="6" x="-27" y="-27" width="54" height="54" class="key trans"/>
+</g>
 </g>
 </g>
 <g transform="translate(30, 1002)" class="layer-PTR">

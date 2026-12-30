@@ -1,6 +1,6 @@
 // Charybdis MK2 4x6 keymap, layout v11 (docs/v11/README.md), Vzhao-L main-20250226 hardware.
 // v11 thumbs: Cmd, Space/Shift, Enter/NAV | Esc/NAV, Bksp/Shift; Opt, Tab/NUM | Del/NUM.
-// ADJ = any NUM key + any NAV key, held. Thumbs work the same on every layer.
+// ADJ = any NUM thumb + any NAV thumb, held (conditional layer). Thumbs work the same on every layer.
 // No changes to physical matrix, pins or split roles.
 // Layer numbers 7 (SCROLL) and 8 (SNIPE) are also used by the trackball listener
 // in boards/shields/charybdis/charybdis_right.overlay: keep them in sync, and do not
@@ -180,6 +180,13 @@
             if-layers = <L_PC L_NUM>;
             then-layer = <L_PCNUM>;
         };
+        // ADJ only while a NUM thumb and a NAV thumb are both held; let go of either
+        // and ADJ turns off. The thumbs keep their BASE keys on NUM and NAV
+        // (only the Esc thumb on NUM types 0).
+        adjust {
+            if-layers = <L_NUM L_NAV>;
+            then-layer = <L_ADJ>;
+        };
     };
     macros {
         clear_profile8: clear_profile8 {
@@ -279,7 +286,7 @@
                 &kp KP_NUMLOCK  &none  &none  &none  &none  &none  &kp LBKT  &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp RBKT  &none
                 LANG_MAC8  &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &none  &kp KP_PLUS  &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_MINUS  &kp KP_EQUAL
                 &kp CAPS  &kp LANG2  &kp INT2  &kp LANG4  &kp LANG3  &kp LANG5  &kp KP_MULTIPLY  &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_DIVIDE  &kp KP_DOT
-                &trans  &trans  &lt L_ADJ RET  &lt L_ADJ KP_N0  &trans
+                &trans  &trans  &trans  &lt L_NAV KP_N0  &trans
                 &trans  &trans  &trans
             >;
             // sensor-bindings = <&enc_v6 &enc_h6>;
@@ -292,7 +299,7 @@
                 &kp C_PP  &kp LEFT  &kp UP  &kp DOWN  &kp RIGHT  &kp LG(DOWN)  &none  &kp RSHFT  &kp RCTRL  &kp RALT  &kp RGUI  &kp C_MUTE
                 &kp C_PREV  &kp HOME  &kp PG_UP  &kp PG_DN  &kp END  &none  &none  &none  &none  &none  &kp C_BRI_DN  &kp C_VOL_DN
                 &trans  &trans  &trans  &trans  &trans
-                &trans  &lt L_ADJ TAB  &lt L_ADJ DEL
+                &trans  &trans  &trans
             >;
             // sensor-bindings = <&enc_v6 &enc_h6>;
         };

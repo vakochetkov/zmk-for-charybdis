@@ -198,3 +198,6 @@ Option 1 (= original v09, Tab plain)      Option 2 (Ergonaut top row)
 - **2026-12-30 accepted:** each half sleeps on its own 2 h timer. The left half can sleep during long trackball-only use;
   then its first key press only wakes it and the halves reconnect (about a second). Normal typing uses the left
   Space thumb, so this is rare.
+- **2026-12-30 decided and applied:** ADJ = conditional layer (NUM + NAV), replacing the Layer-Tap ADJ keys on NUM and NAV.
+  Letting go of either thumb now turns ADJ off (before, ADJ stayed on while the second thumb was held). Thumbs on
+  NUM and NAV keep their BASE keys; the NUM Esc thumb is tap 0, hold NAV.

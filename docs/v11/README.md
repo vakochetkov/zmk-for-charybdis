@@ -18,18 +18,18 @@ v11:  [Cmd] [Space/Shift] [Enter/NAV]    [Esc/NAV] [Bksp/Shift]
 Thumb keys work the same on every layer; only these change:
 
 ```
-NUM held:  [ ▽ ] [ ▽ ] [Enter/ADJ]    [0/ADJ] [ ▽ ]
-            [ ▽ ] [NUM]                     [NUM]
-NAV held:  [ ▽ ] [ ▽ ] [NAV]           [NAV]  [ ▽ ]
-            [ ▽ ] [Tab/ADJ]                 [Del/ADJ]
+NUM held:  [ ▽ ] [ ▽ ] [ ▽ ]    [0/NAV] [ ▽ ]
+            [ ▽ ] [NUM]               [NUM]
 ```
-`▽` = same as BASE.
+`▽` = same as BASE. NAV held: all thumbs as on BASE.
 
 ## Why
 
 - Shift on Space and Bksp again, as on Ergonaut One (Space/LShift, Bksp/RShift; Tab/RSE and Del/RSE there).
 - NUM moves to Tab and Del, the keys that had no hold function. This keeps both inner upper keys free for Shift.
-- ADJ = any NUM key + any NAV key, held, in either order (unchanged idea).
+- ADJ = any NUM thumb + any NAV thumb, held, in either order. Since 2026-12-30 a conditional layer
+  (NUM + NAV = ADJ): let go of either thumb and ADJ turns off. Before, ADJ stayed on while the second
+  thumb was held, even after the first was let go (review finding).
 - 0 only on the right thumb (BastardKB 4x6 LOWER also has 0 on the right thumb only). With left Tab/NUM held,
   the right hand types the whole number.
 
